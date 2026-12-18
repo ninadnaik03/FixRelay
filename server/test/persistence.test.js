@@ -34,6 +34,24 @@ describe('real MongoDB investigation persistence', () => {
     expect((await request(app).get('/api/investigations/invalid')).status).toBe(404);
   });
 
+  it('persists a linked deployment degradation hypothesis and derives intelligence', async () => {
+    const created = await request(app).post('/api/investigations').send({ title: `Persistence test intelligence ${Date.now()}`, service: 'checkout', environment: 'staging', synthetic: true });
+    const id = created.body._id;
+    const add = (type, observedAt, payload) => request(app).post(`/api/investigations/${id}/evidence`).send({ source: 'synthetic', service: 'checkout', environment: 'staging', observedAt, provenance: 'fixture', type, payload });
+    const deploy = await add('deploy', '2026-01-01T10:00:00.000Z', { revision: 'demo' });
+    const metric = await add('metric', '2026-01-01T10:10:00.000Z', { name: 'error_rate', value: 8, baseline: 1, unit: '%', window: '10m' });
+    const hypothesis = await request(app).post(`/api/investigations/${id}/hypotheses`).send({ text: 'Deploy regression', service: 'checkout', environment: 'staging', supportingEvidenceIds: [deploy.body.id, metric.body.id] });
+    expect(hypothesis.status).toBe(201);
+    expect((await request(app).post(`/api/investigations/${id}/hypotheses`).send({ text: 'Invalid', supportingEvidenceIds: ['missing'] })).status).toBe(400);
+    const intelligence = await request(app).get(`/api/investigations/${id}/intelligence`);
+    expect(intelligence.body.findings.map((entry) => entry.type)).toContain('temporal-association');
+    expect(intelligence.body.hypotheses.abstain).toBe(false);
+    const graph = await request(app).get(`/api/investigations/${id}/graph`);
+    expect(graph.body.edges.some((edge) => edge.type === 'supports' && edge.evidenceIds.includes(metric.body.id))).toBe(true);
+    const reloaded = await request(app).get(`/api/investigations/${id}`);
+    expect(reloaded.body.hypotheses[0].supportingEvidenceIds).toContain(metric.body.id);
+  });
+
   it('persists stable evidence IDs, analysis, and handoff export', async () => {
     const created = await request(app).post('/api/investigations').send({ title: `Persistence test evidence ${Date.now()}`, service: 'checkout', environment: 'staging' });
     const id = created.body._id;

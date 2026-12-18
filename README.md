@@ -37,7 +37,7 @@ Browser tests use installed Chrome on this Windows workspace; CI downloads Playw
 5. Add a public GitHub commit using a full 40-character SHA. Inspect its verified, not-found, rate-limited or network status and checked time. An invalid SHA receives a validation error.
 6. Enter before/after recovery measurements. Check pass, fail, and missing-after inconclusive classifications with exact reasons.
 
-See [architecture](docs/architecture.md), [API contract](docs/api.md), [CodeZero usage](docs/code0-usage.md), and [development experience](docs/development-experience.md).
+The Evidence tab also shows derived incident intelligence: baseline-linked degradation, temporal deployment clues, an evidence graph summary and explained hypothesis ranking or abstention. Structured hypotheses can cite supporting and contradicting evidence IDs. The Code changes tab shows bounded verified file metadata; the Recovery tab shows a conservative aggregate result when before and after evidence is cited. The replay of eight labelled synthetic cases measures fixture conformance, not field accuracy. See [algorithms](docs/algorithms.md), [evaluation](docs/evaluation.md), [architecture](docs/architecture.md), [API contract](docs/api.md), [CodeZero usage](docs/code0-usage.md), and [development experience](docs/development-experience.md).
 
 Manual acceptance defects FR-001 and FR-002, their root causes and verification, are recorded in [startup defects](docs/startup-defects.md).
 

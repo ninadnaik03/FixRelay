@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { coverage } from '../src/domain/coverage.js';
 import { conflicts } from '../src/domain/conflicts.js';
-import { classifyRecovery } from '../src/domain/recovery.js';
+import { classifyRecovery, aggregateRecovery } from '../src/domain/recovery.js';
 import { handoff } from '../src/domain/handoff.js';
 
 const base = { service: 'checkout', environment: 'staging' };
@@ -25,5 +25,15 @@ describe('deterministic analysis', () => {
     expect(classifyRecovery({ ...record, after: undefined }, base).classification).toBe('inconclusive');
     expect(classifyRecovery({ ...record, service: 'search' }, base).classification).toBe('inconclusive');
     expect(classifyRecovery({ ...record, afterWindow: 'before' }, base).classification).toBe('inconclusive');
+  });
+
+  it('aggregates only cited comparable before and after measurements', () => {
+    const make = (id, window, value, observedAt) => ({ id, type: 'metric', service: 'checkout', environment: 'staging', observedAt, payload: { name: 'errors', unit: '%', window, value } });
+    const evidence = [make('E1', 'before', 8, '2026-01-01T10:00:00Z'), make('E2', 'after', 1, '2026-01-01T11:00:00Z')];
+    const record = { ...base, metric: 'errors', unit: '%', before: 8, after: 1, threshold: 2, direction: 'below', beforeWindow: 'before', afterWindow: 'after', evidenceIds: ['E1', 'E2'] };
+    expect(aggregateRecovery({ ...base, evidence, recovery: [record] }).classification).toBe('pass');
+    expect(aggregateRecovery({ ...base, evidence, recovery: [{ ...record, threshold: 0 }] }).classification).toBe('fail');
+    expect(aggregateRecovery({ ...base, evidence, recovery: [{ ...record, evidenceIds: [] }] }).classification).toBe('inconclusive');
+    expect(aggregateRecovery({ ...base, evidence: [...evidence, make('E3', 'after', 5, '2026-01-01T11:00:00Z')], recovery: [{ ...record, evidenceIds: ['E1', 'E2', 'E3'] }] }).classification).toBe('inconclusive');
   });
 });
