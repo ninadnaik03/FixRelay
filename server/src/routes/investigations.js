@@ -6,9 +6,12 @@ import { evidenceInput, hypothesisInput, deploymentInput, recoveryInput } from '
 import { randomUUID } from 'node:crypto';
 import { coverage } from '../domain/coverage.js';
 import { conflicts } from '../domain/conflicts.js';
-import { classifyRecovery } from '../domain/recovery.js';
+import { classifyRecovery, aggregateRecovery } from '../domain/recovery.js';
 import { handoff } from '../domain/handoff.js';
 import { verifyCommit } from '../services/github.js';
+import { correlate } from '../domain/correlation.js';
+import { rankHypotheses } from '../domain/hypotheses.js';
+import { evidenceGraph } from '../domain/graph.js';
 
 export const investigations = Router();
 
@@ -69,6 +72,8 @@ investigations.post('/:id/evidence', async (request, response) => withItem(reque
 
 investigations.post('/:id/hypotheses', async (request, response) => withItem(request, response, async (item) => {
   const hypothesis = { id: randomUUID(), ...validate(hypothesisInput, request.body), verified: false };
+  const known = new Set(item.evidence.map((entry) => entry.id));
+  if ([...hypothesis.supportingEvidenceIds, ...hypothesis.contradictingEvidenceIds].some((id) => !known.has(id))) return response.status(400).json({ error: { code: 'INVALID_EVIDENCE_REFERENCE', message: 'Hypothesis references unknown evidence' } });
   item.hypotheses.push(hypothesis);
   item.markModified('hypotheses');
   await item.save();
@@ -87,6 +92,8 @@ investigations.post('/:id/deployments', async (request, response) => withItem(re
 
 investigations.post('/:id/recovery', async (request, response) => withItem(request, response, async (item) => {
   const input = validate(recoveryInput, request.body);
+  const known = new Set(item.evidence.map((entry) => entry.id));
+  if (input.evidenceIds.some((id) => !known.has(id))) return response.status(400).json({ error: { code: 'INVALID_EVIDENCE_REFERENCE', message: 'Recovery references unknown evidence' } });
   const result = { id: randomUUID(), ...input, ...classifyRecovery(input, item) };
   item.recovery.push(result);
   item.markModified('recovery');
@@ -94,7 +101,9 @@ investigations.post('/:id/recovery', async (request, response) => withItem(reque
   response.status(201).json(result);
 }));
 
-investigations.get('/:id/analysis', async (request, response) => withItem(request, response, (item) => response.json({ coverage: coverage(item), conflicts: conflicts(item) })));
+investigations.get('/:id/analysis', async (request, response) => withItem(request, response, (item) => response.json({ coverage: coverage(item), conflicts: conflicts(item), codeReferences: (item.deployments || []).map((entry) => ({ id: entry.id, status: entry.verification?.status || 'unknown', files: entry.verification?.files || [] })), recovery: aggregateRecovery(item) })));
+investigations.get('/:id/intelligence', async (request, response) => withItem(request, response, (item) => response.json({ findings: correlate(item), hypotheses: rankHypotheses(item) })));
+investigations.get('/:id/graph', async (request, response) => withItem(request, response, (item) => response.json(evidenceGraph(item))));
 investigations.get('/:id/handoff', async (request, response) => withItem(request, response, (item) => response.json({ prompt: handoff(item) })));
 investigations.get('/:id/export', async (request, response) => withItem(request, response, (item) => {
   if (request.query.format === 'markdown') return response.type('text/markdown').send(handoff(item));

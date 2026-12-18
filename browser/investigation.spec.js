@@ -67,7 +67,7 @@ test('workspace navigation, filters, details and screenshots', async ({ page }) 
   await page.getByRole('region', { name: 'Investigation list' }).getByRole('button', { name: new RegExp(scenarios[0].title) }).click();
   await expect(page.getByRole('heading', { name: scenarios[0].title })).toBeVisible();
   await page.getByRole('tab', { name: 'Evidence' }).click();
-  await expect(page.getByText('S1-M1')).toBeVisible();
+  await expect(page.getByRole('article').getByText('S1-M1')).toBeVisible();
   await page.screenshot({ path: screenshots + '/detail-evidence.png', fullPage: true });
   await page.getByRole('tab', { name: 'Code changes' }).click();
   await expect(page.getByRole('heading', { name: 'CodeZero handoff' })).toBeVisible();
@@ -130,6 +130,8 @@ test('create, evidence, copy and recovery', async ({ page, context }) => {
     await page.locator('textarea[name="payload"]').fill(JSON.stringify({ name: 'errors', value, unit: '%', window: '10m' }));
     await page.getByRole('dialog').getByRole('button', { name: 'Add evidence' }).click();
   }
+  await expect(page.getByRole('heading', { name: 'Incident intelligence' })).toBeVisible();
+  await expect(page.getByText('Evidence graph:', { exact: false })).toBeVisible();
   await page.getByRole('tab', { name: 'Overview' }).click();
   await expect(page.locator('.conflict')).toContainText('Conflicting values for errors');
   await page.getByRole('tab', { name: 'Code changes' }).click();
@@ -140,6 +142,50 @@ test('create, evidence, copy and recovery', async ({ page, context }) => {
   for (const [name, value] of [['metric', 'errors'], ['unit', '%'], ['before', '8'], ['after', '1'], ['threshold', '2'], ['beforeWindow', 'before'], ['afterWindow', 'after']]) await page.locator('[name="' + name + '"]').fill(value);
   await page.getByRole('dialog').getByRole('button', { name: 'Classify recovery' }).click();
   await expect(page.locator('.pass')).toBeVisible();
+});
+
+test('persisted intelligence, graph, verified code and aggregate recovery', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const created = await page.request.post(base + 'api/investigations', { data: { title: `Browser intelligence ${Date.now()}`, service: 'checkout', environment: 'staging', synthetic: true } });
+  expect(created.status()).toBe(201);
+  const item = await created.json();
+  const add = async (type, observedAt, payload) => {
+    const response = await page.request.post(base + `api/investigations/${item._id}/evidence`, { data: { type, observedAt, payload, source: 'synthetic browser fixture', provenance: 'browser test', service: 'checkout', environment: 'staging' } });
+    expect(response.status()).toBe(201);
+    return response.json();
+  };
+  const deploy = await add('deploy', '2026-01-01T10:00:00Z', { release: 'r1' });
+  const degraded = await add('metric', '2026-01-01T10:10:00Z', { name: 'errors', value: 8, baseline: 1, unit: '%', window: 'before' });
+  const recovered = await add('metric', '2026-01-01T11:00:00Z', { name: 'errors', value: 1, baseline: 1, unit: '%', window: 'after' });
+  expect((await page.request.post(base + `api/investigations/${item._id}/hypotheses`, { data: { text: 'Deploy regression', service: 'checkout', environment: 'staging', supportingEvidenceIds: [deploy.id, degraded.id] } })).status()).toBe(201);
+  const sha = 'a'.repeat(40);
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => ({ status: 200, ok: true, json: async () => ({ sha, html_url: 'https://github.com/example/repo/commit/' + sha, commit: { message: 'Fix checkout' }, files: [{ filename: 'src/checkout.js', status: 'modified', patch: '@@ -1 +1 @@' }] }) });
+    expect((await page.request.post(base + `api/investigations/${item._id}/deployments`, { data: { owner: 'example', repo: 'repo', sha } })).status()).toBe(201);
+  } finally { globalThis.fetch = originalFetch; }
+  expect((await page.request.post(base + `api/investigations/${item._id}/recovery`, { data: { service: 'checkout', environment: 'staging', metric: 'errors', unit: '%', before: 8, after: 1, threshold: 2, direction: 'below', beforeWindow: 'before', afterWindow: 'after', evidenceIds: [degraded.id, recovered.id] } })).status()).toBe(201);
+  await page.goto(base + '#' + item._id);
+  await expect(page.getByRole('heading', { name: item.title })).toBeVisible();
+  await page.getByRole('tab', { name: 'Evidence' }).click();
+  await expect(page.getByText('Leading hypothesis: Deploy regression', { exact: false })).toBeVisible();
+  await expect(page.getByText('Evidence graph:', { exact: false })).toContainText('relationships');
+  await expect(page.locator('.intelligence > p').filter({ hasText: 'Deploy preceded degradation' })).toBeVisible();
+  await page.getByText('Evidence graph relationships').click();
+  await expect(page.locator('.intelligence details').getByText('inferred', { exact: true })).toBeVisible();
+  await page.screenshot({ path: screenshots + '/intelligence-evidence.png', fullPage: true });
+  await page.reload();
+  await page.getByRole('tab', { name: 'Code changes' }).click();
+  await expect(page.getByText('src/checkout.js', { exact: true })).toBeVisible();
+  await expect(page.getByText('Verified code references', { exact: false })).toBeVisible();
+  await page.screenshot({ path: screenshots + '/intelligence-code.png', fullPage: true });
+  await page.getByRole('tab', { name: 'Recovery' }).click();
+  await expect(page.getByText('Overall recovery:', { exact: false })).toContainText('pass');
+  await page.screenshot({ path: screenshots + '/intelligence-recovery.png', fullPage: true });
+  const graph = await (await page.request.get(base + `api/investigations/${item._id}/graph`)).json();
+  expect(graph.edges.some((edge) => edge.type === 'inferred' && edge.evidenceIds.includes(deploy.id))).toBe(true);
+  expect(graph.nodes.some((node) => node.type === 'changed-file')).toBe(true);
 });
 
 test('mobile layouts have no horizontal overflow', async ({ page }) => {
