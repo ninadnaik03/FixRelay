@@ -1,0 +1,1134 @@
+{
+  "references": 80,
+  "method": "Two fixed indices per family; nearest Jaccard on type, trace-role and metric-channel trigrams. Ignores raw IDs and service strings.",
+  "rows": {
+    "final": {
+      "sampled": 120,
+      "prefixOverlap": 146,
+      "uniquePrefixes": 182,
+      "highest": {
+        "id": "P2-2",
+        "matched": "P5-2",
+        "score": 1
+      },
+      "medianNearest": 1,
+      "nearAbove90": 120,
+      "nearest": [
+        {
+          "id": "P2-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P2-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P3-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P3-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P4-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P4-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P7-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P7-11",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P8-2",
+          "matched": "P70-2",
+          "score": 1
+        },
+        {
+          "id": "P8-11",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P9-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P9-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P12-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P12-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P13-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P13-11",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P14-2",
+          "matched": "P50-2",
+          "score": 1
+        },
+        {
+          "id": "P14-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P17-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P17-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P18-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P18-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P19-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P19-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P22-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P22-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P23-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P23-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P24-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P24-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P27-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P27-11",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P28-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P28-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P29-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P29-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P32-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P32-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P33-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P33-11",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P34-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P34-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P37-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P37-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P38-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P38-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P39-2",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P39-11",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P42-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P42-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P43-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P43-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P44-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P44-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P47-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P47-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P48-2",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P48-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P49-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P49-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P52-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P52-11",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P53-2",
+          "matched": "P50-2",
+          "score": 1
+        },
+        {
+          "id": "P53-11",
+          "matched": "P50-2",
+          "score": 1
+        },
+        {
+          "id": "P54-2",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P54-11",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P57-2",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P57-11",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P58-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P58-11",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P59-2",
+          "matched": "P50-2",
+          "score": 1
+        },
+        {
+          "id": "P59-11",
+          "matched": "P50-2",
+          "score": 1
+        },
+        {
+          "id": "P62-2",
+          "matched": "P70-2",
+          "score": 1
+        },
+        {
+          "id": "P62-11",
+          "matched": "P50-2",
+          "score": 1
+        },
+        {
+          "id": "P63-2",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P63-11",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P64-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P64-11",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P67-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P67-11",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P68-2",
+          "matched": "P70-2",
+          "score": 1
+        },
+        {
+          "id": "P68-11",
+          "matched": "P50-2",
+          "score": 1
+        },
+        {
+          "id": "P69-2",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P69-11",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P72-2",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P72-11",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P73-2",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P73-11",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P74-2",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P74-11",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P77-2",
+          "matched": "P70-2",
+          "score": 1
+        },
+        {
+          "id": "P77-11",
+          "matched": "P70-2",
+          "score": 1
+        },
+        {
+          "id": "P78-2",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P78-11",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P79-2",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P79-11",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P82-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P82-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P83-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P83-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P84-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P84-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P87-2",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P87-11",
+          "matched": "P0-2",
+          "score": 1
+        },
+        {
+          "id": "P88-2",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P88-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P89-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P89-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P92-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P92-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P93-2",
+          "matched": "P75-2",
+          "score": 1
+        },
+        {
+          "id": "P93-11",
+          "matched": "P70-2",
+          "score": 1
+        },
+        {
+          "id": "P94-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P94-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P97-2",
+          "matched": "P10-11",
+          "score": 1
+        },
+        {
+          "id": "P97-11",
+          "matched": "P10-2",
+          "score": 1
+        },
+        {
+          "id": "P98-2",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P98-11",
+          "matched": "P5-2",
+          "score": 1
+        },
+        {
+          "id": "P99-2",
+          "matched": "P30-11",
+          "score": 1
+        },
+        {
+          "id": "P99-11",
+          "matched": "P0-2",
+          "score": 1
+        }
+      ]
+    },
+    "challenge": {
+      "sampled": 100,
+      "prefixOverlap": 0,
+      "uniquePrefixes": 64,
+      "highest": {
+        "id": "C91",
+        "matched": "P30-11",
+        "score": 0.8461538461538461
+      },
+      "medianNearest": 0.8333333333333334,
+      "nearAbove90": 0,
+      "nearest": [
+        {
+          "id": "C91",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C182",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C322",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C371",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C511",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C602",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C651",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C742",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C791",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C931",
+          "matched": "P30-11",
+          "score": 0.8461538461538461
+        },
+        {
+          "id": "C2",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C31",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C51",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C62",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C71",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C82",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C111",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C122",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C131",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C142",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C151",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C171",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C191",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C202",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C211",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C251",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C262",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C271",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C291",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C302",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C311",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C331",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C351",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C362",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C382",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C391",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C411",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C422",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C431",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C442",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C471",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C482",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C491",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C502",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C531",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C542",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C551",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C562",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C571",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C591",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C611",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C622",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C631",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C662",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C691",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C711",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C722",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C731",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C751",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C771",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C782",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C802",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C811",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C831",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C842",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C851",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C862",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C871",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C911",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C922",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C951",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C962",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C971",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C982",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C991",
+          "matched": "P10-2",
+          "score": 0.8333333333333334
+        },
+        {
+          "id": "C42",
+          "matched": "P70-2",
+          "score": 0.8181818181818182
+        },
+        {
+          "id": "C882",
+          "matched": "P70-2",
+          "score": 0.8181818181818182
+        },
+        {
+          "id": "C11",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C22",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C242",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C451",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C671",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C682",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C891",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C902",
+          "matched": "P75-2",
+          "score": 0.7777777777777778
+        },
+        {
+          "id": "C102",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C162",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C222",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C231",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C282",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C342",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C402",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C462",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C522",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C582",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C642",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C702",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C762",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C822",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        },
+        {
+          "id": "C942",
+          "matched": "P70-2",
+          "score": 0.7272727272727273
+        }
+      ]
+    }
+  }
+}

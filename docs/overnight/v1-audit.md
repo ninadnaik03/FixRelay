@@ -1,0 +1,18 @@
+# v1 benchmark validity audit
+
+The archived v1 scores reproduce exactly for the historical ranker on the frozen held-out inputs. All 31 historical files match the preservation inventory. The original manifest checks seven normalized fixture, source and protocol files. At the start of this sprint those files were untracked, so Git contains no freeze commit or independent timestamp. The new raw-byte inventory establishes preservation from this sprint onward.
+
+| Severity | Finding | Evidence and correction |
+| --- | --- | --- |
+| High | Analyst annotations encode a strong answer shortcut. | A scoped log/trace count scored 128/155 Top-1. Removing links left FixRelay at 31/155 and 0/180 accepted. v2 builds the candidate inventory before selecting failures and generates links mechanically from observed evidence. |
+| High | Families share measurement grammar. | Inspection of the generator shows common ordering, analyst link logic and post-fix profiles. Family grouping prevents exact repetitions crossing the split, but does not distinguish independent data sources. v2 varies topology and measurement schedules and adds a separate process for the challenge. |
+| Medium | Historical error bars collapse at boundaries. | A percentile family bootstrap gives zero-width intervals if all observed families succeed. Treat these intervals as descriptions of the fixture sample and report explicit error counts. |
+| Medium | Stable ID order resolves ties. | Shuffling IDs, candidate order or evidence order left labelled Top-1 at 155/155. This control does not prove invariance on tied or annotation-free cases. v2 reports both order and meaningful decision changes. |
+| Medium | Baseline modalities differ. | Keyword sees observation text while weighted and temporal baselines use supplied links. The identical candidate pool makes comparisons reproducible, but this does not establish equal information utilization. v2 adds random and structural controls and annotation-free reasoning. |
+| Medium | Recovery error model is simplified. | v1 expected states are defined by the scenario generator and do not import the evaluated classifier. They use tightly spaced profiles and recovery labels map closely to window patterns. Jitter changes recorded time without identity or clock metadata. |
+| Low | Case identifiers and category names encode generator layout outside runtime. | The projection discards case ID, family and split. Candidate IDs rotate. Removing title, category and synthetic fields did not affect ranking. No direct answer key was found on the runtime path. |
+| Low | Legacy conformance tests changed when corroboration became required. | The deployment/API fixtures gained supporting logs. The timing-only fixture now explicitly cites deploy and metric and still must abstain. One score assertion changed from a literal from the old scoring rule to a negative evidence check. Preserve both the old checkpoint and new behavioral tests. |
+
+Random rank scored 29/155 Top-1 and shuffled labels scored 39/155. v1 Top-1 and MRR count labelled cases even when the system abstains. Selective accuracy includes all accepted cases, including accepted unlabelled incidents as errors. Attribution is precision on the top accepted prediction only. Reference validity counts appearances, including repeated citations of the same observation. Neither metric measures coverage of the diagnostic evidence. v2 separates attribution recall and handoff completeness and distinguishes absent candidates from censored evidence.
+
+Run `node benchmark/overnight/audit.js` to reproduce. [Machine-readable controls](v1-audit.json)

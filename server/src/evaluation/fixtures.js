@@ -2,12 +2,13 @@ const metric = (id, name, value, baseline, observedAt, window = '10m') => ({ id,
 const deploy = { id: 'D1', type: 'deploy', service: 'checkout', environment: 'staging', observedAt: '2026-01-01T10:00:00Z', provenance: 'synthetic fixture', payload: { release: 'r1' } };
 const m1 = metric('M1', 'errors', 8, 1, '2026-01-01T10:10:00Z');
 const base = { service: 'checkout', environment: 'staging', synthetic: true, recovery: [] };
+const diagnostic = { id: 'L1', type: 'log', service: 'checkout', environment: 'staging', observedAt: '2026-01-01T10:04:00Z', source: 'scenario logger', provenance: 'synthetic fixture', payload: { message: 'New response decoder rejects the previous format' } };
 const hypothesis = (id, text, support = [], contradict = []) => ({ id, text, service: 'checkout', environment: 'staging', supportingEvidenceIds: support, contradictingEvidenceIds: contradict });
 
 export const fixtures = [
-  { id: 'deployment-degradation', expected: { top: 'H1' }, item: { ...base, title: 'Deploy then errors', evidence: [deploy, m1], hypotheses: [hypothesis('H1', 'Deploy regression', ['D1', 'M1'])] } },
-  { id: 'database-bottleneck', expected: { top: 'H1' }, item: { ...base, title: 'Database bottleneck', evidence: [metric('M1', 'db_wait', 9, 2, '2026-01-01T10:10:00Z')], hypotheses: [hypothesis('H1', 'Database saturation', ['M1'])] } },
-  { id: 'misleading-temporal', expected: { abstain: true }, item: { ...base, title: 'Coincidental deployment', evidence: [deploy, m1], hypotheses: [hypothesis('H1', 'Deploy regression')] } },
+  { id: 'deployment-degradation', expected: { top: 'H1' }, item: { ...base, title: 'Deploy then errors', evidence: [deploy, m1, diagnostic], hypotheses: [hypothesis('H1', 'Deploy regression', ['D1', 'M1', 'L1'])] } },
+  { id: 'database-bottleneck', expected: { top: 'H1' }, item: { ...base, title: 'Database bottleneck', evidence: [metric('M1', 'db_wait', 9, 2, '2026-01-01T10:10:00Z'), { ...diagnostic, payload: { message: 'Connection pool rejects requests with all slots used' } }], hypotheses: [hypothesis('H1', 'Database saturation', ['M1', 'L1'])] } },
+  { id: 'misleading-temporal', expected: { abstain: true }, item: { ...base, title: 'Coincidental deployment', evidence: [deploy, m1], hypotheses: [hypothesis('H1', 'Deploy regression', ['D1', 'M1'])] } },
   { id: 'conflicting-telemetry', expected: { contradiction: true, abstain: true }, item: { ...base, title: 'Conflicting metrics', evidence: [m1, metric('M2', 'errors', 4, 1, '2026-01-01T10:10:00Z')], hypotheses: [hypothesis('H1', 'Metric signal', ['M1'], ['M2'])] } },
   { id: 'multiple-plausible', expected: { abstain: true }, item: { ...base, title: 'Two plausible causes', evidence: [m1], hypotheses: [hypothesis('H1', 'Cause A', ['M1']), hypothesis('H2', 'Cause B', ['M1'])] } },
   { id: 'insufficient-evidence', expected: { abstain: true }, item: { ...base, title: 'Missing baseline', evidence: [metric('M1', 'errors', 8, undefined, '2026-01-01T10:10:00Z')], hypotheses: [hypothesis('H1', 'Unknown')] } },

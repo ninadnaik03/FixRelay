@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "normalization": "UTF-8 with LF line endings",
+  "sha256": {
+    "dev.inputs.jsonl": "659a92d2db06bf20ca3a48c6d30c7682c228f31f31b87a2cb17c8e58d3186490",
+    "dev.labels.jsonl": "fc666c6d022c690cb18307706fa55a461cfcd0a957bb98d256e0ffb189318929",
+    "families.js": "887d31f219c3c2aeaddb1d39db74e975c2f4e6251f7b2e63ee055ec2c966b744",
+    "generate.js": "d5a5afca00ddd2d4ca1122b0b731e1e2984ce21569cec15505fef18a38ddadaa",
+    "heldout.inputs.jsonl": "cfd227fd2ef1e003e54d5aa3c2a4e4eff2d96c6a87c7f4e58a71bc093667cac2",
+    "heldout.labels.jsonl": "084cd015510af9094a67f2a7d697a37a5dcd8a689704437369bfde6a52f9945f",
+    "protocol.md": "98b417005bbf0a096a0f52f7f1da9f66157786336e3c4969f90ca45cb6bb2fe8"
+  }
+}

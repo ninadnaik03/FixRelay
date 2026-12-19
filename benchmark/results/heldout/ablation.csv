@@ -1,0 +1,5 @@
+"experiment","top1","top3","mrr","selectiveAccuracy","coverage","abstentionRecall","attributionPrecision","recoveryF1","falseVerification","handoffValidity","top_changed","decision_changed","recovery_changed"
+"without-temporal","1","1","1","1","0.8555555555555555","1","1","1","0","1","0","0","0"
+"without-contradiction","1","1","1","1","0.8611111111111112","1","1","1","0","1","0","1","0"
+"without-graph","1","1","1","1","0.8555555555555555","1","1","1","0","1","3","0","0"
+"without-abstention","1","1","1","0.8611111111111112","1","0","1","1","0","1","0","26","0"

@@ -1,4 +1,5 @@
 import { correlate } from './correlation.js';
+import { dependencyEdges, observationIndex } from './observations.js';
 
 export function evidenceGraph(item) {
   const nodes = [{ id: 'investigation', type: 'investigation', label: item.title }, { id: `service:${item.service}:${item.environment}`, type: 'service', label: `${item.service} / ${item.environment}` }];
@@ -7,6 +8,16 @@ export function evidenceGraph(item) {
   for (const entry of item.evidence || []) {
     nodes.push({ id: `evidence:${entry.id}`, type: 'evidence', label: entry.type });
     edges.push({ from: 'investigation', to: `evidence:${entry.id}`, type: 'observed', evidenceIds: [entry.id], reason: 'Recorded observation' });
+  }
+  const nodeIds = new Set(nodes.map((node) => node.id));
+  for (const edge of dependencyEdges(observationIndex(item.evidence).distinct, item.environment)) {
+    const serviceNode = (service) => `service:${service}:${item.environment}`;
+    for (const service of [edge.from, edge.to]) {
+      if (nodeIds.has(serviceNode(service))) continue;
+      nodes.push({ id: serviceNode(service), type: 'service', label: `${service} / ${item.environment}` });
+      nodeIds.add(serviceNode(service));
+    }
+    edges.push({ from: serviceNode(edge.from), to: serviceNode(edge.to), type: 'dependency', evidenceIds: [edge.evidenceId], reason: 'Trace records a call to the peer service' });
   }
   for (const entry of item.hypotheses || []) {
     nodes.push({ id: `hypothesis:${entry.id}`, type: 'hypothesis', label: entry.text });

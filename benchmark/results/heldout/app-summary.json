@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "cases": 180,
+  "families": 36,
+  "metrics": {
+    "top1": {
+      "value": 1,
+      "numerator": 155,
+      "denominator": 155
+    },
+    "selectiveAccuracy": {
+      "value": 1,
+      "numerator": 154,
+      "denominator": 154
+    },
+    "coverage": {
+      "value": 0.8555555555555555,
+      "numerator": 154,
+      "denominator": 180
+    },
+    "recoveryF1": {
+      "value": 1,
+      "numerator": 4,
+      "denominator": 4
+    },
+    "falseVerification": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 116
+    },
+    "improvement": {
+      "value": 0.12903225806451613,
+      "denominator": 155
+    }
+  },
+  "strongestBaselineTop1": 0.8709677419354839,
+  "missingTop1": 0.8387096774193549,
+  "jitterRecoveryF1": 0.38027668980049933
+}

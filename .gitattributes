@@ -1,0 +1,8 @@
+# Keep benchmark text stable across checkout platforms.
+/benchmark/**/*.js text eol=lf
+/benchmark/**/*.json text eol=lf
+/benchmark/**/*.jsonl text eol=lf
+/benchmark/**/*.csv text eol=lf
+/benchmark/**/*.md text eol=lf
+/benchmark/**/*.svg text eol=lf
+/docs/overnight/v1-preservation.sha256 text eol=lf

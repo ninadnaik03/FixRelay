@@ -12,7 +12,7 @@ let apiServer;
 let vite;
 let base;
 const title = 'Browser regression ' + Date.now();
-const screenshots = 'docs/screenshots';
+const screenshots = process.env.FIXRELAY_SCREENSHOTS || 'test-results/screenshots';
 
 test.beforeAll(async () => {
   if (!process.env.MONGODB_TEST_URI) throw new Error('MONGODB_TEST_URI is required');
@@ -89,6 +89,10 @@ test('workspace navigation, filters, details and screenshots', async ({ page }) 
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Documentation' }).click();
   await expect(page.getByRole('heading', { name: 'From incident to resolution.' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Documentation chapters' })).toBeVisible();
+  await page.getByRole('button', { name: 'Synthetic benchmark' }).click();
+  await expect(page.getByRole('heading', { name: 'Synthetic benchmark' })).toBeVisible();
+  await expect(page.getByText('held-out synthetic scenarios', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Introduction' }).click();
   await page.screenshot({ path: screenshots + '/documentation.png', fullPage: true });
   await page.setViewportSize({ width: 768, height: 1024 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
@@ -158,7 +162,8 @@ test('persisted intelligence, graph, verified code and aggregate recovery', asyn
   const deploy = await add('deploy', '2026-01-01T10:00:00Z', { release: 'r1' });
   const degraded = await add('metric', '2026-01-01T10:10:00Z', { name: 'errors', value: 8, baseline: 1, unit: '%', window: 'before' });
   const recovered = await add('metric', '2026-01-01T11:00:00Z', { name: 'errors', value: 1, baseline: 1, unit: '%', window: 'after' });
-  expect((await page.request.post(base + `api/investigations/${item._id}/hypotheses`, { data: { text: 'Deploy regression', service: 'checkout', environment: 'staging', supportingEvidenceIds: [deploy.id, degraded.id] } })).status()).toBe(201);
+  const log = await add('log', '2026-01-01T10:05:00Z', { message: 'New worker rejects legacy request format' });
+  expect((await page.request.post(base + `api/investigations/${item._id}/hypotheses`, { data: { text: 'Deploy regression', service: 'checkout', environment: 'staging', supportingEvidenceIds: [deploy.id, degraded.id, log.id] } })).status()).toBe(201);
   const sha = 'a'.repeat(40);
   const originalFetch = globalThis.fetch;
   try {
@@ -170,10 +175,12 @@ test('persisted intelligence, graph, verified code and aggregate recovery', asyn
   await expect(page.getByRole('heading', { name: item.title })).toBeVisible();
   await page.getByRole('tab', { name: 'Evidence' }).click();
   await expect(page.getByText('Leading hypothesis: Deploy regression', { exact: false })).toBeVisible();
+  await page.getByText('Ranked hypotheses and score breakdown').click();
+  await expect(page.getByText('Linked diagnostic observation', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Evidence graph:', { exact: false })).toContainText('relationships');
   await expect(page.locator('.intelligence > p').filter({ hasText: 'Deploy preceded degradation' })).toBeVisible();
   await page.getByText('Evidence graph relationships').click();
-  await expect(page.locator('.intelligence details').getByText('inferred', { exact: true })).toBeVisible();
+  await expect(page.locator('.intelligence details').getByText('inferred', { exact: true }).first()).toBeVisible();
   await page.screenshot({ path: screenshots + '/intelligence-evidence.png', fullPage: true });
   await page.reload();
   await page.getByRole('tab', { name: 'Code changes' }).click();
@@ -182,10 +189,28 @@ test('persisted intelligence, graph, verified code and aggregate recovery', asyn
   await page.screenshot({ path: screenshots + '/intelligence-code.png', fullPage: true });
   await page.getByRole('tab', { name: 'Recovery' }).click();
   await expect(page.getByText('Overall recovery:', { exact: false })).toContainText('pass');
+  await expect(page.getByText('Legacy threshold pass without statistical verification', { exact: false })).toBeVisible();
   await page.screenshot({ path: screenshots + '/intelligence-recovery.png', fullPage: true });
   const graph = await (await page.request.get(base + `api/investigations/${item._id}/graph`)).json();
   expect(graph.edges.some((edge) => edge.type === 'inferred' && edge.evidenceIds.includes(deploy.id))).toBe(true);
   expect(graph.nodes.some((node) => node.type === 'changed-file')).toBe(true);
+  await page.getByRole('tab', { name: 'Replay' }).click();
+  const replay = page.getByRole('region', { name: 'Incident replay' });
+  await expect(replay.getByText('Leading hypothesis: Deploy regression')).toBeVisible();
+  await replay.getByLabel('Temporarily exclude observation').selectOption(log.id);
+  await expect(replay.getByText('Recommendation withheld:', { exact: false })).toBeVisible();
+  await replay.getByRole('button', { name: 'Reset replay' }).click();
+  await expect(replay.getByText('Leading hypothesis: Deploy regression')).toBeVisible();
+  await replay.getByRole('slider', { name: 'Replay time' }).press('Home');
+  await expect(replay.getByText('1 available observation.', { exact: true })).toBeVisible();
+  await expect(replay.getByText('Recovery at this step:', { exact: false })).toContainText('inconclusive');
+  for (const width of [390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect(replay.getByRole('slider', { name: 'Replay time' })).toBeVisible();
+  }
+  const exported = await page.request.get(base + 'api/investigations/' + item._id + '/export?format=markdown');
+  expect(await exported.text()).toContain('src/checkout.js');
 });
 
 test('mobile layouts have no horizontal overflow', async ({ page }) => {
