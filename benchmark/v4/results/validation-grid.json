@@ -1,0 +1,1082 @@
+[
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 11049,
+    "correct": 10281,
+    "withheld": 1318,
+    "omitted": 1385,
+    "accuracy": 0.9304914471897909,
+    "recall": 0.9516245487364621,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 10787,
+    "correct": 10111,
+    "withheld": 1321,
+    "omitted": 1385,
+    "accuracy": 0.9373319736720126,
+    "recall": 0.9537906137184116,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 10806,
+    "correct": 10090,
+    "withheld": 1329,
+    "omitted": 1385,
+    "accuracy": 0.9337405145289653,
+    "recall": 0.9595667870036101,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 10608,
+    "correct": 10010,
+    "withheld": 1332,
+    "omitted": 1385,
+    "accuracy": 0.9436274509803921,
+    "recall": 0.9617328519855596,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 10624,
+    "correct": 10010,
+    "withheld": 1316,
+    "omitted": 1385,
+    "accuracy": 0.9422063253012049,
+    "recall": 0.9501805054151624,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 10549,
+    "correct": 9977,
+    "withheld": 1332,
+    "omitted": 1385,
+    "accuracy": 0.9457768508863399,
+    "recall": 0.9617328519855596,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 10565,
+    "correct": 9977,
+    "withheld": 1316,
+    "omitted": 1385,
+    "accuracy": 0.9443445338381449,
+    "recall": 0.9501805054151624,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 10575,
+    "correct": 9859,
+    "withheld": 1329,
+    "omitted": 1385,
+    "accuracy": 0.9322931442080378,
+    "recall": 0.9595667870036101,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 10378,
+    "correct": 9780,
+    "withheld": 1332,
+    "omitted": 1385,
+    "accuracy": 0.9423781075351706,
+    "recall": 0.9617328519855596,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 10394,
+    "correct": 9780,
+    "withheld": 1316,
+    "omitted": 1385,
+    "accuracy": 0.9409274581489321,
+    "recall": 0.9501805054151624,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 10323,
+    "correct": 9751,
+    "withheld": 1332,
+    "omitted": 1385,
+    "accuracy": 0.9445897510413639,
+    "recall": 0.9617328519855596,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 10339,
+    "correct": 9751,
+    "withheld": 1316,
+    "omitted": 1385,
+    "accuracy": 0.943127962085308,
+    "recall": 0.9501805054151624,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 9073,
+    "correct": 9073,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 9073,
+    "correct": 9073,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 9073,
+    "correct": 9073,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 9065,
+    "correct": 9065,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 9065,
+    "correct": 9065,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 9065,
+    "correct": 9065,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 9064,
+    "correct": 9064,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 9064,
+    "correct": 9064,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 9064,
+    "correct": 9064,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 9056,
+    "correct": 9056,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 9056,
+    "correct": 9056,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 9056,
+    "correct": 9056,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 9027,
+    "correct": 9027,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 9027,
+    "correct": 9027,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 9027,
+    "correct": 9027,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 9023,
+    "correct": 9023,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 9023,
+    "correct": 9023,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 9023,
+    "correct": 9023,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 8833,
+    "correct": 8833,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 8833,
+    "correct": 8833,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 8833,
+    "correct": 8833,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 8826,
+    "correct": 8826,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 8826,
+    "correct": 8826,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 8826,
+    "correct": 8826,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 8797,
+    "correct": 8797,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 8797,
+    "correct": 8797,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 8797,
+    "correct": 8797,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.4,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 8789,
+    "correct": 8789,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 8762,
+    "correct": 8762,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.65,
+      "unknownFraction": 0.63,
+      "origins": 2
+    },
+    "accepts": 8762,
+    "correct": 8762,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 8762,
+    "correct": 8762,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 2
+    },
+    "accepts": 8762,
+    "correct": 8762,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 8762,
+    "correct": 8762,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 2,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 2
+    },
+    "accepts": 8762,
+    "correct": 8762,
+    "withheld": 1385,
+    "omitted": 1385,
+    "accuracy": 1,
+    "recall": 1,
+    "fit": 1
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.22,
+      "unknownFraction": 0.63,
+      "origins": 1
+    },
+    "accepts": 11250,
+    "correct": 10361,
+    "withheld": 1315,
+    "omitted": 1385,
+    "accuracy": 0.9209777777777778,
+    "recall": 0.9494584837545126,
+    "fit": 0.9994299828994869
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 10822,
+    "correct": 10090,
+    "withheld": 1313,
+    "omitted": 1385,
+    "accuracy": 0.9323600073923489,
+    "recall": 0.948014440433213,
+    "fit": 0.997909937298119
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 10591,
+    "correct": 9859,
+    "withheld": 1313,
+    "omitted": 1385,
+    "accuracy": 0.9308847134359362,
+    "recall": 0.948014440433213,
+    "fit": 0.997909937298119
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.65,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 10803,
+    "correct": 10111,
+    "withheld": 1305,
+    "omitted": 1385,
+    "accuracy": 0.9359437193372211,
+    "recall": 0.9422382671480144,
+    "fit": 0.9918297548926468
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.4,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 11065,
+    "correct": 10281,
+    "withheld": 1302,
+    "omitted": 1385,
+    "accuracy": 0.9291459557162223,
+    "recall": 0.940072202166065,
+    "fit": 0.9895496864905948
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.22,
+      "unknownFraction": 0.82,
+      "origins": 1
+    },
+    "accepts": 11266,
+    "correct": 10361,
+    "withheld": 1299,
+    "omitted": 1385,
+    "accuracy": 0.9196698029469199,
+    "recall": 0.9379061371841155,
+    "fit": 0.9872696180885427
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 10656,
+    "correct": 10010,
+    "withheld": 1284,
+    "omitted": 1385,
+    "accuracy": 0.9393768768768769,
+    "recall": 0.9270758122743682,
+    "fit": 0.9758692760782823
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 10597,
+    "correct": 9977,
+    "withheld": 1284,
+    "omitted": 1385,
+    "accuracy": 0.9414928753420779,
+    "recall": 0.9270758122743682,
+    "fit": 0.9758692760782823
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 10426,
+    "correct": 9780,
+    "withheld": 1284,
+    "omitted": 1385,
+    "accuracy": 0.9380395165931326,
+    "recall": 0.9270758122743682,
+    "fit": 0.9758692760782823
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 10371,
+    "correct": 9751,
+    "withheld": 1284,
+    "omitted": 1385,
+    "accuracy": 0.9402179153408543,
+    "recall": 0.9270758122743682,
+    "fit": 0.9758692760782823
+  },
+  {
+    "policy": {
+      "minScore": 1.35,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 10854,
+    "correct": 10090,
+    "withheld": 1281,
+    "omitted": 1385,
+    "accuracy": 0.929611203243044,
+    "recall": 0.9249097472924188,
+    "fit": 0.9735892076762304
+  },
+  {
+    "policy": {
+      "minScore": 1.6,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 10623,
+    "correct": 9859,
+    "withheld": 1281,
+    "omitted": 1385,
+    "accuracy": 0.9280805798738586,
+    "recall": 0.9249097472924188,
+    "fit": 0.9735892076762304
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.65,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 10836,
+    "correct": 10111,
+    "withheld": 1272,
+    "omitted": 1385,
+    "accuracy": 0.933093392395718,
+    "recall": 0.9184115523465703,
+    "fit": 0.9667490024700741
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.4,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 11098,
+    "correct": 10281,
+    "withheld": 1269,
+    "omitted": 1385,
+    "accuracy": 0.9263831320958731,
+    "recall": 0.916245487364621,
+    "fit": 0.9644689340680221
+  },
+  {
+    "policy": {
+      "minScore": 1.12,
+      "minMargin": 0.22,
+      "unknownFraction": 1.05,
+      "origins": 1
+    },
+    "accepts": 11299,
+    "correct": 10361,
+    "withheld": 1266,
+    "omitted": 1385,
+    "accuracy": 0.9169838038764493,
+    "recall": 0.9140794223826715,
+    "fit": 0.9621888656659701
+  }
+]

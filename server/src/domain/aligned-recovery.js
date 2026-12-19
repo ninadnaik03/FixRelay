@@ -21,7 +21,7 @@ function windowsOf(record, incident, fix) {
   return names.map((name, index) => ({ name, bounds: windows[index], samples: new Map() }));
 }
 
-export function assessAlignedRecovery(record, investigation, { sparse = false } = {}) {
+export function assessAlignedRecovery(record, investigation, { sparse = false, adaptive = false } = {}) {
   const method = sparse ? 'clock-aligned-sparse' : 'clock-aligned';
   const reject = (reason, evidenceIds = []) => ({ classification: 'inconclusive', method, reason, evidenceIds });
   if (record.service !== investigation.service || record.environment !== investigation.environment) return reject('Metric scope differs from the investigation');
@@ -29,7 +29,7 @@ export function assessAlignedRecovery(record, investigation, { sparse = false } 
   if (!Number.isFinite(incident) || !Number.isFinite(fix) || incident >= fix) return reject('Valid incident and fix times are required');
   const windows = windowsOf(record, incident, fix);
   if (!windows) return reject('Configured windows cross an incident or fix boundary');
-  const tolerance = Math.min(LIMIT, Math.max(0, record.toleranceMs ?? (sparse ? 240000 : 120000)));
+  const tolerance = Math.min(LIMIT, Math.max(0, record.toleranceMs ?? (adaptive ? LIMIT : sparse ? 240000 : 120000)));
   const ids = new Set(record.evidenceIds || []);
   const identities = new Map();
   let excluded = 0;
@@ -57,7 +57,8 @@ export function assessAlignedRecovery(record, investigation, { sparse = false } 
   const evidenceIds = [...new Set(references)];
   const counts = series.map((samples) => new Set(samples.map(({ time }) => time)).size);
   const minima = sparse ? [3, 3, 4] : [5, 5, 5];
-  if (counts.some((n, index) => n < minima[index])) return reject(sparse ?
+  const sparseFallback = adaptive && sparse && counts.every((count) => count >= 2);
+  if (!sparseFallback && counts.some((n, index) => n < minima[index])) return reject(sparse ?
     'Insufficient independent observations: need three baseline, three degraded and four post-fix readings' :
     'Fewer than five time-distinct observations in a window', evidenceIds);
   for (const samples of series) {
@@ -87,14 +88,26 @@ export function assessAlignedRecovery(record, investigation, { sparse = false } 
   const midpoint = from + (to - from) * (sparse ? 0.46 : 0.55);
   const tail = samples.filter(({ earliest }) => earliest >= midpoint);
   const tailCount = sparse ? new Set(tail.map(({ time }) => time)).size : tail.length;
-  if (span < (to - from) * 0.4 || tailCount < 2) return result('inconclusive', 'Post-fix evidence does not cover a sustained interval');
+  const separated = Math.max(...values[0]) <= threshold && Math.min(...values[1]) > threshold;
+  const observedFailure = () => {
+    if (!sparseFallback || !separated || tailCount < 2) return null;
+    const lateFailures = new Set(tail.filter(({ value }) => !healthy(sign * value)).map(({ time }) => time));
+    if (lateFailures.size < 2) return null;
+    const earlyHealthy = samples.some(({ value, latest }) => latest < midpoint && healthy(sign * value));
+    if (earlyHealthy) return result('partial', 'Two late measurements confirm relapse after an observed improvement');
+    if (values[2].every((value) => !healthy(value)) && median(tail.map(({ value }) => sign * value)) >= degraded.center - 2 * degraded.mad)
+      return result('fail', 'Repeated late observations remain degraded despite sparse coverage');
+    return null;
+  };
+  if (counts.some((n, index) => n < minima[index]) || span < (to - from) * 0.4 || tailCount < 2) {
+    return observedFailure() || result('inconclusive', 'Post-fix evidence does not cover a sustained interval');
+  }
   if (sparse) {
     const duration = to - from;
     const early = samples.some(({ latest }) => latest <= from + duration * 0.44);
     const late = samples.some(({ earliest }) => earliest >= from + duration * 0.72);
     const gap = samples.some((point, index) => index > 0 && point.latest - samples[index - 1].earliest > duration * 0.65);
-    if (!early || !late || gap) return result('inconclusive', 'Sparse post-fix samples leave an important interval unobserved');
-    const separated = Math.max(...values[0]) <= threshold && Math.min(...values[1]) > threshold;
+    if (!early || !late || gap) return observedFailure() || result('inconclusive', 'Sparse post-fix samples leave an important interval unobserved');
     if ((counts[0] < 5 || counts[1] < 5) && !separated) {
       return result('inconclusive', 'Sparse baseline and degradation readings do not consistently straddle the threshold');
     }

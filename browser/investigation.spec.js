@@ -92,6 +92,10 @@ test('workspace navigation, filters, details and screenshots', async ({ page }) 
   await page.getByRole('button', { name: 'Synthetic benchmark' }).click();
   await expect(page.getByRole('heading', { name: 'Synthetic benchmark' })).toBeVisible();
   await expect(page.getByText('held-out synthetic scenarios', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Incident intelligence evaluation' }).click();
+  await expect(page.getByRole('heading', { name: 'Incident intelligence evaluation' })).toBeVisible();
+  await expect(page.getByText(/100,000 synthetic incidents/)).toBeVisible();
+  await expect(page.getByText(/88.2%/)).toBeVisible();
   await page.getByRole('button', { name: 'Introduction' }).click();
   await page.screenshot({ path: screenshots + '/documentation.png', fullPage: true });
   await page.setViewportSize({ width: 768, height: 1024 });
@@ -230,6 +234,7 @@ test('open-set abstention names a missing cause and offers manual collection in 
     expect(added.status()).toBe(201);
   }
   const diagnosis = await (await page.request.get(path + '/intelligence')).json();
+  expect(diagnosis.hypotheses.method).toBe('open-set v4');
   expect(diagnosis.hypotheses.status).toBe('suspected_missing_cause');
   expect(diagnosis.acquisition[0].service).toBe('worker');
   await page.setViewportSize({ width: 390, height: 844 });

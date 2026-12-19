@@ -1,0 +1,341 @@
+{
+  "incorrectAccepted": {
+    "result": {
+      "id": "V1058",
+      "family": 52,
+      "group": "deployment",
+      "rank": 0,
+      "listed": false,
+      "absent": true,
+      "eligible": false,
+      "correct": false,
+      "accepted": true,
+      "top": "H7",
+      "status": "supported",
+      "features": {
+        "candidate": true,
+        "score": 1.6,
+        "margin": 1.82,
+        "sources": 1,
+        "origins": 1,
+        "unexplained": 0.5832,
+        "opposition": 0,
+        "explained": 0.7328691828508611
+      },
+      "heuristic": 2.2333020505679735,
+      "cites": 1,
+      "hits": 0,
+      "expectedCites": 0,
+      "recovery": "partial",
+      "verified": false,
+      "expectedRecovery": "partial"
+    },
+    "expected": {
+      "roots": [],
+      "absent": true,
+      "censored": false,
+      "support": [
+        "E8"
+      ],
+      "recovery": "partial"
+    },
+    "observations": [
+      {
+        "id": "E8",
+        "type": "log",
+        "service": "loom",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-13T02:55:33.416Z",
+        "eventTime": "2025-07-13T02:55:33.416Z",
+        "ingestedAt": "2025-07-13T02:56:58.748Z",
+        "clockOffsetMs": -79414,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-0:E8",
+        "source": "observer-0",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "version canary exceptions",
+          "mode": "local",
+          "status": "error",
+          "trust": "relay",
+          "independenceKey": "5:instrument-0",
+          "signalFamily": "runtime"
+        }
+      },
+      {
+        "id": "E9",
+        "type": "log",
+        "service": "flint",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-13T02:59:45.584Z",
+        "eventTime": "2025-07-13T02:59:45.584Z",
+        "ingestedAt": "2025-07-13T02:59:00.948Z",
+        "clockOffsetMs": 83454,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-0:E9",
+        "source": "observer-0",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "handshake retransmits",
+          "incidentSignal": "network",
+          "mode": "local",
+          "status": "error",
+          "trust": "primary",
+          "independenceKey": "7:instrument-0",
+          "signalFamily": "runtime"
+        }
+      }
+    ]
+  },
+  "omittedRejected": {
+    "result": {
+      "id": "V1001",
+      "family": 50,
+      "group": "deployment",
+      "rank": 0,
+      "listed": false,
+      "absent": true,
+      "eligible": false,
+      "correct": false,
+      "accepted": false,
+      "top": "H11",
+      "status": "suspected_missing_cause",
+      "features": {
+        "candidate": true,
+        "score": 0.7720000000000001,
+        "margin": 0.18880000000000008,
+        "sources": 1,
+        "origins": 1,
+        "unexplained": 3.4400000000000004,
+        "opposition": 0.72,
+        "explained": 0.16099432766099434
+      },
+      "heuristic": -3.386237119786454,
+      "cites": 0,
+      "hits": 0,
+      "expectedCites": 0,
+      "recovery": "pass",
+      "verified": true,
+      "expectedRecovery": "pass"
+    },
+    "expected": {
+      "roots": [],
+      "absent": true,
+      "censored": false,
+      "support": [
+        "E6",
+        "E7"
+      ],
+      "recovery": "pass"
+    },
+    "observations": [
+      {
+        "id": "E6",
+        "type": "log",
+        "service": "opal",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-09T13:26:31.502Z",
+        "eventTime": "2025-07-09T13:26:31.502Z",
+        "ingestedAt": "2025-07-09T13:27:24.776Z",
+        "clockOffsetMs": -42434,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-0:E6",
+        "source": "observer-0",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "new artifact rejects traffic",
+          "incidentSignal": "deployment",
+          "mode": "local",
+          "status": "error",
+          "trust": "primary",
+          "independenceKey": "1:instrument-0",
+          "signalFamily": "runtime"
+        }
+      },
+      {
+        "id": "E7",
+        "type": "trace",
+        "service": "opal",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-09T13:28:18.318Z",
+        "eventTime": "2025-07-09T13:28:18.318Z",
+        "ingestedAt": "2025-07-09T13:29:41.320Z",
+        "clockOffsetMs": -42434,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-1:E7",
+        "source": "observer-1",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "release cohort diverged",
+          "incidentSignal": "deployment",
+          "mode": "local",
+          "status": "error",
+          "trust": "primary",
+          "independenceKey": "1:instrument-1",
+          "signalFamily": "span"
+        }
+      },
+      {
+        "id": "E8",
+        "type": "log",
+        "service": "tidal",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-09T13:25:58.086Z",
+        "eventTime": "2025-07-09T13:25:58.086Z",
+        "ingestedAt": "2025-07-09T13:27:40.056Z",
+        "clockOffsetMs": -54828,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-0:E8",
+        "source": "observer-0",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "remote endpoint rejects requests",
+          "incidentSignal": "external",
+          "mode": "local",
+          "status": "error",
+          "trust": "primary",
+          "independenceKey": "5:instrument-0",
+          "signalFamily": "runtime"
+        }
+      },
+      {
+        "id": "E9",
+        "type": "metric",
+        "service": "tidal",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-09T13:30:51.349Z",
+        "eventTime": "2025-07-09T13:30:51.349Z",
+        "ingestedAt": "2025-07-09T13:32:06.632Z",
+        "clockOffsetMs": -54828,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-5:E9",
+        "source": "observer-5",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "Comparable local probe remained normal",
+          "incidentSignal": "external",
+          "mode": "local",
+          "status": "ok",
+          "polarity": "normal",
+          "trust": "relay",
+          "independenceKey": "5:instrument-5",
+          "signalFamily": "runtime"
+        }
+      },
+      {
+        "id": "E10",
+        "type": "trace",
+        "service": "flint",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-09T13:26:12.066Z",
+        "eventTime": "2025-07-09T13:26:12.066Z",
+        "ingestedAt": "2025-07-09T13:28:29.775Z",
+        "clockOffsetMs": -90472,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-1:E10",
+        "source": "observer-1",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "override routes to inactive zone",
+          "mode": "local",
+          "status": "error",
+          "trust": "relay",
+          "independenceKey": "0:instrument-1",
+          "signalFamily": "span"
+        }
+      }
+    ]
+  },
+  "knownWithheld": {
+    "result": {
+      "id": "V1006",
+      "family": 50,
+      "group": "deployment",
+      "rank": 2,
+      "listed": true,
+      "absent": false,
+      "eligible": true,
+      "correct": false,
+      "accepted": false,
+      "top": "H1",
+      "status": "multiple_plausible",
+      "features": {
+        "candidate": true,
+        "score": 1.6,
+        "margin": 0,
+        "sources": 1,
+        "origins": 1,
+        "unexplained": 0,
+        "opposition": 0,
+        "explained": 0.5
+      },
+      "heuristic": 1.847,
+      "cites": 0,
+      "hits": 0,
+      "expectedCites": 1,
+      "recovery": "pass",
+      "verified": true,
+      "expectedRecovery": "pass"
+    },
+    "expected": {
+      "roots": [
+        "H2"
+      ],
+      "absent": false,
+      "censored": false,
+      "support": [
+        "E7"
+      ],
+      "recovery": "pass"
+    },
+    "observations": [
+      {
+        "id": "E7",
+        "type": "log",
+        "service": "arch",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-09T20:58:14.278Z",
+        "eventTime": "2025-07-09T20:58:14.278Z",
+        "ingestedAt": "2025-07-09T20:58:41.174Z",
+        "clockOffsetMs": -6710,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-0:E7",
+        "source": "observer-0",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "version canary exceptions",
+          "incidentSignal": "deployment",
+          "mode": "local",
+          "status": "error",
+          "trust": "primary",
+          "independenceKey": "2:instrument-0",
+          "signalFamily": "runtime"
+        }
+      },
+      {
+        "id": "E8",
+        "type": "log",
+        "service": "tidal",
+        "environment": "edge-grid",
+        "observedAt": "2025-07-09T20:56:57.850Z",
+        "eventTime": "2025-07-09T20:56:57.850Z",
+        "ingestedAt": "2025-07-09T20:58:25.372Z",
+        "clockOffsetMs": -62108,
+        "clockUncertaintyMs": 2800,
+        "observationKey": "observer-0:E8",
+        "source": "observer-0",
+        "provenance": "v4 simulated instrumentation",
+        "payload": {
+          "message": "transaction lock wait",
+          "incidentSignal": "database",
+          "mode": "local",
+          "status": "error",
+          "trust": "primary",
+          "independenceKey": "5:instrument-0",
+          "signalFamily": "runtime"
+        }
+      }
+    ]
+  },
+  "falseVerification": null
+}

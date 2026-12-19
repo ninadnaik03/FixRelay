@@ -1,0 +1,6757 @@
+{
+  "note": "Exploratory, after the sealed evaluation. The original panel fixes index 7, which excludes index-dependent weak-evidence scenarios. This second panel uses 20 families per challenge cohort, and one deterministic random index per family.",
+  "count": 400,
+  "clean": {
+    "cases": 400,
+    "top1": {
+      "num": 271,
+      "den": 349,
+      "value": 0.7765042979942693
+    },
+    "top3": {
+      "num": 303,
+      "den": 349,
+      "value": 0.8681948424068768
+    },
+    "mrr": {
+      "num": 291.2353279460477,
+      "den": 349,
+      "value": 0.8344851803611681
+    },
+    "selective": {
+      "num": 234,
+      "den": 274,
+      "value": 0.8540145985401459
+    },
+    "coverage": {
+      "num": 274,
+      "den": 400,
+      "value": 0.685
+    },
+    "absentRecall": {
+      "num": 49,
+      "den": 51,
+      "value": 0.9607843137254902
+    },
+    "absentFalseAcceptance": {
+      "num": 2,
+      "den": 51,
+      "value": 0.0392156862745098
+    },
+    "knownRejection": {
+      "num": 59,
+      "den": 315,
+      "value": 0.1873015873015873
+    },
+    "knownAccuracy": {
+      "num": 234,
+      "den": 256,
+      "value": 0.9140625
+    },
+    "attributionPrecision": {
+      "num": 519,
+      "den": 559,
+      "value": 0.9284436493738819
+    },
+    "attributionRecall": {
+      "num": 519,
+      "den": 646,
+      "value": 0.8034055727554179
+    },
+    "recovery": {
+      "f1": {
+        "num": 3.9395657202430403,
+        "den": 4,
+        "value": 0.9848914300607601
+      },
+      "confusion": {
+        "pass": {
+          "pass": 176,
+          "fail": 0,
+          "partial": 7,
+          "inconclusive": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 69,
+          "partial": 0,
+          "inconclusive": 0
+        },
+        "partial": {
+          "pass": 0,
+          "fail": 0,
+          "partial": 82,
+          "inconclusive": 0
+        },
+        "inconclusive": {
+          "pass": 0,
+          "fail": 0,
+          "partial": 0,
+          "inconclusive": 66
+        }
+      },
+      "classes": {
+        "pass": {
+          "precision": {
+            "num": 176,
+            "den": 176,
+            "value": 1
+          },
+          "recall": {
+            "num": 176,
+            "den": 183,
+            "value": 0.9617486338797814
+          },
+          "f1": {
+            "num": 352,
+            "den": 359,
+            "value": 0.9805013927576601
+          }
+        },
+        "fail": {
+          "precision": {
+            "num": 69,
+            "den": 69,
+            "value": 1
+          },
+          "recall": {
+            "num": 69,
+            "den": 69,
+            "value": 1
+          },
+          "f1": {
+            "num": 138,
+            "den": 138,
+            "value": 1
+          }
+        },
+        "partial": {
+          "precision": {
+            "num": 82,
+            "den": 89,
+            "value": 0.9213483146067416
+          },
+          "recall": {
+            "num": 82,
+            "den": 82,
+            "value": 1
+          },
+          "f1": {
+            "num": 164,
+            "den": 171,
+            "value": 0.9590643274853801
+          }
+        },
+        "inconclusive": {
+          "precision": {
+            "num": 66,
+            "den": 66,
+            "value": 1
+          },
+          "recall": {
+            "num": 66,
+            "den": 66,
+            "value": 1
+          },
+          "f1": {
+            "num": 132,
+            "den": 132,
+            "value": 1
+          }
+        }
+      },
+      "availability": {
+        "num": 334,
+        "den": 400,
+        "value": 0.835
+      },
+      "falseVerification": {
+        "num": 0,
+        "den": 217,
+        "value": 0
+      }
+    },
+    "allListedRejection": {
+      "num": 77,
+      "den": 349,
+      "value": 0.22063037249283668
+    }
+  },
+  "commonVocabulary": {
+    "cases": 182,
+    "revised": {
+      "cases": 182,
+      "top1": {
+        "num": 138,
+        "den": 182,
+        "value": 0.7582417582417582
+      },
+      "top3": {
+        "num": 157,
+        "den": 182,
+        "value": 0.8626373626373627
+      },
+      "mrr": {
+        "num": 149.96084373143196,
+        "den": 182,
+        "value": 0.8239606798430328
+      },
+      "selective": {
+        "num": 116,
+        "den": 138,
+        "value": 0.8405797101449275
+      },
+      "coverage": {
+        "num": 138,
+        "den": 182,
+        "value": 0.7582417582417582
+      },
+      "absentRecall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "absentFalseAcceptance": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "knownRejection": {
+        "num": 34,
+        "den": 162,
+        "value": 0.20987654320987653
+      },
+      "knownAccuracy": {
+        "num": 116,
+        "den": 128,
+        "value": 0.90625
+      },
+      "attributionPrecision": {
+        "num": 247,
+        "den": 269,
+        "value": 0.9182156133828996
+      },
+      "attributionRecall": {
+        "num": 247,
+        "den": 324,
+        "value": 0.7623456790123457
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 44,
+        "den": 182,
+        "value": 0.24175824175824176
+      }
+    },
+    "pr5": {
+      "cases": 182,
+      "top1": {
+        "num": 125,
+        "den": 182,
+        "value": 0.6868131868131868
+      },
+      "top3": {
+        "num": 151,
+        "den": 182,
+        "value": 0.8296703296703297
+      },
+      "mrr": {
+        "num": 141.160588023088,
+        "den": 182,
+        "value": 0.7756076265004835
+      },
+      "selective": {
+        "num": 99,
+        "den": 116,
+        "value": 0.853448275862069
+      },
+      "coverage": {
+        "num": 116,
+        "den": 182,
+        "value": 0.6373626373626373
+      },
+      "absentRecall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "absentFalseAcceptance": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "knownRejection": {
+        "num": 50,
+        "den": 162,
+        "value": 0.30864197530864196
+      },
+      "knownAccuracy": {
+        "num": 99,
+        "den": 112,
+        "value": 0.8839285714285714
+      },
+      "attributionPrecision": {
+        "num": 170,
+        "den": 187,
+        "value": 0.9090909090909091
+      },
+      "attributionRecall": {
+        "num": 170,
+        "den": 324,
+        "value": 0.5246913580246914
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 66,
+        "den": 182,
+        "value": 0.3626373626373626
+      }
+    }
+  },
+  "robustness": {
+    "missing-10": {
+      "cases": 400,
+      "top1": {
+        "num": 258,
+        "den": 349,
+        "value": 0.7392550143266475
+      },
+      "top3": {
+        "num": 295,
+        "den": 349,
+        "value": 0.8452722063037249
+      },
+      "mrr": {
+        "num": 280.9075140932338,
+        "den": 349,
+        "value": 0.8048925905250252
+      },
+      "selective": {
+        "num": 216,
+        "den": 258,
+        "value": 0.8372093023255814
+      },
+      "coverage": {
+        "num": 258,
+        "den": 400,
+        "value": 0.645
+      },
+      "absentRecall": {
+        "num": 48,
+        "den": 51,
+        "value": 0.9411764705882353
+      },
+      "absentFalseAcceptance": {
+        "num": 3,
+        "den": 51,
+        "value": 0.058823529411764705
+      },
+      "knownRejection": {
+        "num": 73,
+        "den": 315,
+        "value": 0.23174603174603176
+      },
+      "knownAccuracy": {
+        "num": 216,
+        "den": 242,
+        "value": 0.8925619834710744
+      },
+      "attributionPrecision": {
+        "num": 451,
+        "den": 493,
+        "value": 0.9148073022312373
+      },
+      "attributionRecall": {
+        "num": 451,
+        "den": 646,
+        "value": 0.6981424148606811
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.9311420033779396,
+          "den": 4,
+          "value": 0.9827855008444849
+        },
+        "confusion": {
+          "pass": {
+            "pass": 175,
+            "fail": 0,
+            "partial": 8,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 175,
+              "den": 175,
+              "value": 1
+            },
+            "recall": {
+              "num": 175,
+              "den": 183,
+              "value": 0.9562841530054644
+            },
+            "f1": {
+              "num": 350,
+              "den": 358,
+              "value": 0.9776536312849162
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 90,
+              "value": 0.9111111111111111
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 172,
+              "value": 0.9534883720930233
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 132,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 334,
+          "den": 400,
+          "value": 0.835
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 94,
+        "den": 349,
+        "value": 0.2693409742120344
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.916323936312465,
+          "den": 4,
+          "value": 0.9790809840781163
+        },
+        "confusion": {
+          "pass": {
+            "pass": 175,
+            "fail": 0,
+            "partial": 8,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 68,
+            "partial": 0,
+            "inconclusive": 1
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 175,
+              "den": 175,
+              "value": 1
+            },
+            "recall": {
+              "num": 175,
+              "den": 183,
+              "value": 0.9562841530054644
+            },
+            "f1": {
+              "num": 350,
+              "den": 358,
+              "value": 0.9776536312849162
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 68,
+              "den": 68,
+              "value": 1
+            },
+            "recall": {
+              "num": 68,
+              "den": 69,
+              "value": 0.9855072463768116
+            },
+            "f1": {
+              "num": 136,
+              "den": 137,
+              "value": 0.9927007299270073
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 90,
+              "value": 0.9111111111111111
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 172,
+              "value": 0.9534883720930233
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 67,
+              "value": 0.9850746268656716
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 133,
+              "value": 0.9924812030075187
+            }
+          }
+        },
+        "availability": {
+          "num": 333,
+          "den": 400,
+          "value": 0.8325
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 352,
+        "den": 400,
+        "value": 0.88
+      }
+    },
+    "missing-25": {
+      "cases": 400,
+      "top1": {
+        "num": 232,
+        "den": 349,
+        "value": 0.664756446991404
+      },
+      "top3": {
+        "num": 273,
+        "den": 349,
+        "value": 0.7822349570200573
+      },
+      "mrr": {
+        "num": 260.1295490027688,
+        "den": 349,
+        "value": 0.7453568739334349
+      },
+      "selective": {
+        "num": 186,
+        "den": 236,
+        "value": 0.788135593220339
+      },
+      "coverage": {
+        "num": 236,
+        "den": 400,
+        "value": 0.59
+      },
+      "absentRecall": {
+        "num": 47,
+        "den": 51,
+        "value": 0.9215686274509803
+      },
+      "absentFalseAcceptance": {
+        "num": 4,
+        "den": 51,
+        "value": 0.0784313725490196
+      },
+      "knownRejection": {
+        "num": 95,
+        "den": 315,
+        "value": 0.30158730158730157
+      },
+      "knownAccuracy": {
+        "num": 186,
+        "den": 220,
+        "value": 0.8454545454545455
+      },
+      "attributionPrecision": {
+        "num": 353,
+        "den": 403,
+        "value": 0.8759305210918115
+      },
+      "attributionRecall": {
+        "num": 353,
+        "den": 646,
+        "value": 0.5464396284829721
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.7571473558719664,
+          "den": 4,
+          "value": 0.9392868389679916
+        },
+        "confusion": {
+          "pass": {
+            "pass": 165,
+            "fail": 0,
+            "partial": 10,
+            "inconclusive": 8
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 76,
+            "inconclusive": 6
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 165,
+              "den": 165,
+              "value": 1
+            },
+            "recall": {
+              "num": 165,
+              "den": 183,
+              "value": 0.9016393442622951
+            },
+            "f1": {
+              "num": 330,
+              "den": 348,
+              "value": 0.9482758620689655
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 76,
+              "den": 86,
+              "value": 0.8837209302325582
+            },
+            "recall": {
+              "num": 76,
+              "den": 82,
+              "value": 0.926829268292683
+            },
+            "f1": {
+              "num": 152,
+              "den": 168,
+              "value": 0.9047619047619048
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 80,
+              "value": 0.825
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 146,
+              "value": 0.9041095890410958
+            }
+          }
+        },
+        "availability": {
+          "num": 320,
+          "den": 400,
+          "value": 0.8
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 117,
+        "den": 349,
+        "value": 0.335243553008596
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.7051362447762655,
+          "den": 4,
+          "value": 0.9262840611940664
+        },
+        "confusion": {
+          "pass": {
+            "pass": 165,
+            "fail": 0,
+            "partial": 10,
+            "inconclusive": 8
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 67,
+            "partial": 0,
+            "inconclusive": 2
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 74,
+            "inconclusive": 8
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 165,
+              "den": 165,
+              "value": 1
+            },
+            "recall": {
+              "num": 165,
+              "den": 183,
+              "value": 0.9016393442622951
+            },
+            "f1": {
+              "num": 330,
+              "den": 348,
+              "value": 0.9482758620689655
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 67,
+              "den": 67,
+              "value": 1
+            },
+            "recall": {
+              "num": 67,
+              "den": 69,
+              "value": 0.9710144927536232
+            },
+            "f1": {
+              "num": 134,
+              "den": 136,
+              "value": 0.9852941176470589
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 74,
+              "den": 84,
+              "value": 0.8809523809523809
+            },
+            "recall": {
+              "num": 74,
+              "den": 82,
+              "value": 0.9024390243902439
+            },
+            "f1": {
+              "num": 148,
+              "den": 166,
+              "value": 0.891566265060241
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 84,
+              "value": 0.7857142857142857
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 150,
+              "value": 0.88
+            }
+          }
+        },
+        "availability": {
+          "num": 316,
+          "den": 400,
+          "value": 0.79
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 272,
+        "den": 400,
+        "value": 0.68
+      }
+    },
+    "missing-50": {
+      "cases": 400,
+      "top1": {
+        "num": 189,
+        "den": 349,
+        "value": 0.5415472779369628
+      },
+      "top3": {
+        "num": 235,
+        "den": 349,
+        "value": 0.673352435530086
+      },
+      "mrr": {
+        "num": 224.78839067279463,
+        "den": 349,
+        "value": 0.644092809950701
+      },
+      "selective": {
+        "num": 140,
+        "den": 187,
+        "value": 0.7486631016042781
+      },
+      "coverage": {
+        "num": 187,
+        "den": 400,
+        "value": 0.4675
+      },
+      "absentRecall": {
+        "num": 45,
+        "den": 51,
+        "value": 0.8823529411764706
+      },
+      "absentFalseAcceptance": {
+        "num": 6,
+        "den": 51,
+        "value": 0.11764705882352941
+      },
+      "knownRejection": {
+        "num": 140,
+        "den": 315,
+        "value": 0.4444444444444444
+      },
+      "knownAccuracy": {
+        "num": 140,
+        "den": 175,
+        "value": 0.8
+      },
+      "attributionPrecision": {
+        "num": 226,
+        "den": 273,
+        "value": 0.8278388278388278
+      },
+      "attributionRecall": {
+        "num": 226,
+        "den": 646,
+        "value": 0.3498452012383901
+      },
+      "recovery": {
+        "f1": {
+          "num": 2.382533549670956,
+          "den": 4,
+          "value": 0.595633387417739
+        },
+        "confusion": {
+          "pass": {
+            "pass": 64,
+            "fail": 0,
+            "partial": 5,
+            "inconclusive": 114
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 49,
+            "partial": 0,
+            "inconclusive": 20
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 38,
+            "inconclusive": 44
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 64,
+              "den": 64,
+              "value": 1
+            },
+            "recall": {
+              "num": 64,
+              "den": 183,
+              "value": 0.34972677595628415
+            },
+            "f1": {
+              "num": 128,
+              "den": 247,
+              "value": 0.5182186234817814
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 49,
+              "den": 49,
+              "value": 1
+            },
+            "recall": {
+              "num": 49,
+              "den": 69,
+              "value": 0.7101449275362319
+            },
+            "f1": {
+              "num": 98,
+              "den": 118,
+              "value": 0.8305084745762712
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 38,
+              "den": 43,
+              "value": 0.8837209302325582
+            },
+            "recall": {
+              "num": 38,
+              "den": 82,
+              "value": 0.4634146341463415
+            },
+            "f1": {
+              "num": 76,
+              "den": 125,
+              "value": 0.608
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 244,
+              "value": 0.27049180327868855
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 310,
+              "value": 0.4258064516129032
+            }
+          }
+        },
+        "availability": {
+          "num": 156,
+          "den": 400,
+          "value": 0.39
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 168,
+        "den": 349,
+        "value": 0.4813753581661891
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 1.9328336735035299,
+          "den": 4,
+          "value": 0.48320841837588246
+        },
+        "confusion": {
+          "pass": {
+            "pass": 64,
+            "fail": 0,
+            "partial": 5,
+            "inconclusive": 114
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 21,
+            "partial": 0,
+            "inconclusive": 48
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 34,
+            "inconclusive": 48
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 64,
+              "den": 64,
+              "value": 1
+            },
+            "recall": {
+              "num": 64,
+              "den": 183,
+              "value": 0.34972677595628415
+            },
+            "f1": {
+              "num": 128,
+              "den": 247,
+              "value": 0.5182186234817814
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 21,
+              "den": 21,
+              "value": 1
+            },
+            "recall": {
+              "num": 21,
+              "den": 69,
+              "value": 0.30434782608695654
+            },
+            "f1": {
+              "num": 42,
+              "den": 90,
+              "value": 0.4666666666666667
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 34,
+              "den": 39,
+              "value": 0.8717948717948718
+            },
+            "recall": {
+              "num": 34,
+              "den": 82,
+              "value": 0.4146341463414634
+            },
+            "f1": {
+              "num": 68,
+              "den": 121,
+              "value": 0.5619834710743802
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 276,
+              "value": 0.2391304347826087
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 342,
+              "value": 0.38596491228070173
+            }
+          }
+        },
+        "availability": {
+          "num": 124,
+          "den": 400,
+          "value": 0.31
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 100,
+        "den": 400,
+        "value": 0.25
+      }
+    },
+    "outage": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.757531205495518,
+          "den": 4,
+          "value": 0.9393828013738795
+        },
+        "confusion": {
+          "pass": {
+            "pass": 162,
+            "fail": 0,
+            "partial": 13,
+            "inconclusive": 8
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 78,
+            "inconclusive": 4
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 162,
+              "den": 162,
+              "value": 1
+            },
+            "recall": {
+              "num": 162,
+              "den": 183,
+              "value": 0.8852459016393442
+            },
+            "f1": {
+              "num": 324,
+              "den": 345,
+              "value": 0.9391304347826087
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 78,
+              "den": 91,
+              "value": 0.8571428571428571
+            },
+            "recall": {
+              "num": 78,
+              "den": 82,
+              "value": 0.9512195121951219
+            },
+            "f1": {
+              "num": 156,
+              "den": 173,
+              "value": 0.9017341040462428
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 78,
+              "value": 0.8461538461538461
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 144,
+              "value": 0.9166666666666666
+            }
+          }
+        },
+        "availability": {
+          "num": 322,
+          "den": 400,
+          "value": 0.805
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.7439100963420655,
+          "den": 4,
+          "value": 0.9359775240855164
+        },
+        "confusion": {
+          "pass": {
+            "pass": 162,
+            "fail": 0,
+            "partial": 13,
+            "inconclusive": 8
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 68,
+            "partial": 0,
+            "inconclusive": 1
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 78,
+            "inconclusive": 4
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 162,
+              "den": 162,
+              "value": 1
+            },
+            "recall": {
+              "num": 162,
+              "den": 183,
+              "value": 0.8852459016393442
+            },
+            "f1": {
+              "num": 324,
+              "den": 345,
+              "value": 0.9391304347826087
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 68,
+              "den": 68,
+              "value": 1
+            },
+            "recall": {
+              "num": 68,
+              "den": 69,
+              "value": 0.9855072463768116
+            },
+            "f1": {
+              "num": 136,
+              "den": 137,
+              "value": 0.9927007299270073
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 78,
+              "den": 91,
+              "value": 0.8571428571428571
+            },
+            "recall": {
+              "num": 78,
+              "den": 82,
+              "value": 0.9512195121951219
+            },
+            "f1": {
+              "num": 156,
+              "den": 173,
+              "value": 0.9017341040462428
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 79,
+              "value": 0.8354430379746836
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 145,
+              "value": 0.9103448275862069
+            }
+          }
+        },
+        "availability": {
+          "num": 321,
+          "den": 400,
+          "value": 0.8025
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 376,
+        "den": 400,
+        "value": 0.94
+      }
+    },
+    "channel": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 0.2832618025751073,
+          "den": 4,
+          "value": 0.07081545064377683
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 183
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 69
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 82
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 183,
+              "value": 0
+            },
+            "f1": {
+              "num": 0,
+              "den": 183,
+              "value": 0
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 69,
+              "value": 0
+            },
+            "f1": {
+              "num": 0,
+              "den": 69,
+              "value": 0
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 82,
+              "value": 0
+            },
+            "f1": {
+              "num": 0,
+              "den": 82,
+              "value": 0
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 400,
+              "value": 0.165
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 466,
+              "value": 0.2832618025751073
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 400,
+          "value": 0
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 0.2832618025751073,
+          "den": 4,
+          "value": 0.07081545064377683
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 183
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 69
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 82
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 183,
+              "value": 0
+            },
+            "f1": {
+              "num": 0,
+              "den": 183,
+              "value": 0
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 69,
+              "value": 0
+            },
+            "f1": {
+              "num": 0,
+              "den": 69,
+              "value": 0
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 82,
+              "value": 0
+            },
+            "f1": {
+              "num": 0,
+              "den": 82,
+              "value": 0
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 400,
+              "value": 0.165
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 466,
+              "value": 0.2832618025751073
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 400,
+          "value": 0
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 66,
+        "den": 400,
+        "value": 0.165
+      }
+    },
+    "delayed": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.8178837052062202,
+          "den": 4,
+          "value": 0.9544709263015551
+        },
+        "confusion": {
+          "pass": {
+            "pass": 165,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 11
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 81,
+            "inconclusive": 1
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 165,
+              "den": 165,
+              "value": 1
+            },
+            "recall": {
+              "num": 165,
+              "den": 183,
+              "value": 0.9016393442622951
+            },
+            "f1": {
+              "num": 330,
+              "den": 348,
+              "value": 0.9482758620689655
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 81,
+              "den": 88,
+              "value": 0.9204545454545454
+            },
+            "recall": {
+              "num": 81,
+              "den": 82,
+              "value": 0.9878048780487805
+            },
+            "f1": {
+              "num": 162,
+              "den": 170,
+              "value": 0.9529411764705882
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 78,
+              "value": 0.8461538461538461
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 144,
+              "value": 0.9166666666666666
+            }
+          }
+        },
+        "availability": {
+          "num": 322,
+          "den": 400,
+          "value": 0.805
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.7524358705913903,
+          "den": 4,
+          "value": 0.9381089676478476
+        },
+        "confusion": {
+          "pass": {
+            "pass": 165,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 11
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 66,
+            "partial": 0,
+            "inconclusive": 3
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 79,
+            "inconclusive": 3
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 165,
+              "den": 165,
+              "value": 1
+            },
+            "recall": {
+              "num": 165,
+              "den": 183,
+              "value": 0.9016393442622951
+            },
+            "f1": {
+              "num": 330,
+              "den": 348,
+              "value": 0.9482758620689655
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 69,
+              "value": 0.9565217391304348
+            },
+            "f1": {
+              "num": 132,
+              "den": 135,
+              "value": 0.9777777777777777
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 79,
+              "den": 86,
+              "value": 0.9186046511627907
+            },
+            "recall": {
+              "num": 79,
+              "den": 82,
+              "value": 0.9634146341463414
+            },
+            "f1": {
+              "num": 158,
+              "den": 168,
+              "value": 0.9404761904761905
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 83,
+              "value": 0.7951807228915663
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 149,
+              "value": 0.8859060402684564
+            }
+          }
+        },
+        "availability": {
+          "num": 317,
+          "den": 400,
+          "value": 0.7925
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 383,
+        "den": 400,
+        "value": 0.9575
+      }
+    },
+    "severity": {
+      "cases": 400,
+      "top1": {
+        "num": 188,
+        "den": 349,
+        "value": 0.5386819484240688
+      },
+      "top3": {
+        "num": 235,
+        "den": 349,
+        "value": 0.673352435530086
+      },
+      "mrr": {
+        "num": 223.3352442277365,
+        "den": 349,
+        "value": 0.6399290665551189
+      },
+      "selective": {
+        "num": 143,
+        "den": 190,
+        "value": 0.7526315789473684
+      },
+      "coverage": {
+        "num": 190,
+        "den": 400,
+        "value": 0.475
+      },
+      "absentRecall": {
+        "num": 46,
+        "den": 51,
+        "value": 0.9019607843137255
+      },
+      "absentFalseAcceptance": {
+        "num": 5,
+        "den": 51,
+        "value": 0.09803921568627451
+      },
+      "knownRejection": {
+        "num": 139,
+        "den": 315,
+        "value": 0.44126984126984126
+      },
+      "knownAccuracy": {
+        "num": 143,
+        "den": 176,
+        "value": 0.8125
+      },
+      "attributionPrecision": {
+        "num": 242,
+        "den": 289,
+        "value": 0.8373702422145328
+      },
+      "attributionRecall": {
+        "num": 242,
+        "den": 646,
+        "value": 0.3746130030959752
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.4151690821256038,
+          "den": 4,
+          "value": 0.8537922705314009
+        },
+        "confusion": {
+          "pass": {
+            "pass": 142,
+            "fail": 0,
+            "partial": 8,
+            "inconclusive": 33
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 66,
+            "partial": 0,
+            "inconclusive": 3
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 66,
+            "inconclusive": 16
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 142,
+              "den": 142,
+              "value": 1
+            },
+            "recall": {
+              "num": 142,
+              "den": 183,
+              "value": 0.7759562841530054
+            },
+            "f1": {
+              "num": 284,
+              "den": 325,
+              "value": 0.8738461538461538
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 69,
+              "value": 0.9565217391304348
+            },
+            "f1": {
+              "num": 132,
+              "den": 135,
+              "value": 0.9777777777777777
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 66,
+              "den": 74,
+              "value": 0.8918918918918919
+            },
+            "recall": {
+              "num": 66,
+              "den": 82,
+              "value": 0.8048780487804879
+            },
+            "f1": {
+              "num": 132,
+              "den": 156,
+              "value": 0.8461538461538461
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 118,
+              "value": 0.559322033898305
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 184,
+              "value": 0.717391304347826
+            }
+          }
+        },
+        "availability": {
+          "num": 282,
+          "den": 400,
+          "value": 0.705
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 164,
+        "den": 349,
+        "value": 0.4699140401146132
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.1929449182812664,
+          "den": 4,
+          "value": 0.7982362295703166
+        },
+        "confusion": {
+          "pass": {
+            "pass": 142,
+            "fail": 0,
+            "partial": 8,
+            "inconclusive": 33
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 53,
+            "partial": 0,
+            "inconclusive": 16
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 60,
+            "inconclusive": 22
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 142,
+              "den": 142,
+              "value": 1
+            },
+            "recall": {
+              "num": 142,
+              "den": 183,
+              "value": 0.7759562841530054
+            },
+            "f1": {
+              "num": 284,
+              "den": 325,
+              "value": 0.8738461538461538
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 53,
+              "den": 53,
+              "value": 1
+            },
+            "recall": {
+              "num": 53,
+              "den": 69,
+              "value": 0.7681159420289855
+            },
+            "f1": {
+              "num": 106,
+              "den": 122,
+              "value": 0.8688524590163934
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 60,
+              "den": 68,
+              "value": 0.8823529411764706
+            },
+            "recall": {
+              "num": 60,
+              "den": 82,
+              "value": 0.7317073170731707
+            },
+            "f1": {
+              "num": 120,
+              "den": 150,
+              "value": 0.8
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 137,
+              "value": 0.48175182481751827
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 203,
+              "value": 0.6502463054187192
+            }
+          }
+        },
+        "availability": {
+          "num": 263,
+          "den": 400,
+          "value": 0.6575
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 179,
+        "den": 400,
+        "value": 0.4475
+      }
+    },
+    "jitter-420": {
+      "cases": 400,
+      "top1": {
+        "num": 272,
+        "den": 349,
+        "value": 0.7793696275071633
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.9019946127143,
+        "den": 349,
+        "value": 0.8363954000364306
+      },
+      "selective": {
+        "num": 233,
+        "den": 273,
+        "value": 0.8534798534798534
+      },
+      "coverage": {
+        "num": 273,
+        "den": 400,
+        "value": 0.6825
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 60,
+        "den": 315,
+        "value": 0.19047619047619047
+      },
+      "knownAccuracy": {
+        "num": 233,
+        "den": 255,
+        "value": 0.9137254901960784
+      },
+      "attributionPrecision": {
+        "num": 520,
+        "den": 560,
+        "value": 0.9285714285714286
+      },
+      "attributionRecall": {
+        "num": 520,
+        "den": 646,
+        "value": 0.804953560371517
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.929199161777815,
+          "den": 4,
+          "value": 0.9822997904444537
+        },
+        "confusion": {
+          "pass": {
+            "pass": 175,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 1
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 175,
+              "den": 175,
+              "value": 1
+            },
+            "recall": {
+              "num": 175,
+              "den": 183,
+              "value": 0.9562841530054644
+            },
+            "f1": {
+              "num": 350,
+              "den": 358,
+              "value": 0.9776536312849162
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 89,
+              "value": 0.9213483146067416
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 171,
+              "value": 0.9590643274853801
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 67,
+              "value": 0.9850746268656716
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 133,
+              "value": 0.9924812030075187
+            }
+          }
+        },
+        "availability": {
+          "num": 333,
+          "den": 400,
+          "value": 0.8325
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 78,
+        "den": 349,
+        "value": 0.22349570200573066
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.8901783023023953,
+          "den": 4,
+          "value": 0.9725445755755988
+        },
+        "confusion": {
+          "pass": {
+            "pass": 171,
+            "fail": 0,
+            "partial": 8,
+            "inconclusive": 4
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 171,
+              "den": 171,
+              "value": 1
+            },
+            "recall": {
+              "num": 171,
+              "den": 183,
+              "value": 0.9344262295081968
+            },
+            "f1": {
+              "num": 342,
+              "den": 354,
+              "value": 0.9661016949152542
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 90,
+              "value": 0.9111111111111111
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 172,
+              "value": 0.9534883720930233
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 70,
+              "value": 0.9428571428571428
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 136,
+              "value": 0.9705882352941176
+            }
+          }
+        },
+        "availability": {
+          "num": 330,
+          "den": 400,
+          "value": 0.825
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 382,
+        "den": 400,
+        "value": 0.955
+      }
+    },
+    "duplicate": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.9395657202430403,
+          "den": 4,
+          "value": 0.9848914300607601
+        },
+        "confusion": {
+          "pass": {
+            "pass": 176,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 176,
+              "den": 176,
+              "value": 1
+            },
+            "recall": {
+              "num": 176,
+              "den": 183,
+              "value": 0.9617486338797814
+            },
+            "f1": {
+              "num": 352,
+              "den": 359,
+              "value": 0.9805013927576601
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 89,
+              "value": 0.9213483146067416
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 171,
+              "value": 0.9590643274853801
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 132,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 334,
+          "den": 400,
+          "value": 0.835
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.9395657202430403,
+          "den": 4,
+          "value": 0.9848914300607601
+        },
+        "confusion": {
+          "pass": {
+            "pass": 176,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 176,
+              "den": 176,
+              "value": 1
+            },
+            "recall": {
+              "num": 176,
+              "den": 183,
+              "value": 0.9617486338797814
+            },
+            "f1": {
+              "num": 352,
+              "den": 359,
+              "value": 0.9805013927576601
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 89,
+              "value": 0.9213483146067416
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 171,
+              "value": 0.9590643274853801
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 132,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 334,
+          "den": 400,
+          "value": 0.835
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 400,
+        "den": 400,
+        "value": 1
+      }
+    },
+    "order": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.9395657202430403,
+          "den": 4,
+          "value": 0.9848914300607601
+        },
+        "confusion": {
+          "pass": {
+            "pass": 176,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 176,
+              "den": 176,
+              "value": 1
+            },
+            "recall": {
+              "num": 176,
+              "den": 183,
+              "value": 0.9617486338797814
+            },
+            "f1": {
+              "num": 352,
+              "den": 359,
+              "value": 0.9805013927576601
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 89,
+              "value": 0.9213483146067416
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 171,
+              "value": 0.9590643274853801
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 132,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 334,
+          "den": 400,
+          "value": 0.835
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.9395657202430403,
+          "den": 4,
+          "value": 0.9848914300607601
+        },
+        "confusion": {
+          "pass": {
+            "pass": 176,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 176,
+              "den": 176,
+              "value": 1
+            },
+            "recall": {
+              "num": 176,
+              "den": 183,
+              "value": 0.9617486338797814
+            },
+            "f1": {
+              "num": 352,
+              "den": 359,
+              "value": 0.9805013927576601
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 89,
+              "value": 0.9213483146067416
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 171,
+              "value": 0.9590643274853801
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 132,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 334,
+          "den": 400,
+          "value": 0.835
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 400,
+        "den": 400,
+        "value": 1
+      }
+    },
+    "expansion": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 299,
+        "den": 349,
+        "value": 0.8567335243553008
+      },
+      "mrr": {
+        "num": 288.25924936047926,
+        "den": 349,
+        "value": 0.8259577345572472
+      },
+      "selective": {
+        "num": 234,
+        "den": 276,
+        "value": 0.8478260869565217
+      },
+      "coverage": {
+        "num": 276,
+        "den": 400,
+        "value": 0.69
+      },
+      "absentRecall": {
+        "num": 47,
+        "den": 51,
+        "value": 0.9215686274509803
+      },
+      "absentFalseAcceptance": {
+        "num": 4,
+        "den": 51,
+        "value": 0.0784313725490196
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 563,
+        "value": 0.9218472468916519
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.9395657202430403,
+          "den": 4,
+          "value": 0.9848914300607601
+        },
+        "confusion": {
+          "pass": {
+            "pass": 176,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 176,
+              "den": 176,
+              "value": 1
+            },
+            "recall": {
+              "num": 176,
+              "den": 183,
+              "value": 0.9617486338797814
+            },
+            "f1": {
+              "num": 352,
+              "den": 359,
+              "value": 0.9805013927576601
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 89,
+              "value": 0.9213483146067416
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 171,
+              "value": 0.9590643274853801
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 132,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 334,
+          "den": 400,
+          "value": 0.835
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 3.9395657202430403,
+          "den": 4,
+          "value": 0.9848914300607601
+        },
+        "confusion": {
+          "pass": {
+            "pass": 176,
+            "fail": 0,
+            "partial": 7,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 69,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 82,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 176,
+              "den": 176,
+              "value": 1
+            },
+            "recall": {
+              "num": 176,
+              "den": 183,
+              "value": 0.9617486338797814
+            },
+            "f1": {
+              "num": 352,
+              "den": 359,
+              "value": 0.9805013927576601
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "recall": {
+              "num": 69,
+              "den": 69,
+              "value": 1
+            },
+            "f1": {
+              "num": 138,
+              "den": 138,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 82,
+              "den": 89,
+              "value": 0.9213483146067416
+            },
+            "recall": {
+              "num": 82,
+              "den": 82,
+              "value": 1
+            },
+            "f1": {
+              "num": 164,
+              "den": 171,
+              "value": 0.9590643274853801
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 132,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 334,
+          "den": 400,
+          "value": 0.835
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 385,
+        "den": 400,
+        "value": 0.9625
+      }
+    },
+    "combined": {
+      "cases": 400,
+      "top1": {
+        "num": 227,
+        "den": 349,
+        "value": 0.6504297994269341
+      },
+      "top3": {
+        "num": 260,
+        "den": 349,
+        "value": 0.7449856733524355
+      },
+      "mrr": {
+        "num": 251.78266696604123,
+        "den": 349,
+        "value": 0.7214403064929549
+      },
+      "selective": {
+        "num": 187,
+        "den": 240,
+        "value": 0.7791666666666667
+      },
+      "coverage": {
+        "num": 240,
+        "den": 400,
+        "value": 0.6
+      },
+      "absentRecall": {
+        "num": 46,
+        "den": 51,
+        "value": 0.9019607843137255
+      },
+      "absentFalseAcceptance": {
+        "num": 5,
+        "den": 51,
+        "value": 0.09803921568627451
+      },
+      "knownRejection": {
+        "num": 91,
+        "den": 315,
+        "value": 0.28888888888888886
+      },
+      "knownAccuracy": {
+        "num": 187,
+        "den": 224,
+        "value": 0.8348214285714286
+      },
+      "attributionPrecision": {
+        "num": 354,
+        "den": 408,
+        "value": 0.8676470588235294
+      },
+      "attributionRecall": {
+        "num": 354,
+        "den": 646,
+        "value": 0.5479876160990712
+      },
+      "recovery": {
+        "f1": {
+          "num": 3.4253055422736614,
+          "den": 4,
+          "value": 0.8563263855684153
+        },
+        "confusion": {
+          "pass": {
+            "pass": 139,
+            "fail": 0,
+            "partial": 9,
+            "inconclusive": 35
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 67,
+            "partial": 0,
+            "inconclusive": 2
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 68,
+            "inconclusive": 14
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 139,
+              "den": 139,
+              "value": 1
+            },
+            "recall": {
+              "num": 139,
+              "den": 183,
+              "value": 0.7595628415300546
+            },
+            "f1": {
+              "num": 278,
+              "den": 322,
+              "value": 0.8633540372670807
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 67,
+              "den": 67,
+              "value": 1
+            },
+            "recall": {
+              "num": 67,
+              "den": 69,
+              "value": 0.9710144927536232
+            },
+            "f1": {
+              "num": 134,
+              "den": 136,
+              "value": 0.9852941176470589
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 68,
+              "den": 77,
+              "value": 0.8831168831168831
+            },
+            "recall": {
+              "num": 68,
+              "den": 82,
+              "value": 0.8292682926829268
+            },
+            "f1": {
+              "num": 136,
+              "den": 159,
+              "value": 0.8553459119496856
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 117,
+              "value": 0.5641025641025641
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 183,
+              "value": 0.7213114754098361
+            }
+          }
+        },
+        "availability": {
+          "num": 283,
+          "den": 400,
+          "value": 0.7075
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "allListedRejection": {
+        "num": 114,
+        "den": 349,
+        "value": 0.32664756446991405
+      },
+      "pr5Recovery": {
+        "f1": {
+          "num": 2.7701230236543903,
+          "den": 4,
+          "value": 0.6925307559135976
+        },
+        "confusion": {
+          "pass": {
+            "pass": 113,
+            "fail": 0,
+            "partial": 10,
+            "inconclusive": 60
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 41,
+            "partial": 0,
+            "inconclusive": 28
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 53,
+            "inconclusive": 29
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 66
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 113,
+              "den": 113,
+              "value": 1
+            },
+            "recall": {
+              "num": 113,
+              "den": 183,
+              "value": 0.6174863387978142
+            },
+            "f1": {
+              "num": 226,
+              "den": 296,
+              "value": 0.7635135135135135
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 41,
+              "den": 41,
+              "value": 1
+            },
+            "recall": {
+              "num": 41,
+              "den": 69,
+              "value": 0.5942028985507246
+            },
+            "f1": {
+              "num": 82,
+              "den": 110,
+              "value": 0.7454545454545455
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 53,
+              "den": 63,
+              "value": 0.8412698412698413
+            },
+            "recall": {
+              "num": 53,
+              "den": 82,
+              "value": 0.6463414634146342
+            },
+            "f1": {
+              "num": 106,
+              "den": 145,
+              "value": 0.7310344827586207
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 66,
+              "den": 183,
+              "value": 0.36065573770491804
+            },
+            "recall": {
+              "num": 66,
+              "den": 66,
+              "value": 1
+            },
+            "f1": {
+              "num": 132,
+              "den": 249,
+              "value": 0.5301204819277109
+            }
+          }
+        },
+        "availability": {
+          "num": 217,
+          "den": 400,
+          "value": 0.5425
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 217,
+          "value": 0
+        }
+      },
+      "invariance": {
+        "num": 238,
+        "den": 400,
+        "value": 0.595
+      }
+    }
+  },
+  "acquisition": {
+    "random": {
+      "countBudget": {
+        "0": {
+          "cases": 400,
+          "answers": 234,
+          "bad": 40,
+          "gained": 0,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 274,
+            "den": 400,
+            "value": 0.685
+          },
+          "selective": {
+            "num": 234,
+            "den": 274,
+            "value": 0.8540145985401459
+          },
+          "unresolved": 126,
+          "resolved": 0,
+          "cost": 0,
+          "costPerAdditionalCorrect": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "1": {
+          "cases": 400,
+          "answers": 235,
+          "bad": 39,
+          "gained": 1,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 274,
+            "den": 400,
+            "value": 0.685
+          },
+          "selective": {
+            "num": 235,
+            "den": 274,
+            "value": 0.8576642335766423
+          },
+          "unresolved": 126,
+          "resolved": 0,
+          "cost": 1190,
+          "costPerAdditionalCorrect": {
+            "num": 1190,
+            "den": 1,
+            "value": 1190
+          }
+        },
+        "2": {
+          "cases": 400,
+          "answers": 237,
+          "bad": 38,
+          "gained": 3,
+          "additionalIncorrectAcceptances": -2,
+          "coverage": {
+            "num": 275,
+            "den": 400,
+            "value": 0.6875
+          },
+          "selective": {
+            "num": 237,
+            "den": 275,
+            "value": 0.8618181818181818
+          },
+          "unresolved": 125,
+          "resolved": 1,
+          "cost": 2367,
+          "costPerAdditionalCorrect": {
+            "num": 2367,
+            "den": 3,
+            "value": 789
+          }
+        },
+        "3": {
+          "cases": 400,
+          "answers": 238,
+          "bad": 38,
+          "gained": 4,
+          "additionalIncorrectAcceptances": -2,
+          "coverage": {
+            "num": 276,
+            "den": 400,
+            "value": 0.69
+          },
+          "selective": {
+            "num": 238,
+            "den": 276,
+            "value": 0.8623188405797102
+          },
+          "unresolved": 124,
+          "resolved": 2,
+          "cost": 3524,
+          "costPerAdditionalCorrect": {
+            "num": 3524,
+            "den": 4,
+            "value": 881
+          }
+        },
+        "5": {
+          "cases": 400,
+          "answers": 242,
+          "bad": 36,
+          "gained": 8,
+          "additionalIncorrectAcceptances": -4,
+          "coverage": {
+            "num": 278,
+            "den": 400,
+            "value": 0.695
+          },
+          "selective": {
+            "num": 242,
+            "den": 278,
+            "value": 0.8705035971223022
+          },
+          "unresolved": 122,
+          "resolved": 4,
+          "cost": 5945,
+          "costPerAdditionalCorrect": {
+            "num": 5945,
+            "den": 8,
+            "value": 743.125
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 251,
+          "bad": 35,
+          "gained": 17,
+          "additionalIncorrectAcceptances": -5,
+          "coverage": {
+            "num": 286,
+            "den": 400,
+            "value": 0.715
+          },
+          "selective": {
+            "num": 251,
+            "den": 286,
+            "value": 0.8776223776223776
+          },
+          "unresolved": 114,
+          "resolved": 12,
+          "cost": 11902,
+          "costPerAdditionalCorrect": {
+            "num": 11902,
+            "den": 17,
+            "value": 700.1176470588235
+          }
+        }
+      },
+      "costBudget": {
+        "5": {
+          "cases": 400,
+          "answers": 237,
+          "bad": 39,
+          "gained": 3,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 276,
+            "den": 400,
+            "value": 0.69
+          },
+          "selective": {
+            "num": 237,
+            "den": 276,
+            "value": 0.8586956521739131
+          },
+          "unresolved": 124,
+          "resolved": 2,
+          "cost": 1999,
+          "costPerAdditionalCorrect": {
+            "num": 1999,
+            "den": 3,
+            "value": 666.3333333333334
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 237,
+          "bad": 38,
+          "gained": 3,
+          "additionalIncorrectAcceptances": -2,
+          "coverage": {
+            "num": 275,
+            "den": 400,
+            "value": 0.6875
+          },
+          "selective": {
+            "num": 237,
+            "den": 275,
+            "value": 0.8618181818181818
+          },
+          "unresolved": 125,
+          "resolved": 1,
+          "cost": 3995,
+          "costPerAdditionalCorrect": {
+            "num": 3995,
+            "den": 3,
+            "value": 1331.6666666666667
+          }
+        },
+        "20": {
+          "cases": 400,
+          "answers": 243,
+          "bad": 37,
+          "gained": 9,
+          "additionalIncorrectAcceptances": -3,
+          "coverage": {
+            "num": 280,
+            "den": 400,
+            "value": 0.7
+          },
+          "selective": {
+            "num": 243,
+            "den": 280,
+            "value": 0.8678571428571429
+          },
+          "unresolved": 120,
+          "resolved": 6,
+          "cost": 7994,
+          "costPerAdditionalCorrect": {
+            "num": 7994,
+            "den": 9,
+            "value": 888.2222222222222
+          }
+        },
+        "30": {
+          "cases": 400,
+          "answers": 248,
+          "bad": 34,
+          "gained": 14,
+          "additionalIncorrectAcceptances": -6,
+          "coverage": {
+            "num": 282,
+            "den": 400,
+            "value": 0.705
+          },
+          "selective": {
+            "num": 248,
+            "den": 282,
+            "value": 0.8794326241134752
+          },
+          "unresolved": 118,
+          "resolved": 8,
+          "cost": 11979,
+          "costPerAdditionalCorrect": {
+            "num": 11979,
+            "den": 14,
+            "value": 855.6428571428571
+          }
+        }
+      }
+    },
+    "cheapest": {
+      "countBudget": {
+        "0": {
+          "cases": 400,
+          "answers": 234,
+          "bad": 40,
+          "gained": 0,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 274,
+            "den": 400,
+            "value": 0.685
+          },
+          "selective": {
+            "num": 234,
+            "den": 274,
+            "value": 0.8540145985401459
+          },
+          "unresolved": 126,
+          "resolved": 0,
+          "cost": 0,
+          "costPerAdditionalCorrect": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "1": {
+          "cases": 400,
+          "answers": 234,
+          "bad": 40,
+          "gained": 0,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 274,
+            "den": 400,
+            "value": 0.685
+          },
+          "selective": {
+            "num": 234,
+            "den": 274,
+            "value": 0.8540145985401459
+          },
+          "unresolved": 126,
+          "resolved": 0,
+          "cost": 401,
+          "costPerAdditionalCorrect": {
+            "num": 401,
+            "den": 0,
+            "value": null
+          }
+        },
+        "2": {
+          "cases": 400,
+          "answers": 235,
+          "bad": 40,
+          "gained": 1,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 275,
+            "den": 400,
+            "value": 0.6875
+          },
+          "selective": {
+            "num": 235,
+            "den": 275,
+            "value": 0.8545454545454545
+          },
+          "unresolved": 125,
+          "resolved": 1,
+          "cost": 833,
+          "costPerAdditionalCorrect": {
+            "num": 833,
+            "den": 1,
+            "value": 833
+          }
+        },
+        "3": {
+          "cases": 400,
+          "answers": 237,
+          "bad": 39,
+          "gained": 3,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 276,
+            "den": 400,
+            "value": 0.69
+          },
+          "selective": {
+            "num": 237,
+            "den": 276,
+            "value": 0.8586956521739131
+          },
+          "unresolved": 124,
+          "resolved": 2,
+          "cost": 1410,
+          "costPerAdditionalCorrect": {
+            "num": 1410,
+            "den": 3,
+            "value": 470
+          }
+        },
+        "5": {
+          "cases": 400,
+          "answers": 238,
+          "bad": 40,
+          "gained": 4,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 278,
+            "den": 400,
+            "value": 0.695
+          },
+          "selective": {
+            "num": 238,
+            "den": 278,
+            "value": 0.8561151079136691
+          },
+          "unresolved": 122,
+          "resolved": 4,
+          "cost": 2945,
+          "costPerAdditionalCorrect": {
+            "num": 2945,
+            "den": 4,
+            "value": 736.25
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 244,
+          "bad": 39,
+          "gained": 10,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 283,
+            "den": 400,
+            "value": 0.7075
+          },
+          "selective": {
+            "num": 244,
+            "den": 283,
+            "value": 0.8621908127208481
+          },
+          "unresolved": 117,
+          "resolved": 9,
+          "cost": 7188,
+          "costPerAdditionalCorrect": {
+            "num": 7188,
+            "den": 10,
+            "value": 718.8
+          }
+        }
+      },
+      "costBudget": {
+        "5": {
+          "cases": 400,
+          "answers": 237,
+          "bad": 39,
+          "gained": 3,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 276,
+            "den": 400,
+            "value": 0.69
+          },
+          "selective": {
+            "num": 237,
+            "den": 276,
+            "value": 0.8586956521739131
+          },
+          "unresolved": 124,
+          "resolved": 2,
+          "cost": 1801,
+          "costPerAdditionalCorrect": {
+            "num": 1801,
+            "den": 3,
+            "value": 600.3333333333334
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 240,
+          "bad": 41,
+          "gained": 6,
+          "additionalIncorrectAcceptances": 1,
+          "coverage": {
+            "num": 281,
+            "den": 400,
+            "value": 0.7025
+          },
+          "selective": {
+            "num": 240,
+            "den": 281,
+            "value": 0.8540925266903915
+          },
+          "unresolved": 119,
+          "resolved": 7,
+          "cost": 3799,
+          "costPerAdditionalCorrect": {
+            "num": 3799,
+            "den": 6,
+            "value": 633.1666666666666
+          }
+        },
+        "20": {
+          "cases": 400,
+          "answers": 244,
+          "bad": 39,
+          "gained": 10,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 283,
+            "den": 400,
+            "value": 0.7075
+          },
+          "selective": {
+            "num": 244,
+            "den": 283,
+            "value": 0.8621908127208481
+          },
+          "unresolved": 117,
+          "resolved": 9,
+          "cost": 7653,
+          "costPerAdditionalCorrect": {
+            "num": 7653,
+            "den": 10,
+            "value": 765.3
+          }
+        },
+        "30": {
+          "cases": 400,
+          "answers": 249,
+          "bad": 37,
+          "gained": 15,
+          "additionalIncorrectAcceptances": -3,
+          "coverage": {
+            "num": 286,
+            "den": 400,
+            "value": 0.715
+          },
+          "selective": {
+            "num": 249,
+            "den": 286,
+            "value": 0.8706293706293706
+          },
+          "unresolved": 114,
+          "resolved": 12,
+          "cost": 11200,
+          "costPerAdditionalCorrect": {
+            "num": 11200,
+            "den": 15,
+            "value": 746.6666666666666
+          }
+        }
+      }
+    },
+    "fixed": {
+      "countBudget": {
+        "0": {
+          "cases": 400,
+          "answers": 234,
+          "bad": 40,
+          "gained": 0,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 274,
+            "den": 400,
+            "value": 0.685
+          },
+          "selective": {
+            "num": 234,
+            "den": 274,
+            "value": 0.8540145985401459
+          },
+          "unresolved": 126,
+          "resolved": 0,
+          "cost": 0,
+          "costPerAdditionalCorrect": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "1": {
+          "cases": 400,
+          "answers": 236,
+          "bad": 39,
+          "gained": 2,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 275,
+            "den": 400,
+            "value": 0.6875
+          },
+          "selective": {
+            "num": 236,
+            "den": 275,
+            "value": 0.8581818181818182
+          },
+          "unresolved": 125,
+          "resolved": 1,
+          "cost": 922,
+          "costPerAdditionalCorrect": {
+            "num": 922,
+            "den": 2,
+            "value": 461
+          }
+        },
+        "2": {
+          "cases": 400,
+          "answers": 241,
+          "bad": 39,
+          "gained": 7,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 280,
+            "den": 400,
+            "value": 0.7
+          },
+          "selective": {
+            "num": 241,
+            "den": 280,
+            "value": 0.8607142857142858
+          },
+          "unresolved": 120,
+          "resolved": 6,
+          "cost": 1930,
+          "costPerAdditionalCorrect": {
+            "num": 1930,
+            "den": 7,
+            "value": 275.7142857142857
+          }
+        },
+        "3": {
+          "cases": 400,
+          "answers": 242,
+          "bad": 38,
+          "gained": 8,
+          "additionalIncorrectAcceptances": -2,
+          "coverage": {
+            "num": 280,
+            "den": 400,
+            "value": 0.7
+          },
+          "selective": {
+            "num": 242,
+            "den": 280,
+            "value": 0.8642857142857143
+          },
+          "unresolved": 120,
+          "resolved": 6,
+          "cost": 2922,
+          "costPerAdditionalCorrect": {
+            "num": 2922,
+            "den": 8,
+            "value": 365.25
+          }
+        },
+        "5": {
+          "cases": 400,
+          "answers": 243,
+          "bad": 37,
+          "gained": 9,
+          "additionalIncorrectAcceptances": -3,
+          "coverage": {
+            "num": 280,
+            "den": 400,
+            "value": 0.7
+          },
+          "selective": {
+            "num": 243,
+            "den": 280,
+            "value": 0.8678571428571429
+          },
+          "unresolved": 120,
+          "resolved": 6,
+          "cost": 4945,
+          "costPerAdditionalCorrect": {
+            "num": 4945,
+            "den": 9,
+            "value": 549.4444444444445
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 259,
+          "bad": 23,
+          "gained": 25,
+          "additionalIncorrectAcceptances": -17,
+          "coverage": {
+            "num": 282,
+            "den": 400,
+            "value": 0.705
+          },
+          "selective": {
+            "num": 259,
+            "den": 282,
+            "value": 0.9184397163120568
+          },
+          "unresolved": 118,
+          "resolved": 8,
+          "cost": 13890,
+          "costPerAdditionalCorrect": {
+            "num": 13890,
+            "den": 25,
+            "value": 555.6
+          }
+        }
+      },
+      "costBudget": {
+        "5": {
+          "cases": 400,
+          "answers": 241,
+          "bad": 39,
+          "gained": 7,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 280,
+            "den": 400,
+            "value": 0.7
+          },
+          "selective": {
+            "num": 241,
+            "den": 280,
+            "value": 0.8607142857142858
+          },
+          "unresolved": 120,
+          "resolved": 6,
+          "cost": 2000,
+          "costPerAdditionalCorrect": {
+            "num": 2000,
+            "den": 7,
+            "value": 285.7142857142857
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 242,
+          "bad": 37,
+          "gained": 8,
+          "additionalIncorrectAcceptances": -3,
+          "coverage": {
+            "num": 279,
+            "den": 400,
+            "value": 0.6975
+          },
+          "selective": {
+            "num": 242,
+            "den": 279,
+            "value": 0.8673835125448028
+          },
+          "unresolved": 121,
+          "resolved": 5,
+          "cost": 3999,
+          "costPerAdditionalCorrect": {
+            "num": 3999,
+            "den": 8,
+            "value": 499.875
+          }
+        },
+        "20": {
+          "cases": 400,
+          "answers": 250,
+          "bad": 32,
+          "gained": 16,
+          "additionalIncorrectAcceptances": -8,
+          "coverage": {
+            "num": 282,
+            "den": 400,
+            "value": 0.705
+          },
+          "selective": {
+            "num": 250,
+            "den": 282,
+            "value": 0.8865248226950354
+          },
+          "unresolved": 118,
+          "resolved": 8,
+          "cost": 8000,
+          "costPerAdditionalCorrect": {
+            "num": 8000,
+            "den": 16,
+            "value": 500
+          }
+        },
+        "30": {
+          "cases": 400,
+          "answers": 259,
+          "bad": 26,
+          "gained": 25,
+          "additionalIncorrectAcceptances": -14,
+          "coverage": {
+            "num": 285,
+            "den": 400,
+            "value": 0.7125
+          },
+          "selective": {
+            "num": 259,
+            "den": 285,
+            "value": 0.9087719298245615
+          },
+          "unresolved": 115,
+          "resolved": 11,
+          "cost": 12000,
+          "costPerAdditionalCorrect": {
+            "num": 12000,
+            "den": 25,
+            "value": 480
+          }
+        }
+      }
+    },
+    "pr5": {
+      "countBudget": {
+        "0": {
+          "cases": 400,
+          "answers": 234,
+          "bad": 40,
+          "gained": 0,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 274,
+            "den": 400,
+            "value": 0.685
+          },
+          "selective": {
+            "num": 234,
+            "den": 274,
+            "value": 0.8540145985401459
+          },
+          "unresolved": 126,
+          "resolved": 0,
+          "cost": 0,
+          "costPerAdditionalCorrect": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "1": {
+          "cases": 400,
+          "answers": 238,
+          "bad": 39,
+          "gained": 4,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 277,
+            "den": 400,
+            "value": 0.6925
+          },
+          "selective": {
+            "num": 238,
+            "den": 277,
+            "value": 0.8592057761732852
+          },
+          "unresolved": 123,
+          "resolved": 3,
+          "cost": 647,
+          "costPerAdditionalCorrect": {
+            "num": 647,
+            "den": 4,
+            "value": 161.75
+          }
+        },
+        "2": {
+          "cases": 400,
+          "answers": 246,
+          "bad": 39,
+          "gained": 12,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 285,
+            "den": 400,
+            "value": 0.7125
+          },
+          "selective": {
+            "num": 246,
+            "den": 285,
+            "value": 0.8631578947368421
+          },
+          "unresolved": 115,
+          "resolved": 11,
+          "cost": 1370,
+          "costPerAdditionalCorrect": {
+            "num": 1370,
+            "den": 12,
+            "value": 114.16666666666667
+          }
+        },
+        "3": {
+          "cases": 400,
+          "answers": 251,
+          "bad": 38,
+          "gained": 17,
+          "additionalIncorrectAcceptances": -2,
+          "coverage": {
+            "num": 289,
+            "den": 400,
+            "value": 0.7225
+          },
+          "selective": {
+            "num": 251,
+            "den": 289,
+            "value": 0.8685121107266436
+          },
+          "unresolved": 111,
+          "resolved": 15,
+          "cost": 2153,
+          "costPerAdditionalCorrect": {
+            "num": 2153,
+            "den": 17,
+            "value": 126.6470588235294
+          }
+        },
+        "5": {
+          "cases": 400,
+          "answers": 255,
+          "bad": 39,
+          "gained": 21,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 294,
+            "den": 400,
+            "value": 0.735
+          },
+          "selective": {
+            "num": 255,
+            "den": 294,
+            "value": 0.8673469387755102
+          },
+          "unresolved": 106,
+          "resolved": 20,
+          "cost": 3837,
+          "costPerAdditionalCorrect": {
+            "num": 3837,
+            "den": 21,
+            "value": 182.71428571428572
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 258,
+          "bad": 36,
+          "gained": 24,
+          "additionalIncorrectAcceptances": -4,
+          "coverage": {
+            "num": 294,
+            "den": 400,
+            "value": 0.735
+          },
+          "selective": {
+            "num": 258,
+            "den": 294,
+            "value": 0.8775510204081632
+          },
+          "unresolved": 106,
+          "resolved": 20,
+          "cost": 8963,
+          "costPerAdditionalCorrect": {
+            "num": 8963,
+            "den": 24,
+            "value": 373.4583333333333
+          }
+        }
+      },
+      "costBudget": {
+        "5": {
+          "cases": 400,
+          "answers": 246,
+          "bad": 40,
+          "gained": 12,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 286,
+            "den": 400,
+            "value": 0.715
+          },
+          "selective": {
+            "num": 246,
+            "den": 286,
+            "value": 0.8601398601398601
+          },
+          "unresolved": 114,
+          "resolved": 12,
+          "cost": 1966,
+          "costPerAdditionalCorrect": {
+            "num": 1966,
+            "den": 12,
+            "value": 163.83333333333334
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 253,
+          "bad": 39,
+          "gained": 19,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 292,
+            "den": 400,
+            "value": 0.73
+          },
+          "selective": {
+            "num": 253,
+            "den": 292,
+            "value": 0.8664383561643836
+          },
+          "unresolved": 108,
+          "resolved": 18,
+          "cost": 3888,
+          "costPerAdditionalCorrect": {
+            "num": 3888,
+            "den": 19,
+            "value": 204.6315789473684
+          }
+        },
+        "20": {
+          "cases": 400,
+          "answers": 257,
+          "bad": 35,
+          "gained": 23,
+          "additionalIncorrectAcceptances": -5,
+          "coverage": {
+            "num": 292,
+            "den": 400,
+            "value": 0.73
+          },
+          "selective": {
+            "num": 257,
+            "den": 292,
+            "value": 0.8801369863013698
+          },
+          "unresolved": 108,
+          "resolved": 18,
+          "cost": 7879,
+          "costPerAdditionalCorrect": {
+            "num": 7879,
+            "den": 23,
+            "value": 342.5652173913044
+          }
+        },
+        "30": {
+          "cases": 400,
+          "answers": 261,
+          "bad": 33,
+          "gained": 27,
+          "additionalIncorrectAcceptances": -7,
+          "coverage": {
+            "num": 294,
+            "den": 400,
+            "value": 0.735
+          },
+          "selective": {
+            "num": 261,
+            "den": 294,
+            "value": 0.8877551020408163
+          },
+          "unresolved": 106,
+          "resolved": 20,
+          "cost": 11797,
+          "costPerAdditionalCorrect": {
+            "num": 11797,
+            "den": 27,
+            "value": 436.9259259259259
+          }
+        }
+      }
+    },
+    "revised": {
+      "countBudget": {
+        "0": {
+          "cases": 400,
+          "answers": 234,
+          "bad": 40,
+          "gained": 0,
+          "additionalIncorrectAcceptances": 0,
+          "coverage": {
+            "num": 274,
+            "den": 400,
+            "value": 0.685
+          },
+          "selective": {
+            "num": 234,
+            "den": 274,
+            "value": 0.8540145985401459
+          },
+          "unresolved": 126,
+          "resolved": 0,
+          "cost": 0,
+          "costPerAdditionalCorrect": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "1": {
+          "cases": 400,
+          "answers": 238,
+          "bad": 39,
+          "gained": 4,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 277,
+            "den": 400,
+            "value": 0.6925
+          },
+          "selective": {
+            "num": 238,
+            "den": 277,
+            "value": 0.8592057761732852
+          },
+          "unresolved": 123,
+          "resolved": 3,
+          "cost": 822,
+          "costPerAdditionalCorrect": {
+            "num": 822,
+            "den": 4,
+            "value": 205.5
+          }
+        },
+        "2": {
+          "cases": 400,
+          "answers": 239,
+          "bad": 39,
+          "gained": 5,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 278,
+            "den": 400,
+            "value": 0.695
+          },
+          "selective": {
+            "num": 239,
+            "den": 278,
+            "value": 0.8597122302158273
+          },
+          "unresolved": 122,
+          "resolved": 4,
+          "cost": 1718,
+          "costPerAdditionalCorrect": {
+            "num": 1718,
+            "den": 5,
+            "value": 343.6
+          }
+        },
+        "3": {
+          "cases": 400,
+          "answers": 243,
+          "bad": 38,
+          "gained": 9,
+          "additionalIncorrectAcceptances": -2,
+          "coverage": {
+            "num": 281,
+            "den": 400,
+            "value": 0.7025
+          },
+          "selective": {
+            "num": 243,
+            "den": 281,
+            "value": 0.8647686832740213
+          },
+          "unresolved": 119,
+          "resolved": 7,
+          "cost": 2732,
+          "costPerAdditionalCorrect": {
+            "num": 2732,
+            "den": 9,
+            "value": 303.55555555555554
+          }
+        },
+        "5": {
+          "cases": 400,
+          "answers": 256,
+          "bad": 34,
+          "gained": 22,
+          "additionalIncorrectAcceptances": -6,
+          "coverage": {
+            "num": 290,
+            "den": 400,
+            "value": 0.725
+          },
+          "selective": {
+            "num": 256,
+            "den": 290,
+            "value": 0.8827586206896552
+          },
+          "unresolved": 110,
+          "resolved": 16,
+          "cost": 5095,
+          "costPerAdditionalCorrect": {
+            "num": 5095,
+            "den": 22,
+            "value": 231.5909090909091
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 268,
+          "bad": 28,
+          "gained": 34,
+          "additionalIncorrectAcceptances": -12,
+          "coverage": {
+            "num": 296,
+            "den": 400,
+            "value": 0.74
+          },
+          "selective": {
+            "num": 268,
+            "den": 296,
+            "value": 0.9054054054054054
+          },
+          "unresolved": 104,
+          "resolved": 22,
+          "cost": 11847,
+          "costPerAdditionalCorrect": {
+            "num": 11847,
+            "den": 34,
+            "value": 348.44117647058823
+          }
+        }
+      },
+      "costBudget": {
+        "5": {
+          "cases": 400,
+          "answers": 239,
+          "bad": 39,
+          "gained": 5,
+          "additionalIncorrectAcceptances": -1,
+          "coverage": {
+            "num": 278,
+            "den": 400,
+            "value": 0.695
+          },
+          "selective": {
+            "num": 239,
+            "den": 278,
+            "value": 0.8597122302158273
+          },
+          "unresolved": 122,
+          "resolved": 4,
+          "cost": 2000,
+          "costPerAdditionalCorrect": {
+            "num": 2000,
+            "den": 5,
+            "value": 400
+          }
+        },
+        "10": {
+          "cases": 400,
+          "answers": 248,
+          "bad": 35,
+          "gained": 14,
+          "additionalIncorrectAcceptances": -5,
+          "coverage": {
+            "num": 283,
+            "den": 400,
+            "value": 0.7075
+          },
+          "selective": {
+            "num": 248,
+            "den": 283,
+            "value": 0.8763250883392226
+          },
+          "unresolved": 117,
+          "resolved": 9,
+          "cost": 3981,
+          "costPerAdditionalCorrect": {
+            "num": 3981,
+            "den": 14,
+            "value": 284.35714285714283
+          }
+        },
+        "20": {
+          "cases": 400,
+          "answers": 261,
+          "bad": 30,
+          "gained": 27,
+          "additionalIncorrectAcceptances": -10,
+          "coverage": {
+            "num": 291,
+            "den": 400,
+            "value": 0.7275
+          },
+          "selective": {
+            "num": 261,
+            "den": 291,
+            "value": 0.8969072164948454
+          },
+          "unresolved": 109,
+          "resolved": 17,
+          "cost": 7992,
+          "costPerAdditionalCorrect": {
+            "num": 7992,
+            "den": 27,
+            "value": 296
+          }
+        },
+        "30": {
+          "cases": 400,
+          "answers": 271,
+          "bad": 29,
+          "gained": 37,
+          "additionalIncorrectAcceptances": -11,
+          "coverage": {
+            "num": 300,
+            "den": 400,
+            "value": 0.75
+          },
+          "selective": {
+            "num": 271,
+            "den": 300,
+            "value": 0.9033333333333333
+          },
+          "unresolved": 100,
+          "resolved": 26,
+          "cost": 11971,
+          "costPerAdditionalCorrect": {
+            "num": 11971,
+            "den": 37,
+            "value": 323.5405405405405
+          }
+        }
+      }
+    }
+  },
+  "ablations": {
+    "complete": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      }
+    },
+    "one-hop": {
+      "cases": 400,
+      "top1": {
+        "num": 270,
+        "den": 349,
+        "value": 0.7736389684813754
+      },
+      "top3": {
+        "num": 304,
+        "den": 349,
+        "value": 0.8710601719197708
+      },
+      "mrr": {
+        "num": 290.818661279381,
+        "den": 349,
+        "value": 0.8332912930641289
+      },
+      "selective": {
+        "num": 232,
+        "den": 270,
+        "value": 0.8592592592592593
+      },
+      "coverage": {
+        "num": 270,
+        "den": 400,
+        "value": 0.675
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 63,
+        "den": 315,
+        "value": 0.2
+      },
+      "knownAccuracy": {
+        "num": 232,
+        "den": 252,
+        "value": 0.9206349206349206
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 557,
+        "value": 0.9317773788150808
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 81,
+        "den": 349,
+        "value": 0.23209169054441262
+      }
+    },
+    "multi-hop": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 307,
+        "den": 349,
+        "value": 0.8796561604584527
+      },
+      "mrr": {
+        "num": 292.7478279460477,
+        "den": 349,
+        "value": 0.8388189912494204
+      },
+      "selective": {
+        "num": 234,
+        "den": 272,
+        "value": 0.8602941176470589
+      },
+      "coverage": {
+        "num": 272,
+        "den": 400,
+        "value": 0.68
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 61,
+        "den": 315,
+        "value": 0.19365079365079366
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 254,
+        "value": 0.9212598425196851
+      },
+      "attributionPrecision": {
+        "num": 521,
+        "den": 559,
+        "value": 0.9320214669051878
+      },
+      "attributionRecall": {
+        "num": 521,
+        "den": 646,
+        "value": 0.8065015479876161
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 79,
+        "den": 349,
+        "value": 0.22636103151862463
+      }
+    },
+    "weighted-graph": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 308,
+        "den": 349,
+        "value": 0.8825214899713467
+      },
+      "mrr": {
+        "num": 293.1951963671003,
+        "den": 349,
+        "value": 0.8401008491893992
+      },
+      "selective": {
+        "num": 228,
+        "den": 267,
+        "value": 0.8539325842696629
+      },
+      "coverage": {
+        "num": 267,
+        "den": 400,
+        "value": 0.6675
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 66,
+        "den": 315,
+        "value": 0.20952380952380953
+      },
+      "knownAccuracy": {
+        "num": 228,
+        "den": 249,
+        "value": 0.9156626506024096
+      },
+      "attributionPrecision": {
+        "num": 513,
+        "den": 552,
+        "value": 0.9293478260869565
+      },
+      "attributionRecall": {
+        "num": 513,
+        "den": 646,
+        "value": 0.7941176470588235
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 84,
+        "den": 349,
+        "value": 0.24068767908309455
+      }
+    },
+    "without-rejection": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 285,
+        "value": 0.8210526315789474
+      },
+      "coverage": {
+        "num": 285,
+        "den": 400,
+        "value": 0.7125
+      },
+      "absentRecall": {
+        "num": 38,
+        "den": 51,
+        "value": 0.7450980392156863
+      },
+      "absentFalseAcceptance": {
+        "num": 13,
+        "den": 51,
+        "value": 0.2549019607843137
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 570,
+        "value": 0.9105263157894737
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      }
+    },
+    "without-origins": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.2353279460477,
+        "den": 349,
+        "value": 0.8344851803611681
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      }
+    },
+    "without-temporal": {
+      "cases": 400,
+      "top1": {
+        "num": 271,
+        "den": 349,
+        "value": 0.7765042979942693
+      },
+      "top3": {
+        "num": 303,
+        "den": 349,
+        "value": 0.8681948424068768
+      },
+      "mrr": {
+        "num": 291.3012370369567,
+        "den": 349,
+        "value": 0.8346740316245178
+      },
+      "selective": {
+        "num": 234,
+        "den": 274,
+        "value": 0.8540145985401459
+      },
+      "coverage": {
+        "num": 274,
+        "den": 400,
+        "value": 0.685
+      },
+      "absentRecall": {
+        "num": 49,
+        "den": 51,
+        "value": 0.9607843137254902
+      },
+      "absentFalseAcceptance": {
+        "num": 2,
+        "den": 51,
+        "value": 0.0392156862745098
+      },
+      "knownRejection": {
+        "num": 59,
+        "den": 315,
+        "value": 0.1873015873015873
+      },
+      "knownAccuracy": {
+        "num": 234,
+        "den": 256,
+        "value": 0.9140625
+      },
+      "attributionPrecision": {
+        "num": 519,
+        "den": 559,
+        "value": 0.9284436493738819
+      },
+      "attributionRecall": {
+        "num": 519,
+        "den": 646,
+        "value": 0.8034055727554179
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 77,
+        "den": 349,
+        "value": 0.22063037249283668
+      }
+    },
+    "without-contradiction": {
+      "cases": 400,
+      "top1": {
+        "num": 274,
+        "den": 349,
+        "value": 0.7851002865329513
+      },
+      "top3": {
+        "num": 316,
+        "den": 349,
+        "value": 0.9054441260744985
+      },
+      "mrr": {
+        "num": 298.1398559773559,
+        "den": 349,
+        "value": 0.8542689283018794
+      },
+      "selective": {
+        "num": 229,
+        "den": 258,
+        "value": 0.8875968992248062
+      },
+      "coverage": {
+        "num": 258,
+        "den": 400,
+        "value": 0.645
+      },
+      "absentRecall": {
+        "num": 47,
+        "den": 51,
+        "value": 0.9215686274509803
+      },
+      "absentFalseAcceptance": {
+        "num": 4,
+        "den": 51,
+        "value": 0.0784313725490196
+      },
+      "knownRejection": {
+        "num": 74,
+        "den": 315,
+        "value": 0.23492063492063492
+      },
+      "knownAccuracy": {
+        "num": 229,
+        "den": 241,
+        "value": 0.950207468879668
+      },
+      "attributionPrecision": {
+        "num": 521,
+        "den": 550,
+        "value": 0.9472727272727273
+      },
+      "attributionRecall": {
+        "num": 521,
+        "den": 646,
+        "value": 0.8065015479876161
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "allListedRejection": {
+        "num": 95,
+        "den": 349,
+        "value": 0.2722063037249284
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # CodeZero usage log
 
+## Incident intelligence v4
+
+Standalone Codex implemented and verified the v4 research sprint on `feat/incident-intelligence-v4`. The sprint includes the archived PR #5 comparator, benchmark construction and evaluation, selective diagnosis, evidence acquisition, recovery changes and application integration. CodeZero supported earlier development and remains the destination for engineering handoffs.
+
 ## Advanced reasoning and evaluation
 
 CodeZero supported the initial application and earlier development. Standalone Codex contributed to frontend refinement and advanced reasoning after the 400-tool daily allowance was exhausted. The overnight continuation added the benchmark audit, benchmark v2, recovery and reliability work, and the replay interface.
