@@ -4,7 +4,9 @@ Benchmark v2 stress-tests ranking and recovery on 5,000 primary and 1,000 separa
 
 ## Integrity and validity
 
-The initial HEAD and working tree are recorded separately. All 31 historical v1 files match their original raw-byte digests, and the v1 manifest still passes its own normalized digests. The v1 independent audit reproduced 155/155, but a structural count of scope-matched log and trace links alone scored 128/155. Removing analyst links led to zero recommendations. This is strong evidence that v1's annotation structure explained much of its clean result. [Initial inventory](initial-inventory.txt) · [v1 audit](v1-audit.md)
+The initial HEAD and working tree are recorded separately. All 31 historical v1 digests are preserved. The preservation check accepts LF and CRLF versions of the same UTF-8 text and checks non-text files byte for byte. Comparing the archived digests to the Git blobs at `0502081` found 30 exact matches. Converting the LF blob for `benchmark/v1/checkpoint-ranking.js` to CRLF produced the remaining original digest exactly. The v1 fixture and v2 source manifests already use normalized LF text, and v2 generates its input and label JSONL streams with explicit LF. Their digests are unchanged.
+
+The v1 independent audit reproduced 155/155, but a structural count of scope-matched log and trace links alone scored 128/155. Removing analyst links led to zero recommendations. This is strong evidence that v1's annotation structure explained much of its clean result. [Initial inventory](initial-inventory.txt) · [v1 audit](v1-audit.md)
 
 | Dataset | Development | Validation | Final | Unique families |
 | --- | ---: | ---: | ---: | ---: |

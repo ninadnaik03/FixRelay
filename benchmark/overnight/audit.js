@@ -2,11 +2,12 @@ import { writeFileSync } from 'node:fs';
 import { loadSplit, runtimeInput, verifyFreeze } from '../data.js';
 import { rankHypotheses } from './snapshot/hypotheses.js';
 import { baselineRank } from '../baselines.js';
-import { rng, shuffled, verifyV1, root } from './common.js';
+import { rng, shuffled, root } from './common.js';
+import { verifyHistoricalArtifacts } from './preservation.js';
 
 const random = rng(4011);
 verifyFreeze();
-const integrity = verifyV1();
+const integrity = verifyHistoricalArtifacts();
 const cases = loadSplit('heldout');
 const unlinked = (item) => ({ ...item, hypotheses: item.hypotheses.map((h) => ({ ...h, supportingEvidenceIds: [], contradictingEvidenceIds: [] })) });
 const byScore = (item, score) => ({

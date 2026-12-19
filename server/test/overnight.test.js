@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { casesFor, project, verifyV2 } from '../../benchmark/overnight/data.js';
-import { verifyV1 } from '../../benchmark/overnight/common.js';
+import { verifyHistoricalArtifacts } from '../../benchmark/overnight/preservation.js';
 import { scoreCase } from '../../benchmark/overnight/evaluate.js';
 import { adaptMetrics } from '../../benchmark/overnight/rcaeval.js';
 import { correlate } from '../src/domain/correlation.js';
@@ -18,7 +18,7 @@ const at = (hour, minute = 0) => new Date(Date.UTC(2025, 0, 1, hour, minute)).to
 
 describe('overnight benchmark and reasoning', () => {
   it('preserves the historical checksums and verifies the frozen development split', () => {
-    expect(verifyV1()).toBe(31);
+    expect(verifyHistoricalArtifacts()).toBe(31);
     const frozen = verifyV2('development');
     expect(frozen.splits.development.total).toBe(1000);
     expect(frozen.splits.validation.total).toBe(1000);
