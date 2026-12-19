@@ -1,0 +1,37 @@
+{
+  "total": 50000,
+  "families": 1000,
+  "finalCases": 15000,
+  "challengeCases": 10000,
+  "top1": {
+    "num": 5711,
+    "den": 8259,
+    "value": 0.6914880736166606
+  },
+  "selective": {
+    "num": 4689,
+    "den": 5313,
+    "value": 0.8825522303783173
+  },
+  "coverage": {
+    "num": 5313,
+    "den": 10000,
+    "value": 0.5313
+  },
+  "absentRecall": {
+    "num": 1657,
+    "den": 1741,
+    "value": 0.951751866743251
+  },
+  "priorAbsentRecall": {
+    "num": 390,
+    "den": 1741,
+    "value": 0.22400919012062034
+  },
+  "missingRecovery": {
+    "num": 3.0804517195917946,
+    "den": 4,
+    "value": 0.7701129298979487
+  },
+  "calibrationEce": 0.08836325582022654
+}

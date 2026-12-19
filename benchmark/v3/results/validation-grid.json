@@ -1,0 +1,1298 @@
+[
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 4783,
+    "correct": 4783,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.6377333333333334,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 4783,
+    "correct": 4783,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.6377333333333334,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 4783,
+    "correct": 4783,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.6377333333333334,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 4698,
+    "correct": 4698,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.6264,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 4698,
+    "correct": 4698,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.6264,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 4698,
+    "correct": 4698,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.6264,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 4255,
+    "correct": 4255,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.5673333333333334,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 4255,
+    "correct": 4255,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.5673333333333334,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 4255,
+    "correct": 4255,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.5673333333333334,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3410,
+    "correct": 3410,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45466666666666666,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3410,
+    "correct": 3410,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45466666666666666,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3410,
+    "correct": 3410,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45466666666666666,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3403,
+    "correct": 3403,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4537333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3403,
+    "correct": 3403,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4537333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3403,
+    "correct": 3403,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4537333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3403,
+    "correct": 3403,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4537333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3403,
+    "correct": 3403,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4537333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3403,
+    "correct": 3403,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4537333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3383,
+    "correct": 3383,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45106666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3383,
+    "correct": 3383,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45106666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3383,
+    "correct": 3383,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45106666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3376,
+    "correct": 3376,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45013333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3376,
+    "correct": 3376,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45013333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3376,
+    "correct": 3376,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45013333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3376,
+    "correct": 3376,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45013333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3376,
+    "correct": 3376,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45013333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3376,
+    "correct": 3376,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.45013333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3332,
+    "correct": 3332,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.44426666666666664,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3332,
+    "correct": 3332,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.44426666666666664,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3332,
+    "correct": 3332,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.44426666666666664,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3326,
+    "correct": 3326,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4434666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3326,
+    "correct": 3326,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4434666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3326,
+    "correct": 3326,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4434666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 3326,
+    "correct": 3326,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4434666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 3326,
+    "correct": 3326,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4434666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 3326,
+    "correct": 3326,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.4434666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 2792,
+    "correct": 2792,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.3722666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 2792,
+    "correct": 2792,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.3722666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 2792,
+    "correct": 2792,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.3722666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 2792,
+    "correct": 2792,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.3722666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 2792,
+    "correct": 2792,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.3722666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 2792,
+    "correct": 2792,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.3722666666666667,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 2773,
+    "correct": 2773,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36973333333333336,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 2773,
+    "correct": 2773,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36973333333333336,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 2773,
+    "correct": 2773,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36973333333333336,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 2773,
+    "correct": 2773,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36973333333333336,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 2773,
+    "correct": 2773,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36973333333333336,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 2773,
+    "correct": 2773,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36973333333333336,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 2728,
+    "correct": 2728,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36373333333333335,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 2728,
+    "correct": 2728,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36373333333333335,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 1,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 2728,
+    "correct": 2728,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36373333333333335,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 2728,
+    "correct": 2728,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36373333333333335,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 2728,
+    "correct": 2728,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36373333333333335,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 2,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 2728,
+    "correct": 2728,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.36373333333333335,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1363,
+    "correct": 1363,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.18173333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1363,
+    "correct": 1363,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.18173333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1363,
+    "correct": 1363,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.18173333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1356,
+    "correct": 1356,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1808,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1356,
+    "correct": 1356,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1808,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1356,
+    "correct": 1356,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1808,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1356,
+    "correct": 1356,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1808,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1356,
+    "correct": 1356,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1808,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 0.3,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1356,
+    "correct": 1356,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1808,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1354,
+    "correct": 1354,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.18053333333333332,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1354,
+    "correct": 1354,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.18053333333333332,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1354,
+    "correct": 1354,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.18053333333333332,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1347,
+    "correct": 1347,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1796,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1347,
+    "correct": 1347,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1796,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1347,
+    "correct": 1347,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1796,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1347,
+    "correct": 1347,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1796,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1347,
+    "correct": 1347,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1796,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 0.7,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1347,
+    "correct": 1347,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.1796,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1333,
+    "correct": 1333,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17773333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1333,
+    "correct": 1333,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17773333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 1.55,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1333,
+    "correct": 1333,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17773333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1327,
+    "correct": 1327,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17693333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1327,
+    "correct": 1327,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17693333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.25,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1327,
+    "correct": 1327,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17693333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 0.7
+    },
+    "accepted": 1327,
+    "correct": 1327,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17693333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 0.86
+    },
+    "accepted": 1327,
+    "correct": 1327,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17693333333333333,
+    "choice": 1
+  },
+  {
+    "policy": {
+      "minSources": 3,
+      "minScore": 2.9,
+      "minMargin": 1.2,
+      "unknownRatio": 1.05
+    },
+    "accepted": 1327,
+    "correct": 1327,
+    "absent": 1275,
+    "rejected": 1275,
+    "accuracy": 1,
+    "missingRecall": 1,
+    "coverage": 0.17693333333333333,
+    "choice": 1
+  }
+]

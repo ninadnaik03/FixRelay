@@ -25,11 +25,17 @@ Evidence requires `source`, `service`, `environment`, ISO `observedAt`, `provena
 
 Structured event producers can supply `eventTime`, `ingestedAt`, `clockOffsetMs`, `clockUncertaintyMs` and a stable `observationKey`. Offset is reported clock time minus true time. Replay considers both ingestion and saved addition time. With no `at` it uses the latest observations. Omitting `exclude` includes all evidence available at the selected instant. Exclusions never write to MongoDB.
 
+An instrument that reports a local diagnostic can set `payload.mode` to `local`, `payload.incidentSignal` to `deployment`, `configuration`, `infrastructure`, `external` or `capacity`, and `payload.status` to `error`. Use `payload.polarity: "normal"` for a comparable normal measurement. Set `payload.independenceKey` to the originating instrument or pipeline when it is known. Multiple forwarded records from one origin should reuse that key. `payload.trust` may be `primary` or `relay`. These are declared evidence properties, and the application does not authenticate their quality.
+
+Intelligence and replay results add diagnosis status and, on abstention, up to three manual evidence recommendations. The ranking may cite `unknown.evidenceIds` for local signals not represented by any candidate. Scores remain heuristic evidence points. The CodeZero handoff and Markdown export include the same reasons and supported citations.
+
 The evidence, hypothesis, deployment and recovery append endpoints accept an optional `Idempotency-Key` header containing up to 128 alphanumeric characters, dots, hyphens or underscores. The first append returns 201. Identical retries return 200 with `Idempotency-Replayed: true`. Reusing a key with different data in the same investigation and append endpoint returns 409.
 
 Recovery requires `service`, `environment`, `metric`, `unit`, `threshold`, `direction` (`below` or `above`) and `beforeWindow`. For statistical recovery, supply `baselineWindow`, `afterWindow`, and `evidenceIds` citing at least five matching metric observations at distinct times per window. The assessment uses cited samples and can return `pass`, `partial`, `fail` or `inconclusive`. Uncited `samples` arrays cannot verify recovery. Unknown IDs are rejected. Legacy requests using numeric `before` and optional `after` retain the threshold assessment. `analysis.recovery.verified` is true only when all required metrics show stable recovery in three cited windows.
 
-For clock-aligned verification, also supply ISO `incidentTime` and `fixTime`, and `windowBounds` mapping each named window to its ISO start and end. Optional `toleranceMs` defaults to 120,000 and is capped at 300,000. Even within tolerance, a post-fix observation must be strictly later than the fix across its full reported clock uncertainty interval.
+For clock-aligned verification, also supply ISO `incidentTime` and `fixTime`, and `windowBounds` mapping each named window to its ISO start and end. Optional `toleranceMs` expands window bounds up to 300,000 ms. A post-fix observation must still be strictly later than the fix across its full reported clock uncertainty interval.
+
+The API uses sparse clock-aligned verification for these dated assessments. Its default tolerance is 240,000 ms, and it requires at least three distinct baseline, three degraded, and four post-fix times with sustained early and late coverage. The legacy and historical benchmark entry points still use their original rules.
 
 Hypotheses accept optional `category`, `service`, `environment`, `supportingEvidenceIds` and `contradictingEvidenceIds`. Evidence IDs must already exist. A recommendation needs scoped diagnostic support. Metric payloads may include a numeric `baseline` for degradation findings.
 

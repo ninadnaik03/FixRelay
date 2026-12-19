@@ -213,6 +213,37 @@ test('persisted intelligence, graph, verified code and aggregate recovery', asyn
   expect(await exported.text()).toContain('src/checkout.js');
 });
 
+test('open-set abstention names a missing cause and offers manual collection in the mobile workspace', async ({ page }) => {
+  const created = await page.request.post(base + 'api/investigations', { data: { title: 'Missing candidate browser case', service: 'checkout', environment: 'staging', synthetic: true } });
+  expect(created.status()).toBe(201);
+  const item = await created.json();
+  const path = base + 'api/investigations/' + item._id;
+  const candidate = await page.request.post(path + '/hypotheses', { data: { text: 'Checkout timeout policy', category: 'configuration', service: 'checkout' } });
+  expect(candidate.status()).toBe(201);
+  for (const [minute, service, source, signal] of [
+    [1, 'checkout', 'configuration monitor', 'configuration'], [2, 'worker', 'worker runtime', 'capacity'], [3, 'worker', 'backlog probe', 'capacity']
+  ]) {
+    const observedAt = '2026-01-01T10:0' + minute + ':00Z';
+    const added = await page.request.post(path + '/evidence', { data: { service, environment: 'staging', type: 'log', observedAt,
+      eventTime: observedAt, source, provenance: 'isolated browser source',
+      payload: { mode: 'local', incidentSignal: signal, status: 'error', trust: 'primary', independenceKey: source } } });
+    expect(added.status()).toBe(201);
+  }
+  const diagnosis = await (await page.request.get(path + '/intelligence')).json();
+  expect(diagnosis.hypotheses.status).toBe('suspected_missing_cause');
+  expect(diagnosis.acquisition[0].service).toBe('worker');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + '#' + item._id);
+  await page.getByRole('tab', { name: 'Evidence' }).click();
+  await expect(page.getByText('Suspected missing root cause.', { exact: true })).toBeVisible();
+  const collection = page.getByRole('region', { name: 'Recommended evidence' });
+  await expect(collection.getByText('worker', { exact: true }).first()).toBeVisible();
+  await expect(collection.getByText('Collection is manual.', { exact: false }).first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const exported = await page.request.get(path + '/export?format=markdown');
+  expect(await exported.text()).toContain('Unexplained diagnostics');
+});
+
 test('mobile layouts have no horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base);

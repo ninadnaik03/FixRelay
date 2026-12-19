@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import Replay from './Replay.jsx';
+import EvidenceRecommendations from './EvidenceRecommendations.jsx';
 import logo from './logo.svg';
 import processFlow from './process-flow.svg';
 import benchmark from '../../benchmark/results/heldout/app-summary.json';
+import openSetBenchmark from '../../benchmark/v3/results/app-summary.json';
 
 async function api(path, options = {}) {
   const response = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...options });
@@ -18,6 +20,21 @@ const tabs = ['Overview', 'Evidence', 'Code changes', 'Recovery', 'Replay'];
 function Field({ label, ...props }) { return <label className="field"><span>{label}</span><input {...props}/></label>; }
 
 const percent = (value) => (100 * value).toFixed(1) + '%';
+
+function OpenSetBenchmark() {
+  const summary = openSetBenchmark;
+  return <>
+    <p>Synthetic v3 evaluated {summary.total.toLocaleString()} incidents from {summary.families.toLocaleString()} families, including {summary.challengeCases.toLocaleString()} shifted challenge cases.</p>
+    <dl className="metadata">
+      <div><dt>Challenge Top-1</dt><dd>{percent(summary.top1.value)} ({summary.top1.num}/{summary.top1.den})</dd></div>
+      <div><dt>Accuracy when answering</dt><dd>{percent(summary.selective.value)} ({summary.selective.num}/{summary.selective.den})</dd></div>
+      <div><dt>Challenge coverage</dt><dd>{percent(summary.coverage.value)}</dd></div>
+      <div><dt>Abstention when the cause was absent</dt><dd>{percent(summary.absentRecall.value)} ({summary.absentRecall.num}/{summary.absentRecall.den})</dd></div>
+    </dl>
+    <p>On the same challenge, the previous engine abstained on {percent(summary.priorAbsentRecall.value)} of omitted causes. Recovery macro-F1 with 25% missing observations was {summary.missingRecovery.value.toFixed(3)}.</p>
+    <p>These are synthetic research results. Operational diagnosis displays evidence points and reasons for abstention.</p>
+  </>;
+}
 
 function BenchmarkSummary() {
   const { metrics } = benchmark;
@@ -104,10 +121,12 @@ function Intelligence({ item }) {
   useEffect(() => { let active = true; Promise.all([api('/investigations/' + item._id + '/intelligence'), api('/investigations/' + item._id + '/graph')]).then(([intelligence, graph]) => { if (active) setData({ ...intelligence, graph }); }).catch(() => { if (active) setData(null); }); return () => { active = false; }; }, [item._id, item.evidence.length, item.hypotheses.length]);
   return <section className="intelligence"><h3>Incident intelligence</h3>{data ? <>
     <p>{data.hypotheses.abstain ? 'No leading hypothesis: ' + data.hypotheses.reason : 'Leading hypothesis: ' + data.hypotheses.ranked[0].text}</p>
+    {data.hypotheses.status === 'suspected_missing_cause' && <p><strong>Suspected missing root cause.</strong> Review observations <code>{data.hypotheses.unknown.evidenceIds.join(', ')}</code>.</p>}
+    <EvidenceRecommendations actions={data.acquisition}/>
     {!!data.hypotheses.ranked.length && <details><summary>Ranked hypotheses and score breakdown</summary>
       <p>Scores are heuristic evidence points. Candidate margin: {data.hypotheses.margin}. Duplicate observations ignored: {data.hypotheses.duplicateObservations}.</p>
       <ol>{data.hypotheses.ranked.map((candidate) => <li key={candidate.id}>
-        <strong>{candidate.text}</strong> · {candidate.score} points
+        <strong>{candidate.text}</strong> · {Number(candidate.score.toFixed(2))} points
         {candidate.missing.map((reason) => <p key={reason}>{reason}</p>)}
         {!!candidate.contributions.length && <ul>{candidate.contributions.map((part, index) => <li key={index}>
           {part.points > 0 ? '+' : ''}{part.points} {part.reason} <code>{part.evidenceIds.join(', ')}</code>
@@ -130,7 +149,7 @@ function Recovery({ item, analysis, setDialog }) {
   const result = analysis?.recovery;
   return <><p className="aggregate-recovery">Overall recovery: <strong>{result?.classification || 'inconclusive'}</strong> · {result?.reason || 'No assessment'}</p>
     <div className="sectionhead"><h3>Recovery assessments</h3><button onClick={() => setDialog('recovery')}>+ Classify recovery</button></div>
-    <p>Statistical verification needs at least five cited metric observations per window, with comparable scope and units.</p>
+    <p>Verification requires comparable baseline, degraded and post-fix evidence. Clock-aligned checks also require sustained observations after the fix.</p>
     {item.recovery.map((entry, index) => {
       const metric = result?.metrics[index];
       return <article className="entry" key={entry.id}>
@@ -160,7 +179,8 @@ const chapters = [
   { title: 'CodeZero handoff', body: <><p>The Code changes tab produces an evidence-linked prompt. Copy it into CodeZero or export Markdown. It separates observed facts, hypotheses, conflicts and missing information. It does not make a code change automatically.</p></> },
   { title: 'Recovery verification', body: <><p>Recovery compares a before and after value against a threshold. Missing after values, mismatched service or environment, and identical windows are inconclusive. A pass or fail is a deterministic threshold result, not proof of causation.</p></> },
   { title: 'API reference', body: <><p>All paths start with /api. Errors return an error object with code and message.</p><pre>GET /health{'\n'}GET, POST /investigations{'\n'}GET, PATCH /investigations/:id{'\n'}POST /investigations/:id/evidence{'\n'}POST /investigations/:id/hypotheses{'\n'}POST /investigations/:id/deployments{'\n'}POST /investigations/:id/recovery{'\n'}GET /investigations/:id/analysis{'\n'}GET /investigations/:id/intelligence{'\n'}GET /investigations/:id/graph{'\n'}GET /investigations/:id/handoff{'\n'}GET /investigations/:id/export?format=markdown</pre></> },
-  { title: 'Synthetic benchmark', body: <BenchmarkSummary/> }
+  { title: 'Synthetic benchmark', body: <BenchmarkSummary/> },
+  { title: 'Open-set evaluation', body: <OpenSetBenchmark/> }
 ];
 function Documentation({ chapter, setChapter }) { return <div className="docs"><nav className="docs-nav" aria-label="Documentation chapters"><div className="docs-nav-label">Contents</div>{chapters.map((entry, index) => <button type="button" key={entry.title} className={chapter === index ? "active" : ""} onClick={() => setChapter(index)}>{entry.title}</button>)}</nav><article className="docs-article">{chapter === 0 ? <><div className="docs-crumb">Documentation　/　Introduction</div><div className="docs-hero"><div><div className="docs-wordmark"><img src={logo} alt=""/>FixRelay</div><h1>From incident to resolution.</h1><p>Investigate software incidents, connect evidence to code, and verify recovery in one traceable workspace.</p><div className="docs-actions"><button className="primary" onClick={() => setChapter(1)}>Get started</button><button onClick={() => setChapter(2)}>Explore the architecture ↗</button></div></div><div className="docs-flow"><img src={processFlow} alt="Signal to evidence to code to recovery"/></div></div><section className="docs-process"><h2>How FixRelay works</h2><div><section><strong>Investigate</strong><p>Create an investigation, capture evidence, and understand the incident.</p></section><section><strong>Trace the evidence</strong><p>Link observations and hypotheses to a CodeZero handoff.</p></section><section><strong>Verify the fix</strong><p>Classify measured recovery and keep a clear audit trail.</p></section></div></section><p className="docs-disclaimer">The included scenarios are synthetic. There is no live Vörr connection.</p></> : <><div className="docs-crumb">Documentation　/　{chapters[chapter].title}</div><h1>{chapters[chapter].title}</h1>{chapters[chapter].body}</>}</article></div>; }
 function Dialog({ name, item, close, submit }) {

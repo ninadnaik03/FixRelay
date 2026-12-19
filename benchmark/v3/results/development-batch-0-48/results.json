@@ -1,0 +1,1558 @@
+{
+  "split": "development",
+  "batch": {
+    "offset": 0,
+    "limit": 48
+  },
+  "version": 3,
+  "decisionDigest": "ddc51f1216cfc82ea988999bfabf0a3c53970cd35287f6c05080deda20b472e7",
+  "scenarios": 48,
+  "families": 1,
+  "panel": 0,
+  "policy": {
+    "minSources": 1,
+    "minScore": 1.55,
+    "minMargin": 0.3,
+    "unknownRatio": 0.7
+  },
+  "strongest": "weighted",
+  "gain": {
+    "pr4": 0.06976744186046513,
+    "strongest": 0.18604651162790697
+  },
+  "intervals": {
+    "top1": {
+      "low": 0.8604651162790697,
+      "high": 0.8604651162790697,
+      "replicates": 250
+    },
+    "gainPr4": {
+      "low": 0.06976744186046512,
+      "high": 0.06976744186046512,
+      "replicates": 250
+    },
+    "gainStrongest": {
+      "low": 0.18604651162790697,
+      "high": 0.18604651162790697,
+      "replicates": 250
+    },
+    "selective": {
+      "low": 1,
+      "high": 1,
+      "replicates": 250
+    },
+    "coverage": {
+      "low": 0.7083333333333334,
+      "high": 0.7083333333333334,
+      "replicates": 250
+    },
+    "absentRecall": {
+      "low": 1,
+      "high": 1,
+      "replicates": 250
+    }
+  },
+  "comparisons": {
+    "revised": {
+      "cases": 48,
+      "top1": {
+        "num": 37,
+        "den": 43,
+        "value": 0.8604651162790697
+      },
+      "top3": {
+        "num": 38,
+        "den": 43,
+        "value": 0.8837209302325582
+      },
+      "mrr": {
+        "num": 38.30277777777778,
+        "den": 43,
+        "value": 0.8907622739018087
+      },
+      "selective": {
+        "num": 34,
+        "den": 34,
+        "value": 1
+      },
+      "coverage": {
+        "num": 34,
+        "den": 48,
+        "value": 0.7083333333333334
+      },
+      "absentRecall": {
+        "num": 5,
+        "den": 5,
+        "value": 1
+      },
+      "absentFalseAcceptance": {
+        "num": 0,
+        "den": 5,
+        "value": 0
+      },
+      "knownRejection": {
+        "num": 6,
+        "den": 40,
+        "value": 0.15
+      },
+      "knownAccuracy": {
+        "num": 34,
+        "den": 34,
+        "value": 1
+      },
+      "attributionPrecision": {
+        "num": 52,
+        "den": 52,
+        "value": 1
+      },
+      "attributionRecall": {
+        "num": 52,
+        "den": 70,
+        "value": 0.7428571428571429
+      },
+      "recovery": {
+        "f1": {
+          "num": 4,
+          "den": 4,
+          "value": 1
+        },
+        "confusion": {
+          "pass": {
+            "pass": 23,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 9,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 6,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 10
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 23,
+              "den": 23,
+              "value": 1
+            },
+            "recall": {
+              "num": 23,
+              "den": 23,
+              "value": 1
+            },
+            "f1": {
+              "num": 46,
+              "den": 46,
+              "value": 1
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 9,
+              "den": 9,
+              "value": 1
+            },
+            "recall": {
+              "num": 9,
+              "den": 9,
+              "value": 1
+            },
+            "f1": {
+              "num": 18,
+              "den": 18,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 6,
+              "den": 6,
+              "value": 1
+            },
+            "recall": {
+              "num": 6,
+              "den": 6,
+              "value": 1
+            },
+            "f1": {
+              "num": 12,
+              "den": 12,
+              "value": 1
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 10,
+              "den": 10,
+              "value": 1
+            },
+            "recall": {
+              "num": 10,
+              "den": 10,
+              "value": 1
+            },
+            "f1": {
+              "num": 20,
+              "den": 20,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 38,
+          "den": 48,
+          "value": 0.7916666666666666
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 25,
+          "value": 0
+        }
+      }
+    },
+    "random": {
+      "cases": 48,
+      "top1": {
+        "num": 5,
+        "den": 43,
+        "value": 0.11627906976744186
+      },
+      "top3": {
+        "num": 13,
+        "den": 43,
+        "value": 0.3023255813953488
+      },
+      "mrr": {
+        "num": 12.984195379783612,
+        "den": 43,
+        "value": 0.301958032087991
+      },
+      "selective": {
+        "num": 5,
+        "den": 48,
+        "value": 0.10416666666666667
+      },
+      "coverage": {
+        "num": 48,
+        "den": 48,
+        "value": 1
+      },
+      "absentRecall": {
+        "num": 0,
+        "den": 5,
+        "value": 0
+      },
+      "absentFalseAcceptance": {
+        "num": 5,
+        "den": 5,
+        "value": 1
+      },
+      "knownRejection": {
+        "num": 0,
+        "den": 40,
+        "value": 0
+      },
+      "knownAccuracy": {
+        "num": 5,
+        "den": 40,
+        "value": 0.125
+      },
+      "attributionPrecision": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "attributionRecall": {
+        "num": 0,
+        "den": 70,
+        "value": 0
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      }
+    },
+    "temporal": {
+      "cases": 48,
+      "top1": {
+        "num": 27,
+        "den": 43,
+        "value": 0.627906976744186
+      },
+      "top3": {
+        "num": 33,
+        "den": 43,
+        "value": 0.7674418604651163
+      },
+      "mrr": {
+        "num": 31.277594627594624,
+        "den": 43,
+        "value": 0.727385921571968
+      },
+      "selective": {
+        "num": 27,
+        "den": 48,
+        "value": 0.5625
+      },
+      "coverage": {
+        "num": 48,
+        "den": 48,
+        "value": 1
+      },
+      "absentRecall": {
+        "num": 0,
+        "den": 5,
+        "value": 0
+      },
+      "absentFalseAcceptance": {
+        "num": 5,
+        "den": 5,
+        "value": 1
+      },
+      "knownRejection": {
+        "num": 0,
+        "den": 40,
+        "value": 0
+      },
+      "knownAccuracy": {
+        "num": 27,
+        "den": 40,
+        "value": 0.675
+      },
+      "attributionPrecision": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "attributionRecall": {
+        "num": 0,
+        "den": 70,
+        "value": 0
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      }
+    },
+    "keyword": {
+      "cases": 48,
+      "top1": {
+        "num": 3,
+        "den": 43,
+        "value": 0.06976744186046512
+      },
+      "top3": {
+        "num": 14,
+        "den": 43,
+        "value": 0.32558139534883723
+      },
+      "mrr": {
+        "num": 11.765122785711018,
+        "den": 43,
+        "value": 0.2736075066444423
+      },
+      "selective": {
+        "num": 3,
+        "den": 48,
+        "value": 0.0625
+      },
+      "coverage": {
+        "num": 48,
+        "den": 48,
+        "value": 1
+      },
+      "absentRecall": {
+        "num": 0,
+        "den": 5,
+        "value": 0
+      },
+      "absentFalseAcceptance": {
+        "num": 5,
+        "den": 5,
+        "value": 1
+      },
+      "knownRejection": {
+        "num": 0,
+        "den": 40,
+        "value": 0
+      },
+      "knownAccuracy": {
+        "num": 3,
+        "den": 40,
+        "value": 0.075
+      },
+      "attributionPrecision": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "attributionRecall": {
+        "num": 0,
+        "den": 70,
+        "value": 0
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      }
+    },
+    "weighted": {
+      "cases": 48,
+      "top1": {
+        "num": 29,
+        "den": 43,
+        "value": 0.6744186046511628
+      },
+      "top3": {
+        "num": 33,
+        "den": 43,
+        "value": 0.7674418604651163
+      },
+      "mrr": {
+        "num": 32.134737484737485,
+        "den": 43,
+        "value": 0.7473194763892438
+      },
+      "selective": {
+        "num": 29,
+        "den": 48,
+        "value": 0.6041666666666666
+      },
+      "coverage": {
+        "num": 48,
+        "den": 48,
+        "value": 1
+      },
+      "absentRecall": {
+        "num": 0,
+        "den": 5,
+        "value": 0
+      },
+      "absentFalseAcceptance": {
+        "num": 5,
+        "den": 5,
+        "value": 1
+      },
+      "knownRejection": {
+        "num": 0,
+        "den": 40,
+        "value": 0
+      },
+      "knownAccuracy": {
+        "num": 29,
+        "den": 40,
+        "value": 0.725
+      },
+      "attributionPrecision": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "attributionRecall": {
+        "num": 0,
+        "den": 70,
+        "value": 0
+      },
+      "recovery": {
+        "f1": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "confusion": {
+          "pass": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "recall": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            },
+            "f1": {
+              "num": 0,
+              "den": 0,
+              "value": null
+            }
+          }
+        },
+        "availability": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      }
+    },
+    "pr4": {
+      "cases": 48,
+      "top1": {
+        "num": 34,
+        "den": 43,
+        "value": 0.7906976744186046
+      },
+      "top3": {
+        "num": 40,
+        "den": 43,
+        "value": 0.9302325581395349
+      },
+      "mrr": {
+        "num": 37.453968253968256,
+        "den": 43,
+        "value": 0.8710225175341455
+      },
+      "selective": {
+        "num": 12,
+        "den": 18,
+        "value": 0.6666666666666666
+      },
+      "coverage": {
+        "num": 18,
+        "den": 48,
+        "value": 0.375
+      },
+      "absentRecall": {
+        "num": 1,
+        "den": 5,
+        "value": 0.2
+      },
+      "absentFalseAcceptance": {
+        "num": 4,
+        "den": 5,
+        "value": 0.8
+      },
+      "knownRejection": {
+        "num": 28,
+        "den": 40,
+        "value": 0.7
+      },
+      "knownAccuracy": {
+        "num": 12,
+        "den": 12,
+        "value": 1
+      },
+      "attributionPrecision": {
+        "num": 18,
+        "den": 24,
+        "value": 0.75
+      },
+      "attributionRecall": {
+        "num": 18,
+        "den": 70,
+        "value": 0.2571428571428571
+      },
+      "recovery": {
+        "f1": {
+          "num": 4,
+          "den": 4,
+          "value": 1
+        },
+        "confusion": {
+          "pass": {
+            "pass": 23,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "fail": {
+            "pass": 0,
+            "fail": 9,
+            "partial": 0,
+            "inconclusive": 0
+          },
+          "partial": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 6,
+            "inconclusive": 0
+          },
+          "inconclusive": {
+            "pass": 0,
+            "fail": 0,
+            "partial": 0,
+            "inconclusive": 10
+          }
+        },
+        "classes": {
+          "pass": {
+            "precision": {
+              "num": 23,
+              "den": 23,
+              "value": 1
+            },
+            "recall": {
+              "num": 23,
+              "den": 23,
+              "value": 1
+            },
+            "f1": {
+              "num": 46,
+              "den": 46,
+              "value": 1
+            }
+          },
+          "fail": {
+            "precision": {
+              "num": 9,
+              "den": 9,
+              "value": 1
+            },
+            "recall": {
+              "num": 9,
+              "den": 9,
+              "value": 1
+            },
+            "f1": {
+              "num": 18,
+              "den": 18,
+              "value": 1
+            }
+          },
+          "partial": {
+            "precision": {
+              "num": 6,
+              "den": 6,
+              "value": 1
+            },
+            "recall": {
+              "num": 6,
+              "den": 6,
+              "value": 1
+            },
+            "f1": {
+              "num": 12,
+              "den": 12,
+              "value": 1
+            }
+          },
+          "inconclusive": {
+            "precision": {
+              "num": 10,
+              "den": 10,
+              "value": 1
+            },
+            "recall": {
+              "num": 10,
+              "den": 10,
+              "value": 1
+            },
+            "f1": {
+              "num": 20,
+              "den": 20,
+              "value": 1
+            }
+          }
+        },
+        "availability": {
+          "num": 38,
+          "den": 48,
+          "value": 0.7916666666666666
+        },
+        "falseVerification": {
+          "num": 0,
+          "den": 25,
+          "value": 0
+        }
+      }
+    }
+  },
+  "risk": {
+    "heuristic": {
+      "area": 0.0376959180270107,
+      "points": [
+        {
+          "coverage": 0.020833333333333332,
+          "risk": 0,
+          "threshold": 6.353
+        },
+        {
+          "coverage": 0.125,
+          "risk": 0,
+          "threshold": 6.248000000000001
+        },
+        {
+          "coverage": 0.14583333333333334,
+          "risk": 0,
+          "threshold": 5.630000000000001
+        },
+        {
+          "coverage": 0.16666666666666666,
+          "risk": 0,
+          "threshold": 5.5600000000000005
+        },
+        {
+          "coverage": 0.1875,
+          "risk": 0,
+          "threshold": 5.49
+        },
+        {
+          "coverage": 0.20833333333333334,
+          "risk": 0,
+          "threshold": 4.833
+        },
+        {
+          "coverage": 0.3125,
+          "risk": 0,
+          "threshold": 4.728
+        },
+        {
+          "coverage": 0.3333333333333333,
+          "risk": 0,
+          "threshold": 4.11
+        },
+        {
+          "coverage": 0.375,
+          "risk": 0,
+          "threshold": 4.005
+        },
+        {
+          "coverage": 0.4166666666666667,
+          "risk": 0,
+          "threshold": 3.4480000000000004
+        },
+        {
+          "coverage": 0.4375,
+          "risk": 0,
+          "threshold": 3.3080000000000003
+        },
+        {
+          "coverage": 0.5208333333333334,
+          "risk": 0,
+          "threshold": 3.2380000000000004
+        },
+        {
+          "coverage": 0.5416666666666666,
+          "risk": 0,
+          "threshold": 3.2079999999999997
+        },
+        {
+          "coverage": 0.5625,
+          "risk": 0,
+          "threshold": 2.6900000000000004
+        },
+        {
+          "coverage": 0.6875,
+          "risk": 0,
+          "threshold": 2.62
+        },
+        {
+          "coverage": 0.7083333333333334,
+          "risk": 0,
+          "threshold": 2.515
+        },
+        {
+          "coverage": 0.7291666666666666,
+          "risk": 0,
+          "threshold": 2.4800000000000004
+        },
+        {
+          "coverage": 0.75,
+          "risk": 0,
+          "threshold": 1.788
+        },
+        {
+          "coverage": 0.7916666666666666,
+          "risk": 0.05263157894736842,
+          "threshold": 1.718
+        },
+        {
+          "coverage": 0.8125,
+          "risk": 0.07692307692307693,
+          "threshold": 1.24
+        },
+        {
+          "coverage": 0.9166666666666666,
+          "risk": 0.1590909090909091,
+          "threshold": 0
+        },
+        {
+          "coverage": 0.9375,
+          "risk": 0.17777777777777778,
+          "threshold": -0.6520000000000001
+        },
+        {
+          "coverage": 0.9583333333333334,
+          "risk": 0.1956521739130435,
+          "threshold": -0.687
+        },
+        {
+          "coverage": 1,
+          "risk": 0.22916666666666666,
+          "threshold": -1.7600000000000002
+        }
+      ],
+      "byCoverage": {
+        "0.25": {
+          "coverage": 0.3125,
+          "accuracy": 1
+        },
+        "0.5": {
+          "coverage": 0.5208333333333334,
+          "accuracy": 1
+        },
+        "0.75": {
+          "coverage": 0.75,
+          "accuracy": 1
+        },
+        "0.9": {
+          "coverage": 0.9166666666666666,
+          "accuracy": 0.8409090909090909
+        }
+      },
+      "byAccuracy": {
+        "0.85": 0.8125,
+        "0.9": 0.8125,
+        "0.95": 0.75
+      }
+    },
+    "calibrated": {
+      "area": 0.042079448329448335,
+      "points": [
+        {
+          "coverage": 0.7291666666666666,
+          "risk": 0,
+          "threshold": 1
+        },
+        {
+          "coverage": 0.8125,
+          "risk": 0.07692307692307693,
+          "threshold": 0.3113342898134864
+        },
+        {
+          "coverage": 0.9166666666666666,
+          "risk": 0.1590909090909091,
+          "threshold": 0.024676850763807285
+        },
+        {
+          "coverage": 1,
+          "risk": 0.22916666666666666,
+          "threshold": 0
+        }
+      ],
+      "byCoverage": {
+        "0.25": {
+          "coverage": 0.7291666666666666,
+          "accuracy": 1
+        },
+        "0.5": {
+          "coverage": 0.7291666666666666,
+          "accuracy": 1
+        },
+        "0.75": {
+          "coverage": 0.8125,
+          "accuracy": 0.9230769230769231
+        },
+        "0.9": {
+          "coverage": 0.9166666666666666,
+          "accuracy": 0.8409090909090909
+        }
+      },
+      "byAccuracy": {
+        "0.85": 0.8125,
+        "0.9": 0.8125,
+        "0.95": 0.7291666666666666
+      }
+    }
+  },
+  "calibration": {
+    "preferred": "isotonic",
+    "logistic": {
+      "count": 48,
+      "brier": 0.06573459819083034,
+      "ece": 0.09812908947036318,
+      "bins": [
+        {
+          "from": 0,
+          "to": 0.1,
+          "n": 9,
+          "sum": 0.38728791451400346,
+          "positives": 1,
+          "predicted": 0.04303199050155594,
+          "actual": 0.1111111111111111
+        },
+        {
+          "from": 0.1,
+          "to": 0.2,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.2,
+          "to": 0.3,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.3,
+          "to": 0.4,
+          "n": 1,
+          "sum": 0.3472704038903055,
+          "positives": 0,
+          "predicted": 0.3472704038903055,
+          "actual": 0
+        },
+        {
+          "from": 0.4,
+          "to": 0.5,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.5,
+          "to": 0.6,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.6,
+          "to": 0.7,
+          "n": 12,
+          "sum": 8.124936882066082,
+          "positives": 10,
+          "predicted": 0.6770780735055069,
+          "actual": 0.8333333333333334
+        },
+        {
+          "from": 0.7,
+          "to": 0.8,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.8,
+          "to": 0.9,
+          "n": 8,
+          "sum": 6.841722545322059,
+          "positives": 8,
+          "predicted": 0.8552153181652574,
+          "actual": 1
+        },
+        {
+          "from": 0.9,
+          "to": 1,
+          "n": 18,
+          "sum": 17.283126767410728,
+          "positives": 18,
+          "predicted": 0.960173709300596,
+          "actual": 1
+        }
+      ]
+    },
+    "isotonic": {
+      "count": 48,
+      "brier": 0.03580705445246209,
+      "ece": 0.023374018863227274,
+      "bins": [
+        {
+          "from": 0,
+          "to": 0.1,
+          "n": 9,
+          "sum": 0.12338425381903642,
+          "positives": 1,
+          "predicted": 0.013709361535448491,
+          "actual": 0.1111111111111111
+        },
+        {
+          "from": 0.1,
+          "to": 0.2,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.2,
+          "to": 0.3,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.3,
+          "to": 0.4,
+          "n": 4,
+          "sum": 1.2453371592539455,
+          "positives": 1,
+          "predicted": 0.3113342898134864,
+          "actual": 0.25
+        },
+        {
+          "from": 0.4,
+          "to": 0.5,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.5,
+          "to": 0.6,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.6,
+          "to": 0.7,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.7,
+          "to": 0.8,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.8,
+          "to": 0.9,
+          "n": 0,
+          "sum": 0,
+          "positives": 0,
+          "predicted": null,
+          "actual": null
+        },
+        {
+          "from": 0.9,
+          "to": 1,
+          "n": 35,
+          "sum": 35,
+          "positives": 35,
+          "predicted": 1,
+          "actual": 1
+        }
+      ]
+    }
+  },
+  "detection": {
+    "auroc": 0.9906976744186046,
+    "auprc": 0.9111111111111111,
+    "positives": 5,
+    "negatives": 43
+  },
+  "examples": {
+    "acceptedUnknown": null,
+    "rejectedUnknown": {
+      "id": "I1",
+      "family": 0,
+      "group": "deployment",
+      "absent": true,
+      "censored": false,
+      "listed": false,
+      "eligible": false,
+      "correct": false,
+      "accepted": false,
+      "rank": 0,
+      "top": "H2",
+      "status": "suspected_missing_cause",
+      "features": {
+        "score": 0.65,
+        "margin": 1.205,
+        "sources": 1,
+        "unexplained": 2.25,
+        "opposition": 0,
+        "explained": 0.22413793103448276
+      },
+      "heuristic": -0.6520000000000001,
+      "hits": 0,
+      "cites": 0,
+      "expectedCites": 0,
+      "recovery": "partial",
+      "verified": false,
+      "expectedRecovery": "partial",
+      "recoveryReason": "Required metrics show mixed or unstable recovery"
+    },
+    "missedKnown": {
+      "id": "I0",
+      "family": 0,
+      "group": "deployment",
+      "absent": false,
+      "censored": false,
+      "listed": true,
+      "eligible": true,
+      "correct": false,
+      "accepted": false,
+      "rank": 5,
+      "top": "H1",
+      "status": "insufficient_evidence",
+      "features": {
+        "score": 0.65,
+        "margin": 1.03,
+        "sources": 1,
+        "unexplained": 0,
+        "opposition": 0,
+        "explained": 1
+      },
+      "heuristic": 1.718,
+      "hits": 0,
+      "cites": 0,
+      "expectedCites": 1,
+      "recovery": "fail",
+      "verified": false,
+      "expectedRecovery": "fail",
+      "recoveryReason": "Required metrics remain degraded"
+    },
+    "falseRecovery": null
+  },
+  "hardware": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+    "logical": 8,
+    "memory": 8301043712
+  },
+  "repeatedEvaluations": 288,
+  "elapsedMs": 91
+}

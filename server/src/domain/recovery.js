@@ -1,8 +1,8 @@
 import { assessAlignedRecovery } from './aligned-recovery.js';
 
-export function classifyRecovery(record, investigation) {
+export function classifyRecovery(record, investigation, options = {}) {
   if (record.service !== investigation.service || record.environment !== investigation.environment) return { classification: 'inconclusive', reason: 'Service or environment differs from investigation' };
-  if (record.windowBounds || record.fixTime || record.incidentTime) return assessAlignedRecovery(record, investigation);
+  if (record.windowBounds || record.fixTime || record.incidentTime) return assessAlignedRecovery(record, investigation, options);
   if (record.baselineWindow || record.samples) return assessWindows(record, investigation);
   if (record.after === undefined || !record.afterWindow) return { classification: 'inconclusive', reason: 'After measurement or window is missing' };
   if (record.beforeWindow === record.afterWindow) return { classification: 'inconclusive', reason: 'Before and after windows must differ' };
@@ -65,12 +65,12 @@ function assessWindows(record, investigation) {
   return { ...analyzeRecoveryWindows({ baseline, degraded, after, threshold: record.threshold, direction: record.direction, minimum: 5 }), evidenceIds, method: 'three-window' };
 }
 
-export function aggregateRecovery(investigation) {
+export function aggregateRecovery(investigation, options = {}) {
   const records = investigation.recovery || [];
   if (!records.length) return { classification: 'inconclusive', reason: 'No recovery assessments', evidenceIds: [], metrics: [], verified: false };
   const evidence = investigation.evidence || [];
   const metrics = records.map((record) => {
-    if (record.windowBounds || record.fixTime || record.incidentTime) return { metric: record.metric, ...assessAlignedRecovery(record, investigation) };
+    if (record.windowBounds || record.fixTime || record.incidentTime) return { metric: record.metric, ...assessAlignedRecovery(record, investigation, options) };
     if (record.baselineWindow || record.samples) return { metric: record.metric, ...assessWindows(record, investigation) };
     const linked = evidence.filter((entry) => (record.evidenceIds || []).includes(entry.id));
     const match = (entry, window, value) => entry.type === 'metric' && entry.service === record.service && entry.environment === record.environment && entry.payload?.name === record.metric && entry.payload?.unit === record.unit && entry.payload?.window === window && entry.payload?.value === value && Number.isFinite(Date.parse(entry.observedAt));
@@ -87,7 +87,7 @@ export function aggregateRecovery(investigation) {
   if (classes.has('inconclusive')) classification = 'inconclusive';
   else if (classes.has('partial') || (classes.has('pass') && classes.has('fail'))) classification = 'partial';
   else if (classes.has('fail')) classification = 'fail';
-  const verified = classification === 'pass' && metrics.every((entry) => ['three-window', 'clock-aligned'].includes(entry.method));
+  const verified = classification === 'pass' && metrics.every((entry) => ['three-window', 'clock-aligned', 'clock-aligned-sparse'].includes(entry.method));
   const reasons = { pass: verified ? 'All required metrics show stable recovery' : 'Legacy threshold pass without statistical verification', fail: 'Required metrics remain degraded', partial: 'Required metrics show mixed or unstable recovery', inconclusive: 'Recovery evidence is incomplete or contradictory' };
   return { classification, verified, reason: reasons[classification], evidenceIds: [...new Set(metrics.flatMap((entry) => entry.evidenceIds))].sort(), metrics };
 }

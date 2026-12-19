@@ -29,6 +29,8 @@ Each handoff includes observed facts, ordered hypotheses with signed contributio
 
 ## Structured observations and chronological replay
 
+The application adds an open-set diagnostic pass for producer-declared local signals, and allows sparse verification for clock-aligned telemetry. See the [v3 algorithms, comparative results and limits](open-set/report.md). The original ranking and recovery entry points remain available to replay v1 and v2.
+
 When observations include event time or observation identity, FixRelay can score modality-specific log and trace evidence without analyst links. It compares mechanism terms to the observation's service, applies contradiction penalties, limits repeated source contributions and checks directed caller paths. Temporal evidence adds weight only when the entire event uncertainty interval precedes the impact interval. The acceptance gate requires at least two direct evidence points and a lead of 1.45 heuristic points. The [v2 report](overnight/report.md) documents the distribution shift that still defeats this gate.
 
 Clock-aligned recovery applies event time minus the source clock offset. It considers both ends of the reported uncertainty interval before assigning a cited sample to a configured phase. Post-fix readings must be entirely after the fix. A pass also requires coverage across 40% of the configured post-fix interval and at least two observations in the latter 45%. Phase safety, temporal coverage, robust summaries and category agreement are conjunctive checks.

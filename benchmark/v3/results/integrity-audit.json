@@ -1,0 +1,81 @@
+{
+  "methodology": "Exploratory controls on fixed panels after freezing the engine. The count and position shortcuts are fit on validation. Injected omissions are prepared by the evaluator before invoking diagnosis.",
+  "audits": {
+    "final": {
+      "cases": 600,
+      "countOnlyMissingDetection": {
+        "auroc": 0.5275937068054314,
+        "auprc": 0.18784233739203343,
+        "positives": 98,
+        "negatives": 502
+      },
+      "positionsOnlyTop1": {
+        "num": 53,
+        "den": 502,
+        "value": 0.10557768924302789
+      },
+      "uniqueScopeSignalTop1": {
+        "num": 410,
+        "den": 502,
+        "value": 0.8167330677290837
+      },
+      "primarySignalTop1": {
+        "num": 416,
+        "den": 502,
+        "value": 0.8286852589641435
+      },
+      "forcedRemovalAbstention": {
+        "num": 502,
+        "den": 502,
+        "value": 1
+      },
+      "structuralSimilarity": {
+        "families": 300,
+        "medianNearest": 0.9090909090909091,
+        "p90Nearest": 0.9428571428571428,
+        "exactRepresentationMatches": 0,
+        "nearAbove90": 174,
+        "grammarPatterns": 511,
+        "identicalGrammar": 89
+      }
+    },
+    "challenge": {
+      "cases": 400,
+      "countOnlyMissingDetection": {
+        "auroc": 0.4246969696969698,
+        "auprc": 0.15493514663383673,
+        "positives": 70,
+        "negatives": 330
+      },
+      "positionsOnlyTop1": {
+        "num": 37,
+        "den": 330,
+        "value": 0.11212121212121212
+      },
+      "uniqueScopeSignalTop1": {
+        "num": 237,
+        "den": 330,
+        "value": 0.7181818181818181
+      },
+      "primarySignalTop1": {
+        "num": 212,
+        "den": 330,
+        "value": 0.6424242424242425
+      },
+      "forcedRemovalAbstention": {
+        "num": 313,
+        "den": 330,
+        "value": 0.9484848484848485
+      },
+      "structuralSimilarity": {
+        "families": 200,
+        "medianNearest": 0.14814814814814814,
+        "p90Nearest": 0.21212121212121213,
+        "exactRepresentationMatches": 0,
+        "nearAbove90": 0,
+        "grammarPatterns": 388,
+        "identicalGrammar": 24
+      }
+    }
+  }
+}
