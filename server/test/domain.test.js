@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { coverage } from '../src/domain/coverage.js';
 import { conflicts } from '../src/domain/conflicts.js';
-import { classifyRecovery, aggregateRecovery } from '../src/domain/recovery.js';
+import { classifyRecovery, aggregateRecovery, analyzeRecoveryWindows } from '../src/domain/recovery.js';
 import { handoff } from '../src/domain/handoff.js';
 
 const base = { service: 'checkout', environment: 'staging' };
@@ -35,5 +35,13 @@ describe('deterministic analysis', () => {
     expect(aggregateRecovery({ ...base, evidence, recovery: [{ ...record, threshold: 0 }] }).classification).toBe('fail');
     expect(aggregateRecovery({ ...base, evidence, recovery: [{ ...record, evidenceIds: [] }] }).classification).toBe('inconclusive');
     expect(aggregateRecovery({ ...base, evidence: [...evidence, make('E3', 'after', 5, '2026-01-01T11:00:00Z')], recovery: [{ ...record, evidenceIds: ['E1', 'E2', 'E3'] }] }).classification).toBe('inconclusive');
+  });
+
+  it('requires stable post-fix samples across three windows', () => {
+    const input = { baseline: [1, 1, 2], degraded: [8, 9, 7], after: [1, 2, 1], threshold: 2 };
+    expect(analyzeRecoveryWindows(input).classification).toBe('pass');
+    expect(analyzeRecoveryWindows({ ...input, after: [1, 2, 5] }).classification).toBe('partial');
+    expect(analyzeRecoveryWindows({ ...input, after: [8, 9, 8] }).classification).toBe('fail');
+    expect(analyzeRecoveryWindows({ ...input, after: [1, 2] }).classification).toBe('inconclusive');
   });
 });

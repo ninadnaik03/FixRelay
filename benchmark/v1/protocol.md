@@ -1,0 +1,28 @@
+# FixRelay synthetic benchmark v1 protocol
+
+Freeze this protocol and the inputs and labels before any scoring. The manifest records SHA-256 content digests. The runner checks these files before use. Fixture generation is deterministic. During implementation use the 60 development cases only. Use the 180 held-out cases after selecting the final implementation and configuration. A later engineering iteration requires another untouched benchmark version for independent claims.
+
+## Cases and split
+
+There are 48 mechanism families with five variants each. The development family counts by category (in generator order) are 2, 2, 2, 2, 1, 1, 1, 1. The held-out family counts are 6, 4, 4, 4, 5, 5, 4, 4. Family assignment is fixed by manifest and never randomized across variants. All cases have five competing candidates. Category totals are 40 deployment, 30 configuration, 30 external, 30 database/infrastructure, 30 conflicting, 30 insufficient, 25 misleading timing, and 25 partial/failed recovery.
+
+Each family describes a causal mechanism and a service pair. Variants change environment, release history, evidence ambiguity and source, timestamps, telemetry length, or recovery state. Cases share a generator and observational conventions across families. Candidate links represent initial analyst annotations and can be incomplete or wrong. The generator separately marks diagnostic evidence. Generic symptom and timing citations do not count as diagnostic root-cause support. Cases with insufficient evidence have no assessable root label. The post-fix outcome is assigned by the simulation and independently assessed from the observations. The runner passes only the investigation item to the runtime. Labels, case ID, group, family, and split belong to evaluation only.
+
+## Measures
+
+- Top-1, Top-3, and reciprocal rank use all labelled root cases, including cases on which the engine abstains. An absent root has reciprocal rank zero. Report case counts and paired Top-1 difference from the strongest baseline (highest held-out Top-1).
+- Selective accuracy uses all accepted cases. An accepted unlabelled/insufficient case is incorrect. Coverage uses all cases. Insufficient-evidence abstention recall uses the insufficient cases only.
+- Evidence attribution precision micro-averages unique evidence ID and polarity pairs from nonzero direct supporting and contradicting contributions for the top accepted candidate. Score references on all accepted predictions, with those for a wrong/unknown cause counted as incorrect. This does not assess completeness, contextual or timing references.
+- Recovery macro-F1 is the mean across pass, fail, partial and inconclusive in the confusion matrix. A class with neither predictions nor ground truth has undefined F1 and is omitted from the mean. False verification is a predicted pass among expected non-pass cases.
+- Handoff reference validity checks grounding of every emitted evidence reference against the investigation evidence IDs. Separately test that verified file lists come from GitHub verification. Empty denominators are reported as null.
+- p95 is the nearest-rank percentile of elapsed time for ranking only, one warm in-process invocation per held-out case per repetition, 20 repetitions, after five warm-up sweeps. Record sample counts, workload size, Node, OS, CPU and RAM. Database, network, rendering and process launch are outside the timing scope.
+- Use 1,000 deterministic percentile bootstrap replicates clustered by family within category for proportion, MRR, F1 and paired Top-1 improvement intervals. Label intervals as descriptive simulation intervals. For boundary estimates, intervals may be degenerate. Report latency as distribution percentiles.
+- Risk-coverage uses confidence ordering on all cases with ties grouped, counting label-free cases as errors if accepted. Mark the actual operating point separately. Scores are heuristic units.
+
+## Comparison and perturbations
+
+Compare the accepted vertical slice checkpoint, final engine, and three baselines on the same candidate sets. Baselines always answer. Temporal proximity uses the closest linked, prior observation to the first explicitly degraded metric, with stable ID ties. Keyword relevance compares candidate text with observation text for every candidate, adding term overlap normalized by candidate length for each observation. Evidence weighted sums flat type weights on explicit linked support and subtracts the same weights on explicit contradiction, counting unique IDs. Use the same stable candidate ID tie break everywhere.
+
+Independently disable timing, contradiction handling, graph reasoning and abstention. Keep the remaining implementation and its thresholds intact. Perturb each original case separately by dropping every fourth observation, cloning every observation with a new ID and repeating its links, jittering timestamps by a deterministic plus or minus seven minute schedule, injecting a new nearby unrelated deployment evidence, and appending an unrelated unverified file listing. Keep original labels under perturbation. For removed evidence report ranking, coverage and safety changes as degradation, since cases can become ambiguous. Report paired change from clean results and rank/decision changes.
+
+Report the first case by stable ID in each selected failure condition (wrong accepted root, labelled abstention, wrong recovery, false recovery, correct accepted root). An absent failure condition should be marked. If public incident postmortems are used, report them in a separate qualitative replay with provenance and no pooled results.

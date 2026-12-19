@@ -9,6 +9,8 @@
     "test": "vitest run",
     "build": "npm run build --workspace client",
     "test:browser": "playwright test",
+    "benchmark": "node benchmark/run.js",
+    "benchmark:v2": "node benchmark/overnight/evaluate.js",
     "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\""
   },
   "devDependencies": {

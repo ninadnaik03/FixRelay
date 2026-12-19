@@ -23,4 +23,9 @@ describe('bounded GitHub verification', () => {
     expect((await verifyCommit(input)).status).toBe('rate_limited');
     expect((await verifyCommit(input)).status).toBe('network_error');
   });
+
+  it('caps an oversized GitHub response before parsing', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('x'.repeat(2 * 1024 * 1024 + 1))));
+    expect((await verifyCommit({ owner: 'example', repo: 'repo', sha })).status).toBe('response_too_large');
+  });
 });

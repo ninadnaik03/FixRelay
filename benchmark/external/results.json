@@ -1,0 +1,364 @@
+[
+  {
+    "id": "cloudflare-2019-07-02",
+    "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+    "section": "What happened, through the 14:00 UTC diagnosis",
+    "item": {
+      "title": "cloudflare-2019-07-02",
+      "service": "edge",
+      "environment": "public-postmortem",
+      "synthetic": false,
+      "evidence": [
+        {
+          "id": "C1",
+          "type": "deploy",
+          "service": "edge",
+          "environment": "public-postmortem",
+          "observedAt": "2019-07-02T13:42:00Z",
+          "payload": {
+            "message": "A WAF rule change rolled out."
+          },
+          "source": "Responder account in public postmortem",
+          "provenance": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+        },
+        {
+          "id": "C2",
+          "type": "note",
+          "service": "edge",
+          "environment": "public-postmortem",
+          "observedAt": "2019-07-02T13:45:00Z",
+          "payload": {
+            "message": "An external WAF check paged on-call staff."
+          },
+          "source": "Responder account in public postmortem",
+          "provenance": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+        },
+        {
+          "id": "C3",
+          "type": "log",
+          "service": "edge",
+          "environment": "public-postmortem",
+          "observedAt": "2019-07-02T14:00:00Z",
+          "payload": {
+            "message": "Responders reported WAF errors and corroborated the affected component through live CPU data and process tracing."
+          },
+          "source": "Responder account in public postmortem",
+          "provenance": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "H1",
+          "category": "deploy",
+          "text": "WAF rule change overloaded edge workers",
+          "supportingEvidenceIds": [
+            "C1",
+            "C3"
+          ],
+          "service": "edge",
+          "environment": "public-postmortem"
+        },
+        {
+          "id": "H2",
+          "category": "upstream",
+          "text": "Upstream origin requests failed",
+          "supportingEvidenceIds": [
+            "C2"
+          ],
+          "service": "edge",
+          "environment": "public-postmortem"
+        },
+        {
+          "id": "H3",
+          "category": "capacity",
+          "text": "General edge traffic surge exhausted CPU",
+          "supportingEvidenceIds": [
+            "C2"
+          ],
+          "service": "edge",
+          "environment": "public-postmortem"
+        }
+      ],
+      "recovery": []
+    },
+    "expected": {
+      "root": "H1",
+      "recovery": "inconclusive"
+    },
+    "ranking": {
+      "ranked": [
+        {
+          "id": "H1",
+          "text": "WAF rule change overloaded edge workers",
+          "score": 3.3,
+          "evidenceScore": 3.3,
+          "contributions": [
+            {
+              "kind": "support",
+              "points": 1.3,
+              "evidenceIds": [
+                "C1"
+              ],
+              "reason": "Linked diagnostic observation",
+              "factors": {
+                "reliability": 1.3,
+                "relevance": 1
+              }
+            },
+            {
+              "kind": "support",
+              "points": 2,
+              "evidenceIds": [
+                "C3"
+              ],
+              "reason": "Linked diagnostic observation",
+              "factors": {
+                "reliability": 2,
+                "relevance": 1
+              }
+            }
+          ],
+          "supported": true,
+          "missing": []
+        },
+        {
+          "id": "H2",
+          "text": "Upstream origin requests failed",
+          "score": 0.07,
+          "evidenceScore": 0,
+          "contributions": [
+            {
+              "kind": "context",
+              "points": 0.07,
+              "evidenceIds": [
+                "C2"
+              ],
+              "reason": "Linked context with limited diagnostic value",
+              "factors": {
+                "reliability": 0.35,
+                "relevance": 1
+              }
+            }
+          ],
+          "supported": false,
+          "missing": [
+            "Missing scoped log or trace corroboration"
+          ]
+        },
+        {
+          "id": "H3",
+          "text": "General edge traffic surge exhausted CPU",
+          "score": 0.07,
+          "evidenceScore": 0,
+          "contributions": [
+            {
+              "kind": "context",
+              "points": 0.07,
+              "evidenceIds": [
+                "C2"
+              ],
+              "reason": "Linked context with limited diagnostic value",
+              "factors": {
+                "reliability": 0.35,
+                "relevance": 1
+              }
+            }
+          ],
+          "supported": false,
+          "missing": [
+            "Missing scoped log or trace corroboration"
+          ]
+        }
+      ],
+      "abstain": false,
+      "reason": null,
+      "margin": 3.23,
+      "confidence": 1.8,
+      "duplicateObservations": 0,
+      "scoreKind": "heuristic evidence points"
+    },
+    "recovery": {
+      "classification": "inconclusive",
+      "reason": "No recovery assessments",
+      "evidenceIds": [],
+      "metrics": [],
+      "verified": false
+    }
+  },
+  {
+    "id": "github-2018-10-21",
+    "url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
+    "section": "Background and the 22:52 to 22:54 UTC timeline",
+    "item": {
+      "title": "github-2018-10-21",
+      "service": "github-app",
+      "environment": "public-postmortem",
+      "synthetic": false,
+      "evidence": [
+        {
+          "id": "G1",
+          "type": "note",
+          "service": "network",
+          "environment": "public-postmortem",
+          "observedAt": "2018-10-21T22:52:00Z",
+          "payload": {
+            "message": "Optical maintenance interrupted connectivity between a hub and the primary data center."
+          },
+          "source": "Responder account in public postmortem",
+          "provenance": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+        },
+        {
+          "id": "G2",
+          "type": "note",
+          "service": "github-app",
+          "environment": "public-postmortem",
+          "observedAt": "2018-10-21T22:52:00Z",
+          "payload": {
+            "message": "Database leadership moved. Application writes began routing to a different region."
+          },
+          "source": "Responder account in public postmortem",
+          "provenance": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+        },
+        {
+          "id": "G3",
+          "type": "note",
+          "service": "github-app",
+          "environment": "public-postmortem",
+          "observedAt": "2018-10-21T22:54:00Z",
+          "payload": {
+            "message": "Multiple monitoring alerts appeared."
+          },
+          "source": "Responder account in public postmortem",
+          "provenance": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "H1",
+          "category": "config",
+          "text": "Application configuration change",
+          "supportingEvidenceIds": [
+            "G3"
+          ],
+          "service": "github-app",
+          "environment": "public-postmortem"
+        },
+        {
+          "id": "H2",
+          "category": "upstream",
+          "text": "Network partition triggered cross-region database failover",
+          "supportingEvidenceIds": [
+            "G1",
+            "G2"
+          ],
+          "service": "github-app",
+          "environment": "public-postmortem"
+        },
+        {
+          "id": "H3",
+          "category": "store",
+          "text": "Storage saturation without a topology change",
+          "supportingEvidenceIds": [
+            "G3"
+          ],
+          "service": "github-app",
+          "environment": "public-postmortem"
+        }
+      ],
+      "recovery": []
+    },
+    "expected": {
+      "root": "H2",
+      "recovery": "inconclusive"
+    },
+    "ranking": {
+      "ranked": [
+        {
+          "id": "H1",
+          "text": "Application configuration change",
+          "score": 0.07,
+          "evidenceScore": 0,
+          "contributions": [
+            {
+              "kind": "context",
+              "points": 0.07,
+              "evidenceIds": [
+                "G3"
+              ],
+              "reason": "Linked context with limited diagnostic value",
+              "factors": {
+                "reliability": 0.35,
+                "relevance": 1
+              }
+            }
+          ],
+          "supported": false,
+          "missing": [
+            "Missing scoped log or trace corroboration"
+          ]
+        },
+        {
+          "id": "H2",
+          "text": "Network partition triggered cross-region database failover",
+          "score": 0.07,
+          "evidenceScore": 0,
+          "contributions": [
+            {
+              "kind": "context",
+              "points": 0.07,
+              "evidenceIds": [
+                "G2"
+              ],
+              "reason": "Linked context with limited diagnostic value",
+              "factors": {
+                "reliability": 0.35,
+                "relevance": 1
+              }
+            }
+          ],
+          "supported": false,
+          "missing": [
+            "Missing scoped log or trace corroboration"
+          ]
+        },
+        {
+          "id": "H3",
+          "text": "Storage saturation without a topology change",
+          "score": 0.07,
+          "evidenceScore": 0,
+          "contributions": [
+            {
+              "kind": "context",
+              "points": 0.07,
+              "evidenceIds": [
+                "G3"
+              ],
+              "reason": "Linked context with limited diagnostic value",
+              "factors": {
+                "reliability": 0.35,
+                "relevance": 1
+              }
+            }
+          ],
+          "supported": false,
+          "missing": [
+            "Missing scoped log or trace corroboration"
+          ]
+        }
+      ],
+      "abstain": true,
+      "reason": "Top candidates tied",
+      "margin": 0,
+      "confidence": -1.5,
+      "duplicateObservations": 0,
+      "scoreKind": "heuristic evidence points"
+    },
+    "recovery": {
+      "classification": "inconclusive",
+      "reason": "No recovery assessments",
+      "evidenceIds": [],
+      "metrics": [],
+      "verified": false
+    }
+  }
+]

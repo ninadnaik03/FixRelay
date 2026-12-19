@@ -1,0 +1,12 @@
+metric,target,achieved,numerator,denominator,met
+Challenge Top-1,0.8,0.7766666666666666,699,900,false
+Challenge Top-3,0.92,0.8788888888888889,791,900,false
+Selective accuracy,0.95,0.753688989784336,664,881,false
+Selective coverage,0.75,0.881,881,1000,true
+Recovery macro-F1 at ±120 s,0.8,0.993493436116387,3.973973744465548,4,true
+Recovery macro-F1 at 25% missing,0.8,0.6746431927558323,2.698572771023329,4,false
+False recovery verification,0.02,0,0,600,true
+Duplicate invariance 1×,1,1,1000,1000,true
+Duplicate invariance 3×,1,1,1000,1000,true
+Evidence ordering invariance,1,1,1000,1000,true
+Top-1 gain over strongest baseline,0.1,0.3155555555555555,,,true

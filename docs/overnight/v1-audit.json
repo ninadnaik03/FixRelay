@@ -1,0 +1,124 @@
+{
+  "integrity": 31,
+  "rows": [
+    {
+      "name": "original snapshot",
+      "correct": 155,
+      "hit3": 155,
+      "labelled": 155,
+      "accepted": 154,
+      "acceptedRight": 154,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "candidate order shuffled",
+      "correct": 155,
+      "hit3": 155,
+      "labelled": 155,
+      "accepted": 154,
+      "acceptedRight": 154,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "candidate IDs randomized",
+      "correct": 155,
+      "hit3": 155,
+      "labelled": 155,
+      "accepted": 154,
+      "acceptedRight": 154,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "evidence order shuffled",
+      "correct": 155,
+      "hit3": 155,
+      "labelled": 155,
+      "accepted": 154,
+      "acceptedRight": 154,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "nonessential metadata removed",
+      "correct": 155,
+      "hit3": 155,
+      "labelled": 155,
+      "accepted": 154,
+      "acceptedRight": 154,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "annotation-free FixRelay",
+      "correct": 31,
+      "hit3": 93,
+      "labelled": 155,
+      "accepted": 0,
+      "acceptedRight": 0,
+      "changed": 143,
+      "cases": 180
+    },
+    {
+      "name": "annotation-free keyword",
+      "correct": 19,
+      "hit3": 129,
+      "labelled": 155,
+      "accepted": 180,
+      "acceptedRight": 19,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "structural support count minus contradiction count",
+      "correct": 98,
+      "hit3": 155,
+      "labelled": 155,
+      "accepted": 180,
+      "acceptedRight": 98,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "structural log and trace links",
+      "correct": 128,
+      "hit3": 155,
+      "labelled": 155,
+      "accepted": 180,
+      "acceptedRight": 128,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "random ranking",
+      "correct": 29,
+      "hit3": 87,
+      "labelled": 155,
+      "accepted": 180,
+      "acceptedRight": 29,
+      "changed": 0,
+      "cases": 180
+    },
+    {
+      "name": "permuted labels",
+      "correct": 39,
+      "hit3": 97,
+      "labelled": 155,
+      "accepted": 154,
+      "acceptedRight": 32,
+      "changed": 0,
+      "cases": 180
+    }
+  ],
+  "candidateFrequency": {
+    "H1": 31,
+    "H2": 31,
+    "H3": 31,
+    "H4": 31,
+    "H5": 31
+  },
+  "uniqueFamilies": 36,
+  "evidenceTemplates": 78
+}

@@ -1,0 +1,125 @@
+{
+  "historicalV1Jitter": {
+    "cases": 180,
+    "macroF1": 0.38027668980049933,
+    "falsePass": 0,
+    "nonPass": 116,
+    "perMetricReasonCounts": {
+      "Conflicting samples at the same time": 272,
+      "Stable post-fix observations meet the threshold and approach baseline": 52,
+      "At least 5 finite samples per window are required": 8,
+      "Improvement or mixed post-fix samples without stable recovery": 10,
+      "Post-fix window remains degraded": 18
+    }
+  },
+  "exploratoryPostHocComparison": {
+    "final": {
+      "missing-25": {
+        "previous": {
+          "cases": 3000,
+          "macroF1": 0.7083991785816326,
+          "falsePass": 0,
+          "nonPass": 1650
+        },
+        "revised": {
+          "macroF1": 0.6925808655258423,
+          "falsePass": 0,
+          "nonPass": 1650
+        }
+      },
+      "jitter-30s": {
+        "previous": {
+          "cases": 3000,
+          "macroF1": 0.9915767569387552,
+          "falsePass": 0,
+          "nonPass": 1650
+        },
+        "revised": {
+          "macroF1": 0.9947031900791808,
+          "falsePass": 0,
+          "nonPass": 1650
+        }
+      },
+      "jitter-120s": {
+        "previous": {
+          "cases": 3000,
+          "macroF1": 0.9915767569387552,
+          "falsePass": 0,
+          "nonPass": 1650
+        },
+        "revised": {
+          "macroF1": 0.9947031900791808,
+          "falsePass": 0,
+          "nonPass": 1650
+        }
+      },
+      "jitter-420s": {
+        "previous": {
+          "cases": 3000,
+          "macroF1": 0.6967529012610613,
+          "falsePass": 0,
+          "nonPass": 1650
+        },
+        "revised": {
+          "macroF1": 0.44425612790738567,
+          "falsePass": 0,
+          "nonPass": 1650
+        }
+      }
+    },
+    "challenge": {
+      "missing-25": {
+        "previous": {
+          "cases": 1000,
+          "macroF1": 0.7172746439966491,
+          "falsePass": 0,
+          "nonPass": 600
+        },
+        "revised": {
+          "macroF1": 0.6746431927558323,
+          "falsePass": 0,
+          "nonPass": 600
+        }
+      },
+      "jitter-30s": {
+        "previous": {
+          "cases": 1000,
+          "macroF1": 0.9790063619850854,
+          "falsePass": 0,
+          "nonPass": 600
+        },
+        "revised": {
+          "macroF1": 0.993493436116387,
+          "falsePass": 0,
+          "nonPass": 600
+        }
+      },
+      "jitter-120s": {
+        "previous": {
+          "cases": 1000,
+          "macroF1": 0.9790063619850854,
+          "falsePass": 0,
+          "nonPass": 600
+        },
+        "revised": {
+          "macroF1": 0.993493436116387,
+          "falsePass": 0,
+          "nonPass": 600
+        }
+      },
+      "jitter-420s": {
+        "previous": {
+          "cases": 1000,
+          "macroF1": 0.9057343754069633,
+          "falsePass": 0,
+          "nonPass": 600
+        },
+        "revised": {
+          "macroF1": 0.700838348974063,
+          "falsePass": 0,
+          "nonPass": 600
+        }
+      }
+    }
+  }
+}
