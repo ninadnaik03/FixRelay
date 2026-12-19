@@ -1,5 +1,4 @@
-import { openDiagnosis } from './open-set.js';
-import { recommendEvidence } from './acquisition.js';
+import { diagnose, nextEvidence } from './intelligence.js';
 import { aggregateRecovery } from './recovery.js';
 import { eventTime } from './event-time.js';
 
@@ -38,13 +37,13 @@ export function reconstruct(item, cutoff = Infinity, excludedId) {
   const deployments = item.deployments.filter((entry) => visible(entry, [], entry.verification?.checkedAt));
   const evidence = [...knownAt.values()].filter((e) => e.id !== excludedId);
   const scope = { service: item.service, environment: item.environment, evidence, hypotheses, recovery };
-  const ranking = openDiagnosis(scope);
+  const ranking = diagnose(scope);
   return {
     checkpoints: [...times].filter(Number.isFinite).sort((a, b) => a - b).map((time) => new Date(time).toISOString()),
     evidence: evidence.map(({ id, type, source, observedAt, payload }) => ({ id, type, source, observedAt, payload })),
     availableEvidence: [...knownAt.values()].map(({ id, type, source }) => ({ id, type, source })),
-    ranking, recovery: aggregateRecovery(scope, { sparse: true }),
-    acquisition: ranking.abstain ? recommendEvidence(scope, ranking).slice(0, 3) : [],
+    ranking, recovery: aggregateRecovery(scope, { sparse: true, adaptive: true }),
+    acquisition: nextEvidence(scope, ranking),
     visibleDeployments: deployments.map(({ id, owner, repo, sha, verification }) => ({ id, owner, repo, sha, verification })),
     excluded: knownAt.has(excludedId) ? excludedId : null
   };

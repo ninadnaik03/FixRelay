@@ -25,20 +25,20 @@ function priorDeployment(index, metric) {
   return nearest && time - nearest[0] <= 3600000 ? nearest[1] : undefined;
 }
 
-export function correlate(item) {
+export function correlate(item, { distinct = observationIndex(item.evidence).distinct, temporalOnly = false } = {}) {
   const findings = [];
-  const { distinct } = observationIndex(item.evidence);
   const metrics = distinct.filter((entry) => entry.type === 'metric');
   const deployments = deploymentIndex(distinct.filter((entry) => entry.type === 'deploy'));
+  if (temporalOnly && deployments.size === 0) return findings;
   for (const metric of metrics) {
     const { name, value, baseline, unit, window } = metric.payload || {};
-    if (!Number.isFinite(value) || !Number.isFinite(baseline) || !name || !unit || !window) { findings.push({ id: `limitation:${metric.id}`, type: 'limitation', evidenceIds: [metric.id], reason: 'Metric lacks supplied baseline, value, name, unit or window' }); continue; }
+    if (!Number.isFinite(value) || !Number.isFinite(baseline) || !name || !unit || !window) { if (!temporalOnly) findings.push({ id: `limitation:${metric.id}`, type: 'limitation', evidenceIds: [metric.id], reason: 'Metric lacks supplied baseline, value, name, unit or window' }); continue; }
     if (!isDegraded(metric)) continue;
     const deploy = priorDeployment(deployments, metric);
-    findings.push({ id: `metric:${metric.id}`, type: 'degradation', evidenceIds: [metric.id], reason: `${name} moved from baseline ${baseline} to ${value} ${unit} in ${window}` });
+    if (!temporalOnly) findings.push({ id: `metric:${metric.id}`, type: 'degradation', evidenceIds: [metric.id], reason: `${name} moved from baseline ${baseline} to ${value} ${unit} in ${window}` });
     if (deploy) findings.push({ id: `deploy:${deploy.id}:${metric.id}`, type: 'temporal-association', evidenceIds: [deploy.id, metric.id], reason: 'Deploy preceded degradation within one hour; temporal order is not causal proof' });
   }
-  for (const [a, b] of comparableMetricPairs(metrics)) {
+  for (const [a, b] of temporalOnly ? [] : comparableMetricPairs(metrics)) {
     if (a.service !== b.service || a.environment !== b.environment || a.payload?.name !== b.payload?.name) continue;
     const evidenceIds = [a.id, b.id].sort();
     if (a.payload?.unit !== b.payload?.unit || a.payload?.window !== b.payload?.window || !Number.isFinite(Date.parse(a.observedAt)) || !Number.isFinite(Date.parse(b.observedAt))) findings.push({ id: `incompatible:${evidenceIds.join(':')}`, type: 'incompatible', evidenceIds, reason: 'Metric unit, window or timestamp differs' });

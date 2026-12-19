@@ -1,0 +1,13 @@
+{
+  "incidents": 100000,
+  "withinSplitDuplicates": 0,
+  "crossSplitDuplicates": 0,
+  "bySplit": {
+    "development": 20000,
+    "validation": 15000,
+    "calibration": 15000,
+    "final": 30000,
+    "challenge": 20000
+  },
+  "uniqueObserved": 100000
+}

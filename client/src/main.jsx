@@ -7,6 +7,7 @@ import logo from './logo.svg';
 import processFlow from './process-flow.svg';
 import benchmark from '../../benchmark/results/heldout/app-summary.json';
 import openSetBenchmark from '../../benchmark/v3/results/app-summary.json';
+import intelligenceBenchmark from '../../benchmark/v4/results/app-summary.json';
 
 async function api(path, options = {}) {
   const response = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...options });
@@ -33,6 +34,21 @@ function OpenSetBenchmark() {
     </dl>
     <p>On the same challenge, the previous engine abstained on {percent(summary.priorAbsentRecall.value)} of omitted causes. Recovery macro-F1 with 25% missing observations was {summary.missingRecovery.value.toFixed(3)}.</p>
     <p>These are synthetic research results. Operational diagnosis displays evidence points and reasons for abstention.</p>
+  </>;
+}
+
+function IntelligenceBenchmark() {
+  const { total, families, challengeCount, top1, selective, coverage, omitted, oldOmitted, robustRecovery } = intelligenceBenchmark;
+  return <>
+    <p>V4 generated {total.toLocaleString()} synthetic incidents from {families.toLocaleString()} scenario family configurations. These results come from the {challengeCount.toLocaleString()}-incident distribution-shift challenge.</p>
+    <dl className="metadata">
+      <div><dt>Challenge Top-1</dt><dd>{percent(top1.value)} ({top1.num.toLocaleString()}/{top1.den.toLocaleString()} listed causes)</dd></div>
+      <div><dt>Accuracy when answering</dt><dd>{percent(selective.value)} ({selective.num.toLocaleString()}/{selective.den.toLocaleString()} diagnoses)</dd></div>
+      <div><dt>Challenge coverage</dt><dd>{percent(coverage.value)}</dd></div>
+      <div><dt>Abstention when the cause was absent</dt><dd>{percent(omitted.value)} ({omitted.num.toLocaleString()}/{omitted.den.toLocaleString()} cases)</dd></div>
+    </dl>
+    <p>On the same challenge, PR #5 abstained on {percent(oldOmitted.value)} of omitted causes. On a fixed 1,000-case panel, recovery macro-F1 at 25% random observation loss was {robustRecovery.value.toFixed(3)}.</p>
+    <p>These synthetic results are separate from operational investigations. In the workspace, diagnosis scores are evidence points.</p>
   </>;
 }
 
@@ -180,7 +196,8 @@ const chapters = [
   { title: 'Recovery verification', body: <><p>Recovery compares a before and after value against a threshold. Missing after values, mismatched service or environment, and identical windows are inconclusive. A pass or fail is a deterministic threshold result, not proof of causation.</p></> },
   { title: 'API reference', body: <><p>All paths start with /api. Errors return an error object with code and message.</p><pre>GET /health{'\n'}GET, POST /investigations{'\n'}GET, PATCH /investigations/:id{'\n'}POST /investigations/:id/evidence{'\n'}POST /investigations/:id/hypotheses{'\n'}POST /investigations/:id/deployments{'\n'}POST /investigations/:id/recovery{'\n'}GET /investigations/:id/analysis{'\n'}GET /investigations/:id/intelligence{'\n'}GET /investigations/:id/graph{'\n'}GET /investigations/:id/handoff{'\n'}GET /investigations/:id/export?format=markdown</pre></> },
   { title: 'Synthetic benchmark', body: <BenchmarkSummary/> },
-  { title: 'Open-set evaluation', body: <OpenSetBenchmark/> }
+  { title: 'Open-set evaluation', body: <OpenSetBenchmark/> },
+  { title: 'Incident intelligence evaluation', body: <IntelligenceBenchmark/> }
 ];
 function Documentation({ chapter, setChapter }) { return <div className="docs"><nav className="docs-nav" aria-label="Documentation chapters"><div className="docs-nav-label">Contents</div>{chapters.map((entry, index) => <button type="button" key={entry.title} className={chapter === index ? "active" : ""} onClick={() => setChapter(index)}>{entry.title}</button>)}</nav><article className="docs-article">{chapter === 0 ? <><div className="docs-crumb">Documentation　/　Introduction</div><div className="docs-hero"><div><div className="docs-wordmark"><img src={logo} alt=""/>FixRelay</div><h1>From incident to resolution.</h1><p>Investigate software incidents, connect evidence to code, and verify recovery in one traceable workspace.</p><div className="docs-actions"><button className="primary" onClick={() => setChapter(1)}>Get started</button><button onClick={() => setChapter(2)}>Explore the architecture ↗</button></div></div><div className="docs-flow"><img src={processFlow} alt="Signal to evidence to code to recovery"/></div></div><section className="docs-process"><h2>How FixRelay works</h2><div><section><strong>Investigate</strong><p>Create an investigation, capture evidence, and understand the incident.</p></section><section><strong>Trace the evidence</strong><p>Link observations and hypotheses to a CodeZero handoff.</p></section><section><strong>Verify the fix</strong><p>Classify measured recovery and keep a clear audit trail.</p></section></div></section><p className="docs-disclaimer">The included scenarios are synthetic. There is no live Vörr connection.</p></> : <><div className="docs-crumb">Documentation　/　{chapters[chapter].title}</div><h1>{chapters[chapter].title}</h1>{chapters[chapter].body}</>}</article></div>; }
 function Dialog({ name, item, close, submit }) {

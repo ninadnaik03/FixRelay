@@ -10,7 +10,8 @@ export function evidenceGraph(item) {
     edges.push({ from: 'investigation', to: `evidence:${entry.id}`, type: 'observed', evidenceIds: [entry.id], reason: 'Recorded observation' });
   }
   const nodeIds = new Set(nodes.map((node) => node.id));
-  for (const edge of dependencyEdges(observationIndex(item.evidence).distinct, item.environment)) {
+  const { distinct } = observationIndex(item.evidence);
+  for (const edge of dependencyEdges(distinct, item.environment)) {
     const serviceNode = (service) => `service:${service}:${item.environment}`;
     for (const service of [edge.from, edge.to]) {
       if (nodeIds.has(serviceNode(service))) continue;
@@ -29,7 +30,10 @@ export function evidenceGraph(item) {
     if (entry.verification?.status === 'verified') edges.push({ from: `deployment:${entry.id}`, to: `commit:${entry.sha}`, type: 'observed', evidenceIds: [], reason: 'GitHub verified commit identity' });
     if (entry.verification?.status === 'verified') for (const file of entry.verification.files || []) {
       const fileId = `file:${entry.owner}/${entry.repo}:${file.filename}`;
-      if (!nodes.some((node) => node.id === fileId)) nodes.push({ id: fileId, type: 'changed-file', label: file.filename });
+      if (!nodeIds.has(fileId)) {
+        nodes.push({ id: fileId, type: 'changed-file', label: file.filename });
+        nodeIds.add(fileId);
+      }
       edges.push({ from: `commit:${entry.sha}`, to: fileId, type: 'observed', evidenceIds: [], reason: 'GitHub reported changed file' });
     }
   }
@@ -37,7 +41,7 @@ export function evidenceGraph(item) {
     nodes.push({ id: `recovery:${entry.id}`, type: 'recovery', label: `${entry.metric}: ${entry.classification}` });
     edges.push({ from: 'investigation', to: `recovery:${entry.id}`, type: 'observed', evidenceIds: entry.evidenceIds || [], reason: 'Recorded recovery assessment' });
   }
-  for (const finding of correlate(item).filter((entry) => entry.type === 'temporal-association')) {
+  for (const finding of correlate(item, { distinct, temporalOnly: true })) {
     edges.push({ from: `evidence:${finding.evidenceIds[0]}`, to: `evidence:${finding.evidenceIds[1]}`, type: 'inferred', evidenceIds: finding.evidenceIds, reason: finding.reason });
   }
   return { nodes: nodes.sort((a, b) => a.id.localeCompare(b.id)), edges: edges.sort((a, b) => `${a.from}:${a.to}`.localeCompare(`${b.from}:${b.to}`)) };

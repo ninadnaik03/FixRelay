@@ -1,0 +1,219 @@
+{
+  "base": "8d578bc",
+  "snapshot": {
+    "acquisition.js": "90ed7f19e0d512e465de71d42cf280a69c1d631a8a3009f393b2b9946f4dbdfe",
+    "aligned-recovery.js": "71982da49530395cf739f74761af6815d351ef36c40d7c2903dddc58345c0578",
+    "correlation.js": "ff9cd4b1ee60f000a9dd7d84fa9465cf294b1504b483c1eff2ce2d188ce45132",
+    "diagnosis.js": "8314b790bffc2fda0e9057da99f300f2f08cfb561962294e52f8f8fbc9b948a1",
+    "event-time.js": "db0acf73b29b6582044663dd7dda6d1437ffbfdbedb58524deb1a4d6da43e3b6",
+    "graph.js": "0410c10adb970fd771dd437abe0ea8944a3267206fd51659f36b24aa15dcdb71",
+    "hypotheses.js": "97ba66ead76818a997c5e1a66c726fa7f9da7b35c35d581b88b8a5ca2fc89041",
+    "observations.js": "0298ea44e3929ad7f80ca80ca76d4dd495ec156136b600fd0c24ad14096ebe84",
+    "open-set.js": "d3d840b131bf33ec1c6eb45d848c38a2239364d27bda6cf0941b9b75a9438577",
+    "recovery.js": "57f3847a721ec51f65ba957a5164d122796693806773489f00937b899fff0b7b"
+  },
+  "historicalFiles": 31,
+  "replay": {
+    "cases": 10000,
+    "top1": {
+      "num": 5711,
+      "den": 8259,
+      "value": 0.6914880736166606
+    },
+    "top3": {
+      "num": 6605,
+      "den": 8259,
+      "value": 0.7997336239254147
+    },
+    "mrr": {
+      "num": 6356.73050914079,
+      "den": 8259,
+      "value": 0.7696731455552476
+    },
+    "selective": {
+      "num": 4689,
+      "den": 5313,
+      "value": 0.8825522303783173
+    },
+    "coverage": {
+      "num": 5313,
+      "den": 10000,
+      "value": 0.5313
+    },
+    "absentRecall": {
+      "num": 1657,
+      "den": 1741,
+      "value": 0.951751866743251
+    },
+    "absentFalseAcceptance": {
+      "num": 84,
+      "den": 1741,
+      "value": 0.048248133256748996
+    },
+    "knownRejection": {
+      "num": 1921,
+      "den": 6935,
+      "value": 0.2770007209805335
+    },
+    "knownAccuracy": {
+      "num": 4689,
+      "den": 5014,
+      "value": 0.9351814918228959
+    },
+    "attributionPrecision": {
+      "num": 8665,
+      "den": 9289,
+      "value": 0.9328237700505975
+    },
+    "attributionRecall": {
+      "num": 8665,
+      "den": 14958,
+      "value": 0.579288674956545
+    },
+    "recovery": {
+      "f1": {
+        "num": 3.6748604507835974,
+        "den": 4,
+        "value": 0.9187151126958993
+      },
+      "confusion": {
+        "pass": {
+          "pass": 3531,
+          "fail": 0,
+          "partial": 968,
+          "inconclusive": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 1809,
+          "partial": 7,
+          "inconclusive": 0
+        },
+        "partial": {
+          "pass": 0,
+          "fail": 0,
+          "partial": 1918,
+          "inconclusive": 0
+        },
+        "inconclusive": {
+          "pass": 0,
+          "fail": 0,
+          "partial": 0,
+          "inconclusive": 1767
+        }
+      },
+      "classes": {
+        "pass": {
+          "precision": {
+            "num": 3531,
+            "den": 3531,
+            "value": 1
+          },
+          "recall": {
+            "num": 3531,
+            "den": 4499,
+            "value": 0.784841075794621
+          },
+          "f1": {
+            "num": 7062,
+            "den": 8030,
+            "value": 0.8794520547945206
+          }
+        },
+        "fail": {
+          "precision": {
+            "num": 1809,
+            "den": 1809,
+            "value": 1
+          },
+          "recall": {
+            "num": 1809,
+            "den": 1816,
+            "value": 0.9961453744493393
+          },
+          "f1": {
+            "num": 3618,
+            "den": 3625,
+            "value": 0.9980689655172413
+          }
+        },
+        "partial": {
+          "precision": {
+            "num": 1918,
+            "den": 2893,
+            "value": 0.6629796059453854
+          },
+          "recall": {
+            "num": 1918,
+            "den": 1918,
+            "value": 1
+          },
+          "f1": {
+            "num": 3836,
+            "den": 4811,
+            "value": 0.7973394304718354
+          }
+        },
+        "inconclusive": {
+          "precision": {
+            "num": 1767,
+            "den": 1767,
+            "value": 1
+          },
+          "recall": {
+            "num": 1767,
+            "den": 1767,
+            "value": 1
+          },
+          "f1": {
+            "num": 3534,
+            "den": 3534,
+            "value": 1
+          }
+        }
+      },
+      "availability": {
+        "num": 8233,
+        "den": 10000,
+        "value": 0.8233
+      },
+      "falseVerification": {
+        "num": 0,
+        "den": 5501,
+        "value": 0
+      }
+    }
+  },
+  "buckets": {
+    "absent": {
+      "count": 1741,
+      "abstentions": 1657,
+      "accepted": 84,
+      "rejection": 0.951751866743251
+    },
+    "listedEligible": {
+      "count": 6935,
+      "abstentions": 1921,
+      "accepted": 5014,
+      "rejection": 0.2770007209805335
+    },
+    "listedCensored": {
+      "count": 1324,
+      "abstentions": 1109,
+      "accepted": 215,
+      "rejection": 0.8376132930513596
+    },
+    "allListed": {
+      "count": 8259,
+      "abstentions": 3030,
+      "accepted": 5229,
+      "rejection": 0.3668725027243008
+    },
+    "all": {
+      "count": 10000,
+      "abstentions": 4687,
+      "accepted": 5313,
+      "rejection": 0.4687
+    }
+  }
+}

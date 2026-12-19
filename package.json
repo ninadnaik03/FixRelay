@@ -12,6 +12,7 @@
     "benchmark": "node benchmark/run.js",
     "benchmark:v2": "node benchmark/overnight/evaluate.js",
     "benchmark:v3": "node benchmark/v3/run.js",
+    "benchmark:v4": "node benchmark/v4/run.js",
     "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\""
   },
   "devDependencies": {

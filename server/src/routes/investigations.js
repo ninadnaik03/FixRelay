@@ -11,8 +11,7 @@ import { buildHandoff } from '../domain/handoff.js';
 import { verifyCommit } from '../services/github.js';
 import { correlate } from '../domain/correlation.js';
 import { counterfactualRanking } from '../domain/hypotheses.js';
-import { openDiagnosis } from '../domain/open-set.js';
-import { recommendEvidence } from '../domain/acquisition.js';
+import { diagnose, nextEvidence } from '../domain/intelligence.js';
 import { evidenceGraph } from '../domain/graph.js';
 import { reconstruct } from '../domain/replay.js';
 
@@ -124,22 +123,21 @@ investigations.post('/:id/recovery', async (request, response) => withItem(reque
   const input = validate(recoveryInput, request.body);
   const known = new Set(item.evidence.map((entry) => entry.id));
   if (input.evidenceIds.some((id) => !known.has(id))) return response.status(400).json({ error: { code: 'INVALID_EVIDENCE_REFERENCE', message: 'Recovery references unknown evidence' } });
-  return append(request, response, item, 'recovery', input, () => classifyRecovery(input, item, { sparse: true }));
+  return append(request, response, item, 'recovery', input, () => classifyRecovery(input, item, { sparse: true, adaptive: true }));
 }));
 
-const assessment = (item) => aggregateRecovery(item, { sparse: true });
-const acquisition = (item, ranking) => ranking.abstain ? recommendEvidence(item, ranking).slice(0, 3) : [];
+const assessment = (item) => aggregateRecovery(item, { sparse: true, adaptive: true });
 function intelligenceHandoff(item) {
-  const ranking = openDiagnosis(item);
-  return buildHandoff(item, { ranking, acquisition: acquisition(item, ranking), recovery: assessment(item) });
+  const ranking = diagnose(item);
+  return buildHandoff(item, { ranking, acquisition: nextEvidence(item, ranking), recovery: assessment(item) });
 }
 
 investigations.get('/:id/analysis', async (request, response) => withItem(request, response, (item) => response.json({ coverage: coverage(item), conflicts: conflicts(item), codeReferences: (item.deployments || []).map((entry) => ({ id: entry.id, status: entry.verification?.status || 'unknown', files: entry.verification?.files || [] })), recovery: assessment(item) })));
 investigations.get('/:id/intelligence', async (request, response) => withItem(request, response, (item) => {
-  const hypotheses = openDiagnosis(item);
-  return response.json({ findings: correlate(item), hypotheses, acquisition: acquisition(item, hypotheses) });
+  const hypotheses = diagnose(item);
+  return response.json({ findings: correlate(item), hypotheses, acquisition: nextEvidence(item, hypotheses) });
 }));
-investigations.get('/:id/counterfactuals', async (request, response) => withItem(request, response, (item) => response.json(counterfactualRanking(item.toObject(), 6, openDiagnosis))));
+investigations.get('/:id/counterfactuals', async (request, response) => withItem(request, response, (item) => response.json(counterfactualRanking(item.toObject(), 6, diagnose))));
 investigations.get('/:id/replay', async (request, response) => withItem(request, response, (item) => {
   const at = request.query.at;
   const cutoff = at === undefined ? Infinity : typeof at === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(at) ? Date.parse(at) : NaN;

@@ -1,0 +1,139 @@
+{
+  "source": "https://zenodo.org/records/14590730/files/RE1-OB.zip",
+  "labelIndex": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+  "bytes": 5491960,
+  "requested": 9,
+  "accessible": 9,
+  "parsed": 9,
+  "eligible": 9,
+  "priorCoverage": {
+    "num": 0,
+    "den": 9,
+    "value": 0
+  },
+  "revisedCoverage": {
+    "num": 0,
+    "den": 9,
+    "value": 0
+  },
+  "baselineTop1": {
+    "num": 2,
+    "den": 9,
+    "value": 0.2222222222222222
+  },
+  "baselineTop3": {
+    "num": 4,
+    "den": 9,
+    "value": 0.4444444444444444
+  },
+  "selection": [
+    {
+      "key": "A1",
+      "accessible": true,
+      "digest": "33bde48bc79079effbf0e64866849ed40e1cfa256694a092335436870b3b8a4e",
+      "observations": 472,
+      "candidates": 13,
+      "eligible": true,
+      "expected": "adservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 1
+    },
+    {
+      "key": "A2",
+      "accessible": true,
+      "digest": "9e3b69af80979d2b6915f32489539bef73d8d2753d4a0805902d9cf54dc46c91",
+      "observations": 472,
+      "candidates": 13,
+      "eligible": true,
+      "expected": "adservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 7
+    },
+    {
+      "key": "A3",
+      "accessible": true,
+      "digest": "4dae842bb6c8763d7c5ad3ccd3aadad680a17ad1b1172944c984c15174b69409",
+      "observations": 472,
+      "candidates": 13,
+      "eligible": true,
+      "expected": "adservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 4
+    },
+    {
+      "key": "A4",
+      "accessible": true,
+      "digest": "2d64c52a4714aa940bbd8edf46c4df0a21cf460ff02e14979c4742f368646b49",
+      "observations": 472,
+      "candidates": 13,
+      "eligible": true,
+      "expected": "adservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 4
+    },
+    {
+      "key": "A5",
+      "accessible": true,
+      "digest": "06d587dcb6f830a5d2b999d4f5a5d0930c8f9d9c0dd1070351c6e101fd42ee2e",
+      "observations": 472,
+      "candidates": 13,
+      "eligible": true,
+      "expected": "adservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 5
+    },
+    {
+      "key": "C1",
+      "accessible": true,
+      "digest": "edc33671e7286e5cbad4bb99d9179a76abe4c4098d1d4b97663dbe5251c6bc57",
+      "observations": 392,
+      "candidates": 14,
+      "eligible": true,
+      "expected": "currencyservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 1
+    },
+    {
+      "key": "C2",
+      "accessible": true,
+      "digest": "3642e64168b89cc2acfecc51e9a454c585c663a316517925ed666fe080a12db5",
+      "observations": 392,
+      "candidates": 14,
+      "eligible": true,
+      "expected": "currencyservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 3
+    },
+    {
+      "key": "C3",
+      "accessible": true,
+      "digest": "281cc54ad4665a80da77fbd3e70df30cf74a69bec7e020003ee9fa01afb992e6",
+      "observations": 392,
+      "candidates": 14,
+      "eligible": true,
+      "expected": "currencyservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 4
+    },
+    {
+      "key": "C4",
+      "accessible": true,
+      "digest": "7e8ca457a205fffb67bcd6de20247ca2b7552b772c98e2144f3c7dd43f4b7ce5",
+      "observations": 392,
+      "candidates": 14,
+      "eligible": true,
+      "expected": "currencyservice",
+      "revisedAbstains": true,
+      "priorAbstains": true,
+      "relativeChangeRank": 2
+    }
+  ]
+}

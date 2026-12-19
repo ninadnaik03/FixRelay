@@ -1,0 +1,36 @@
+{
+  "total": 100000,
+  "families": 5000,
+  "finalCount": 30000,
+  "challengeCount": 20000,
+  "top1": {
+    "num": 13288,
+    "den": 17296,
+    "value": 0.7682701202590194
+  },
+  "coverage": {
+    "num": 13050,
+    "den": 20000,
+    "value": 0.6525
+  },
+  "selective": {
+    "num": 11512,
+    "den": 13050,
+    "value": 0.8821455938697318
+  },
+  "omitted": {
+    "num": 2497,
+    "den": 2704,
+    "value": 0.9234467455621301
+  },
+  "oldOmitted": {
+    "num": 2376,
+    "den": 2704,
+    "value": 0.878698224852071
+  },
+  "robustRecovery": {
+    "num": 3.420714201014491,
+    "den": 4,
+    "value": 0.8551785502536228
+  }
+}
