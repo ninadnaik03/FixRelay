@@ -1,0 +1,38 @@
+export const code0Activities = [
+  {
+    id: 'planning', title: 'Plan the first deliverable',
+    problem: 'I needed to turn a practical MERN assessment into a small investigation application I could actually run and explain.',
+    assistance: 'I used Code0 inside VS Code for the approved work item on feat/fixrelay-mvp. The work item broke the project into foundation, backend persistence, evidence analysis, frontend, browser scenarios, and delivery tasks. The recorded agent completed those tasks in that order.',
+    decision: 'I kept the work in one JavaScript repository so the browser, API, domain functions, tests, and documentation could be reviewed together.',
+    verification: 'I approved the work item before implementation. The development log records the approval and task order. It does not record a separate personal test for the planning step.',
+    outcome: 'The initial branch produced the MERN MVP and a scoped path from investigation to evidence, handoff, and recovery.',
+    paths: ['docs/code0-usage.md', 'docs/development-experience.md'],
+  },
+  {
+    id: 'persistence', title: 'Persist investigations in MongoDB',
+    problem: 'An incident investigation needed to survive refresh and preserve the evidence IDs cited in a handoff.',
+    assistance: 'I used the Code0 work item’s backend persistence task to implement the investigation document, Express routes, and request validation. The original MVP kept observations together with the investigation scope.',
+    decision: 'I chose a real MongoDB database for acceptance because an in-memory demonstration cannot establish that data survives a reload.',
+    verification: 'I installed MongoDB Community Server and checked connectivity in Compass. The agent separately exercised create, edit, filter, and reload through Vitest and Supertest against an isolated test database.',
+    outcome: 'The application could store and retrieve investigation records, with stable IDs for evidence and a repeatable persistence test.',
+    paths: ['docs/development-experience.md', 'server/src/models/Investigation.js', 'server/test/persistence.test.js'],
+  },
+  {
+    id: 'evidence-workflow', title: 'Connect evidence to an engineering handoff',
+    problem: 'I wanted the application to preserve the difference between a symptom, a suspected cause, and what an engineer should do next.',
+    assistance: 'The initial Code0 work item included the evidence analysis and frontend tasks. The MVP implemented typed observation entry, comparable-metric conflict checks, a recovery threshold, and a copyable handoff with evidence IDs.',
+    decision: 'I kept unverified hypotheses separate from facts. The exported brief gives another engineer something to inspect and revise rather than executing the suggested repair.',
+    verification: 'The development log records my independent production build of the frontend. For the individual evidence and handoff behaviours, the recorded evidence is the agent’s automated browser and domain checks. I have no separate personal run recorded for those individual behaviours.',
+    outcome: 'An investigator could create a record, review conflicting observations, and copy a traceable prompt. The advanced reasoning and research added later are separately attributed.',
+    paths: ['docs/code0-usage.md', 'docs/development-experience.md', 'server/test/domain.test.js', 'browser/investigation.spec.js'],
+  },
+  {
+    id: 'verification', title: 'Verify the first browser workflow',
+    problem: 'Passing API checks was not enough. The browser still had to create a record, persist evidence, and complete the handoff workflow.',
+    assistance: 'The Code0 work item included synthetic scenarios, browser regression, and delivery. The development log records browser tests in installed Chrome when bundled Chromium was initially missing. It also records a form-reset bug and a test race found during verification.',
+    decision: 'The tests were changed to wait for persisted observations. When the agent environment could not read the Vite configuration path for the build, I used my terminal as an independent check.',
+    verification: 'I ran the production build in my local terminal and reported that it succeeded. The logged lint, API and browser results are automated checks and are identified as such here.',
+    outcome: 'The MVP shipped with browser coverage for create, refresh, conflict, prompt copy, and recovery, plus a production build verified outside the agent environment.',
+    paths: ['docs/development-experience.md', 'docs/code0-usage.md', 'browser/investigation.spec.js'],
+  },
+];

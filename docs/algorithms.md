@@ -1,6 +1,12 @@
 # Incident reasoning and recovery
 
-## Evidence and candidate ranking
+## Current operational diagnosis
+
+The workspace calls `diagnose` in `server/src/domain/intelligence.js`. With structured local evidence, v4 groups diagnostics by environment, service, normalized mechanism and independent origin. It retains the strongest positive and negative observation per origin, applies channel agreement and contradiction terms, and compares unrepresented profiles against listed candidates. A temporal bonus requires non-overlapping event uncertainty intervals. Operational v4 uses graph-free ranking by default, while the graph remains available for inspection. Without structured local evidence, the earlier open-set compatibility path runs.
+
+The selected operational policy requires a direct profile score of at least 1.12, one independent origin, and a lead of at least 0.40 points, subject to the omitted-cause and contradiction rules. See the [v4 implementation and research report](incident-intelligence-v4/report.md). The earlier thresholds below are historical.
+
+## Historical evidence and candidate ranking
 
 FixRelay derives results from saved observations and analyst assertions. Metric degradation requires a finite value and baseline, name, unit and window. The default is value above baseline. Set metric payload `direction` to `above` for metrics where a decrease signals degradation. Correlation findings show the closest same-scope deployment within the preceding hour. Same-time comparable metrics with different values generate conflicts. Repeated measurements at different times are ordinary telemetry.
 
@@ -15,7 +21,7 @@ The ranker indexes canonical observations by type, service, environment, normali
 
 For E observations, T trace edges, H candidates and L total explicit links, indexing and traversal are linear in E + T at fixed payload size. Sorting symptom candidates takes O(E log E). Per-candidate temporal ordering is O(L log L) as an upper bound. Final ranking is O(H log H). Displayed correlation findings compare metric pairs and scan deploys per metric, taking O(M² + M D) before sorting for M metric and D deploy records. The warm benchmark times the ranker separately from displayed findings, persistence and rendering.
 
-## Recovery
+## Recovery from named, undated windows
 
 A statistical assessment requires three distinct named windows, with at least five cited observations at distinct timestamps in each. The observations must match the investigation service and environment and the assessment metric and unit. Windows must be ordered and disjoint. Equal values at the same timestamp count once. Different values at that timestamp are a conflict. Inline summary arrays cannot replace cited measurements. Each window is summarized by its median and median absolute deviation (MAD).
 
@@ -27,12 +33,12 @@ Across required metrics, all statistical passes yield `verified: true`. Mixed pa
 
 Each handoff includes observed facts, ordered hypotheses with signed contributions, cited contradictions, missing coverage, verified GitHub changed files, proposed repair steps and tests, and recovery and rollback criteria. File paths are the saved verification results for the supplied commit. Relevance to a candidate and the effect of a future fix require engineering review.
 
-## Structured observations and chronological replay
+## Clock-aligned telemetry and chronological replay
 
 The application adds an open-set diagnostic pass for producer-declared local signals, and allows sparse verification for clock-aligned telemetry. See the [v3 algorithms, comparative results and limits](open-set/report.md). The original ranking and recovery entry points remain available to replay v1 and v2.
 
-When observations include event time or observation identity, FixRelay can score modality-specific log and trace evidence without analyst links. It compares mechanism terms to the observation's service, applies contradiction penalties, limits repeated source contributions and checks directed caller paths. Temporal evidence adds weight only when the entire event uncertainty interval precedes the impact interval. The acceptance gate requires at least two direct evidence points and a lead of 1.45 heuristic points. The [v2 report](overnight/report.md) documents the distribution shift that still defeats this gate.
+The archived v2 engine used a two-point direct evidence gate and a 1.45-point lead. The [v2 report](overnight/report.md) records the distribution shift that affected that version. The current structured path uses the v4 policy described above.
 
-Clock-aligned recovery applies event time minus the source clock offset. It considers both ends of the reported uncertainty interval before assigning a cited sample to a configured phase. Post-fix readings must be entirely after the fix. A pass also requires coverage across 40% of the configured post-fix interval and at least two observations in the latter 45%. Phase safety, temporal coverage, robust summaries and category agreement are conjunctive checks.
+Clock-aligned recovery applies event time minus the source clock offset. It considers both ends of the reported uncertainty interval before assigning a cited sample to a configured phase. Post-fix readings must be entirely after the fix. The deployed sparse path requires a 40% post-fix span, at least two distinct readings from 46% of the window onward, and additional checks for early and late coverage and excessive gaps. The adaptive path may report sustained failure or relapse even when the observations cannot justify a pass.
 
 Replay uses the latest of normalized event availability, ingestion and saved addition. Hypothesis and recovery snapshots inherit dependencies on the availability of their cited records. Live investigation metadata is current scope. Older records without creation history consume a conservative reconstruction rule. Excluding evidence derives a temporary snapshot using the same ranking and recovery code.

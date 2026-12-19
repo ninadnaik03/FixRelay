@@ -1,6 +1,30 @@
 # FixRelay
 
-FixRelay is a MERN incident-to-code handoff workspace. It keeps operational observations, provenance, unverified hypotheses, code references and recovery measurements together. Its included scenarios are synthetic; the app has no live Vörr connection.
+FixRelay traces software incidents from the first observation through diagnosis, code investigation, and measured recovery. It preserves evidence provenance and explains competing hypotheses, including when the available evidence does not support a diagnosis.
+
+During an incident, metrics, logs, deployment records and hypothesis notes often live in separate tools. FixRelay ties them to one service and environment so the next responder can check what supports the diagnosis, what is still missing, and which measurements justify recovery.
+
+The public homepage includes an autonomous synthetic demo and the v4 benchmark. The workspace adds investigation search, evidence validation, GitHub commit verification, recovery, replay, and evidence-linked Code0 handoffs.
+
+![FixRelay homepage with the interactive synthetic checkout demonstration](docs/product-experience/home.png)
+
+![FixRelay workspace showing recorded latency, diagnosis and recovered checkout telemetry](docs/product-experience/workspace.png)
+
+## Architecture
+
+React and Vite render the public pages and operational workspace. Express validates and handles workspace requests, MongoDB persists investigations, and the reasoning engine derives rankings, graph relationships, recovery assessments and handoffs. The browser-only demo uses synthetic fixtures and build-time scores. The benchmark view loads a compact summary derived from frozen v4 results.
+
+```mermaid
+flowchart LR
+  Workspace[React workspace] -->|/api| API[Express and Zod]
+  API --> Mongo[(MongoDB investigations)]
+  API --> Rules[Graph, diagnosis, recovery, replay and handoff]
+  API -->|optional commit check| GitHub[Public GitHub API]
+  Generators[Synthetic observations and separate labels] --> Evaluator[Offline predictions and scoring]
+  Evaluator --> Projection[Validated benchmark summary]
+  Projection --> Public[Public pages]
+  Fixtures[Local demonstration fixtures] --> Public
+```
 
 ## Start locally
 
@@ -15,6 +39,8 @@ npm.cmd run dev
 
 Open `http://localhost:5173`. The Vite client proxies `/api` to Express on port 3001. Start both with the root `dev` script. The API health check is `http://localhost:3001/api/health`.
 
+Use `npm.cmd run dev --workspace client` to preview the homepage, demo, benchmarks and docs independently of the API. `/#/workspace` opens the investigation list, `/#/workspace/<id>` opens a specific investigation, and `/#/docs` opens documentation. Existing `/#<id>` investigation links still work.
+
 To add the three labelled sample incidents to the development database, run `npm.cmd run seed --workspace server`. Running it again updates those scenarios without duplicates.
 
 ## Verify
@@ -26,7 +52,7 @@ npm.cmd run build
 npm.cmd run test:browser
 ```
 
-Browser tests use installed Chrome on this Windows workspace; CI downloads Playwright Chromium. Both unit/API and browser tests connect to `MONGODB_TEST_URI`. The persistence tests exercise a real MongoDB server, rather than an in-memory substitute.
+Browser tests use installed Chrome on this Windows workspace; CI downloads Playwright Chromium. Persistence and browser tests use `MONGODB_TEST_URI` and exercise a real MongoDB server, rather than an in-memory substitute. Use a dedicated test database name ending in `fixrelay_test`; the persistence suite creates a further isolated database from it. The startup test is an exception: it loads the root `.env` and connects to its `MONGODB_URI`. To verify without connecting to that operational URI, run `npm.cmd test -- --exclude server/test/startup.test.js --testTimeout 30000 --maxWorkers 2` with `MONGODB_TEST_URI` set. See the [verification record](docs/product-experience/verification.md) for the current checks and limitations.
 
 ## Demonstrate
 
@@ -38,6 +64,23 @@ Browser tests use installed Chrome on this Windows workspace; CI downloads Playw
 6. Enter before/after recovery measurements. Check pass, fail, and missing-after inconclusive classifications with exact reasons.
 
 The Evidence tab shows degradation, deployment timing, directed service dependencies and ranked hypotheses with signed evidence contributions. It flags suspected missing causes and suggests which measurements to collect manually. The Code changes tab shows GitHub verified commit files and an engineering handoff. The Recovery tab reports stability across cited baseline, degraded and post-fix observations. Replay reconstructs earlier decisions and allows a temporary evidence exclusion. The Documentation view summarizes the synthetic v4 research challenge alongside earlier results. See the [100,000-incident v4 report](docs/incident-intelligence-v4/report.md), [v3 report](docs/open-set/report.md), [v2 evaluation](docs/overnight/report.md), [v1 evaluation](docs/evaluation.md), [algorithms](docs/algorithms.md), [API contract](docs/api.md), and [CodeZero usage](docs/code0-usage.md).
+
+## Benchmark results
+
+V4 evaluated 100,000 synthetic incidents across 5,000 scenario family configurations. On the 20,000-incident distribution-shift challenge, FixRelay achieved 76.83% Top-1 among listed causes and 88.21% selective accuracy at 65.25% coverage. The public matrix includes exact denominators, missed targets, and separate stress-test populations. The synthetic results do not establish production accuracy. [Protocol and full results](docs/incident-intelligence-v4/report.md).
+
+## Code0 development experience
+
+Ninad Nagaraj Naik used the Code0 VS Code extension for the initial approved MVP work item. The record distinguishes independent developer checks from agent-run tests.
+
+| Development activity | How Code0 helped | Independent verification | Outcome |
+| --- | --- | --- | --- |
+| Plan the first deliverable | Split the approved MVP work item into foundation, persistence, evidence, frontend, browser scenarios, and delivery. | Ninad approved the plan. There is no separate personal test recorded for this step. | An ordered MVP implementation and verification scope. |
+| Persist investigations in MongoDB | Implemented the backend persistence task with an investigation document, routes, and validation. | Ninad installed MongoDB Community Server and verified connectivity in Compass. The agent separately ran automated persistence checks. | Saved investigations and stable evidence IDs that survive reload. |
+| Connect evidence to an engineering handoff | Implemented evidence analysis and frontend tasks, including observation entry, conflicts and the copyable prompt. | Ninad independently built the frontend. Feature-level behaviour is recorded in the agent's browser and domain tests. | A responder can review cited evidence and copy a structured handoff. |
+| Verify the first browser workflow | Implemented synthetic scenarios and the browser regression task, exposing an asynchronous form-reset issue and a persistence race. | Ninad ran the production build in his local terminal. Lint, API, and browser results were recorded separately as automated checks. | A reproducible create, reload, evidence, prompt, and recovery journey. |
+
+Code0 reported that its 400 daily tool calls were consumed. Subsequent engineering continued in standalone OpenAI Codex, including advanced reasoning, later benchmark work, frontend refinement, and this documentation. The exported Code0 handoff is a separate product capability and is transferred manually. [Code0 Usage page in the running app](http://localhost:5173/#/code0-usage) · [Development record](docs/code0-usage.md) · [Frontend verification](docs/product-experience/verification.md).
 
 Manual acceptance defects FR-001 and FR-002, their root causes and verification, are recorded in [startup defects](docs/startup-defects.md).
 
