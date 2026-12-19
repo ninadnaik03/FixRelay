@@ -1,5 +1,13 @@
 # CodeZero usage log
 
+## Engineering documentation and assessment journal
+
+The [Code0 Usage page in the running app](http://localhost:5173/#/code0-usage) presents Ninad Nagaraj Naik’s first-person account, grounded in the approved MVP work item, development notes, Git history, and test evidence. The [README activity table](../README.md#code0-development-experience) records the four activities and distinguishes independent verification from agent-run checks. Standalone Codex authored this documentation expansion. The earlier activity log is retained below.
+
+## Final product experience
+
+Standalone Codex implemented the approved public homepage, browser-only demonstration, research presentation, and workspace and documentation design on `feat/product-experience`. It verified the application with Playwright, using synthetic test investigations in isolated MongoDB databases. The sprint reused the existing Code0 handoff and recorded its own frontend verification separately. [Frontend verification](product-experience/verification.md).
+
 ## Incident intelligence v4
 
 Standalone Codex implemented and verified the v4 research sprint on `feat/incident-intelligence-v4`. The sprint includes the archived PR #5 comparator, benchmark construction and evaluation, selective diagnosis, evidence acquisition, recovery changes and application integration. CodeZero supported earlier development and remains the destination for engineering handoffs.

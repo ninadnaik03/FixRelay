@@ -12,7 +12,7 @@ let connected = false;
 describe('real MongoDB investigation persistence', () => {
   beforeAll(async () => {
     const uri = process.env.MONGODB_TEST_URI;
-    if (!uri || !new URL(uri).pathname.endsWith('/fixrelay_test')) throw new Error('MONGODB_TEST_URI must target fixrelay_test');
+    if (!uri || !/(^|_)fixrelay_test$/.test(new URL(uri).pathname.slice(1))) throw new Error('MONGODB_TEST_URI must target a fixrelay_test database');
     const isolated = new URL(uri);
     isolated.pathname += '_api_' + randomUUID().replaceAll('-', '');
     await connectDatabase(isolated.toString());
