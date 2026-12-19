@@ -1,0 +1,59 @@
+{
+  "source": "https://zenodo.org/records/14590730/files/RE1-OB.zip",
+  "labels": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+  "archiveBytesRead": 5491960,
+  "completeCaseMembers": 4,
+  "rows": [
+    {
+      "id": "E01",
+      "observations": 472,
+      "candidates": 13,
+      "rootPresent": true,
+      "sourceDigest": "33bde48bc79079effbf0e64866849ed40e1cfa256694a092335436870b3b8a4e",
+      "expectedService": "adservice",
+      "abstain": true,
+      "reason": "Top candidates tied",
+      "predictedService": null,
+      "relativeChangeBaselineRank": 1
+    },
+    {
+      "id": "E02",
+      "observations": 472,
+      "candidates": 13,
+      "rootPresent": true,
+      "sourceDigest": "9e3b69af80979d2b6915f32489539bef73d8d2753d4a0805902d9cf54dc46c91",
+      "expectedService": "adservice",
+      "abstain": true,
+      "reason": "Top candidates tied",
+      "predictedService": null,
+      "relativeChangeBaselineRank": 7
+    },
+    {
+      "id": "E03",
+      "observations": 392,
+      "candidates": 14,
+      "rootPresent": true,
+      "sourceDigest": "edc33671e7286e5cbad4bb99d9179a76abe4c4098d1d4b97663dbe5251c6bc57",
+      "expectedService": "currencyservice",
+      "abstain": true,
+      "reason": "Top candidates tied",
+      "predictedService": null,
+      "relativeChangeBaselineRank": 1
+    },
+    {
+      "id": "E04",
+      "observations": 392,
+      "candidates": 14,
+      "rootPresent": true,
+      "sourceDigest": "3642e64168b89cc2acfecc51e9a454c585c663a316517925ed666fe080a12db5",
+      "expectedService": "currencyservice",
+      "abstain": true,
+      "reason": "Top candidates tied",
+      "predictedService": null,
+      "relativeChangeBaselineRank": 3
+    }
+  ],
+  "accepted": 0,
+  "acceptedAccuracy": null,
+  "relativeChangeBaselineTop1": 2
+}

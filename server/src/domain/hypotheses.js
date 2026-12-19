@@ -119,12 +119,12 @@ export function rankHypotheses(item, switches = {}) {
     margin, confidence, duplicateObservations: duplicates, scoreKind: 'heuristic evidence points' };
 }
 
-export function counterfactualRanking(item, limit = 6) {
-  const initial = rankHypotheses(item);
+export function counterfactualRanking(item, limit = 6, rank = rankHypotheses) {
+  const initial = rank(item);
   const signature = (ranking) => ranking.abstain ? null : ranking.ranked[0]?.id ?? null;
   const selected = new Set(initial.ranked.slice(0, 2).flatMap((candidate) => candidate.contributions.flatMap((entry) => entry.evidenceIds)));
   return [...selected].slice(0, limit).map((evidenceId) => {
-    const ranking = rankHypotheses({ ...item, evidence: item.evidence.filter((entry) => entry.id !== evidenceId) });
+    const ranking = rank({ ...item, evidence: item.evidence.filter((entry) => entry.id !== evidenceId) });
     return { evidenceId, recommendation: signature(ranking), margin: ranking.margin, reason: ranking.reason, changed: signature(initial) !== signature(ranking) };
   });
 }

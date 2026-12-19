@@ -11,6 +11,7 @@
     "test:browser": "playwright test",
     "benchmark": "node benchmark/run.js",
     "benchmark:v2": "node benchmark/overnight/evaluate.js",
+    "benchmark:v3": "node benchmark/v3/run.js",
     "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\""
   },
   "devDependencies": {

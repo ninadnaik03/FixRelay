@@ -1,0 +1,297 @@
+{
+  "acceptedUnknown": {
+    "observed": [
+      {
+        "id": "E11",
+        "type": "log",
+        "source": "alert relay",
+        "service": "myrtle",
+        "payload": {
+          "message": "setting alert: effective deadline too short",
+          "incidentSignal": "configuration",
+          "mode": "local",
+          "trust": "primary",
+          "independenceKey": "alert-pipeline",
+          "status": "error"
+        }
+      },
+      {
+        "id": "E12",
+        "type": "log",
+        "source": "service runtime",
+        "service": "gantry",
+        "payload": {
+          "message": "rollout new handler retries twice",
+          "mode": "local",
+          "trust": "primary",
+          "independenceKey": "instrument-0",
+          "status": "error",
+          "severity": "error"
+        }
+      },
+      {
+        "id": "E13",
+        "type": "trace",
+        "source": "span sampling",
+        "service": "gantry",
+        "payload": {
+          "message": "release cohort diverges",
+          "mode": "local",
+          "trust": "relay",
+          "independenceKey": "instrument-1",
+          "status": "error",
+          "severity": "error"
+        }
+      }
+    ],
+    "labels": {
+      "roots": [],
+      "absent": true,
+      "censored": false,
+      "support": [
+        "E12",
+        "E13"
+      ],
+      "rootService": "gantry",
+      "recovery": "inconclusive"
+    },
+    "result": {
+      "id": "I97",
+      "family": 1,
+      "group": "deployment",
+      "absent": true,
+      "censored": false,
+      "listed": false,
+      "eligible": false,
+      "correct": false,
+      "accepted": true,
+      "rank": 0,
+      "top": "H3",
+      "status": "supported",
+      "features": {
+        "score": 1.6,
+        "margin": 1.98,
+        "sources": 1,
+        "unexplained": 0,
+        "opposition": 0,
+        "explained": 1
+      },
+      "heuristic": 3.2380000000000004,
+      "hits": 0,
+      "cites": 1,
+      "expectedCites": 0,
+      "recovery": "inconclusive",
+      "verified": false,
+      "expectedRecovery": "inconclusive",
+      "recoveryReason": "Recovery evidence is incomplete or contradictory"
+    }
+  },
+  "rejectedUnknown": {
+    "observed": [
+      {
+        "id": "E14",
+        "type": "log",
+        "source": "alert relay",
+        "service": "arnica",
+        "payload": {
+          "message": "peer alert: peer endpoint stops responding",
+          "incidentSignal": "external",
+          "mode": "local",
+          "trust": "primary",
+          "independenceKey": "alert-pipeline",
+          "status": "error"
+        }
+      },
+      {
+        "id": "E15",
+        "type": "metric",
+        "source": "matched probe",
+        "service": "arnica",
+        "payload": {
+          "message": "independent probe steady",
+          "incidentSignal": "external",
+          "mode": "local",
+          "trust": "primary",
+          "independenceKey": "counter probe",
+          "status": "ok",
+          "polarity": "normal"
+        }
+      },
+      {
+        "id": "E14-forwarded",
+        "type": "log",
+        "source": "incident aggregator",
+        "service": "arnica",
+        "payload": {
+          "message": "peer alert: peer endpoint stops responding",
+          "incidentSignal": "external",
+          "mode": "local",
+          "trust": "primary",
+          "independenceKey": "alert-pipeline",
+          "status": "error"
+        }
+      },
+      {
+        "id": "E16",
+        "type": "log",
+        "source": "service runtime",
+        "service": "cairn",
+        "payload": {
+          "message": "rollout new handler retries twice",
+          "mode": "local",
+          "trust": "relay",
+          "independenceKey": "instrument-0",
+          "status": "error",
+          "severity": "error"
+        }
+      },
+      {
+        "id": "E17",
+        "type": "trace",
+        "source": "span sampling",
+        "service": "cairn",
+        "payload": {
+          "message": "release cohort diverges",
+          "incidentSignal": "deployment",
+          "mode": "local",
+          "trust": "primary",
+          "independenceKey": "instrument-1",
+          "status": "error",
+          "severity": "error"
+        }
+      }
+    ],
+    "labels": {
+      "roots": [],
+      "absent": true,
+      "censored": false,
+      "support": [
+        "E16",
+        "E17"
+      ],
+      "rootService": "cairn",
+      "recovery": "pass"
+    },
+    "result": {
+      "id": "I55",
+      "family": 1,
+      "group": "deployment",
+      "absent": true,
+      "censored": false,
+      "listed": false,
+      "eligible": false,
+      "correct": false,
+      "accepted": false,
+      "rank": 0,
+      "top": "H12",
+      "status": "suspected_missing_cause",
+      "features": {
+        "score": -0.16000000000000014,
+        "margin": 0.5699999999999998,
+        "sources": 1,
+        "unexplained": 1.6,
+        "opposition": 1.6,
+        "explained": 0
+      },
+      "heuristic": -2.0880000000000005,
+      "hits": 0,
+      "cites": 0,
+      "expectedCites": 0,
+      "recovery": "pass",
+      "verified": true,
+      "expectedRecovery": "pass",
+      "recoveryReason": "All required metrics show stable recovery"
+    }
+  },
+  "missedKnown": {
+    "observed": [
+      {
+        "id": "E10",
+        "type": "log",
+        "source": "alert relay",
+        "service": "gantry",
+        "payload": {
+          "message": "rollout alert: new handler retries twice",
+          "incidentSignal": "deployment",
+          "mode": "local",
+          "trust": "relay",
+          "independenceKey": "alert-pipeline",
+          "status": "error"
+        }
+      },
+      {
+        "id": "E11",
+        "type": "metric",
+        "source": "matched probe",
+        "service": "gantry",
+        "payload": {
+          "message": "independent probe steady",
+          "incidentSignal": "deployment",
+          "mode": "local",
+          "trust": "primary",
+          "independenceKey": "counter probe",
+          "status": "ok",
+          "polarity": "normal"
+        }
+      },
+      {
+        "id": "E12",
+        "type": "log",
+        "source": "service runtime",
+        "service": "forge",
+        "payload": {
+          "message": "rollout new handler retries twice",
+          "incidentSignal": "deployment",
+          "mode": "local",
+          "trust": "relay",
+          "independenceKey": "instrument-0",
+          "status": "error",
+          "severity": "error"
+        }
+      }
+    ],
+    "labels": {
+      "roots": [
+        "H6"
+      ],
+      "absent": false,
+      "censored": false,
+      "support": [
+        "E12"
+      ],
+      "rootService": "forge",
+      "recovery": "pass"
+    },
+    "result": {
+      "id": "I50",
+      "family": 1,
+      "group": "deployment",
+      "absent": false,
+      "censored": false,
+      "listed": true,
+      "eligible": true,
+      "correct": true,
+      "accepted": false,
+      "rank": 1,
+      "top": "H6",
+      "status": "insufficient_evidence",
+      "features": {
+        "score": 0.65,
+        "margin": 1.03,
+        "sources": 1,
+        "unexplained": 0,
+        "opposition": 0,
+        "explained": 1
+      },
+      "heuristic": 1.718,
+      "hits": 0,
+      "cites": 0,
+      "expectedCites": 1,
+      "recovery": "pass",
+      "verified": true,
+      "expectedRecovery": "pass",
+      "recoveryReason": "All required metrics show stable recovery"
+    }
+  },
+  "falseRecovery": null
+}

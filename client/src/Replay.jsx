@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import EvidenceRecommendations from './EvidenceRecommendations.jsx';
 
 export default function Replay({ investigationId }) {
   const [snapshot, setSnapshot] = useState(null);
@@ -53,6 +54,7 @@ export default function Replay({ investigationId }) {
       </label>
       <p>{data.evidence.length} available {data.evidence.length === 1 ? 'observation' : 'observations'}.</p>
       <p>{data.ranking.abstain ? 'Recommendation withheld: ' + data.ranking.reason : 'Leading hypothesis: ' + data.ranking.ranked[0]?.text}</p>
+      <EvidenceRecommendations actions={data.acquisition}/>
       <p>Recovery at this step: <strong>{data.recovery.classification}</strong> · {data.recovery.reason}</p>
       {!!data.ranking.ranked.length && <ol>{data.ranking.ranked.map((entry) => <li key={entry.id}>
         <strong>{entry.text}</strong> · {entry.score} evidence points

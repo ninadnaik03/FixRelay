@@ -7,10 +7,12 @@ import { createHash, randomUUID } from 'node:crypto';
 import { coverage } from '../domain/coverage.js';
 import { conflicts } from '../domain/conflicts.js';
 import { classifyRecovery, aggregateRecovery } from '../domain/recovery.js';
-import { buildHandoff, handoff } from '../domain/handoff.js';
+import { buildHandoff } from '../domain/handoff.js';
 import { verifyCommit } from '../services/github.js';
 import { correlate } from '../domain/correlation.js';
-import { counterfactualRanking, rankHypotheses } from '../domain/hypotheses.js';
+import { counterfactualRanking } from '../domain/hypotheses.js';
+import { openDiagnosis } from '../domain/open-set.js';
+import { recommendEvidence } from '../domain/acquisition.js';
 import { evidenceGraph } from '../domain/graph.js';
 import { reconstruct } from '../domain/replay.js';
 
@@ -122,12 +124,22 @@ investigations.post('/:id/recovery', async (request, response) => withItem(reque
   const input = validate(recoveryInput, request.body);
   const known = new Set(item.evidence.map((entry) => entry.id));
   if (input.evidenceIds.some((id) => !known.has(id))) return response.status(400).json({ error: { code: 'INVALID_EVIDENCE_REFERENCE', message: 'Recovery references unknown evidence' } });
-  return append(request, response, item, 'recovery', input, () => classifyRecovery(input, item));
+  return append(request, response, item, 'recovery', input, () => classifyRecovery(input, item, { sparse: true }));
 }));
 
-investigations.get('/:id/analysis', async (request, response) => withItem(request, response, (item) => response.json({ coverage: coverage(item), conflicts: conflicts(item), codeReferences: (item.deployments || []).map((entry) => ({ id: entry.id, status: entry.verification?.status || 'unknown', files: entry.verification?.files || [] })), recovery: aggregateRecovery(item) })));
-investigations.get('/:id/intelligence', async (request, response) => withItem(request, response, (item) => response.json({ findings: correlate(item), hypotheses: rankHypotheses(item) })));
-investigations.get('/:id/counterfactuals', async (request, response) => withItem(request, response, (item) => response.json(counterfactualRanking(item.toObject()))));
+const assessment = (item) => aggregateRecovery(item, { sparse: true });
+const acquisition = (item, ranking) => ranking.abstain ? recommendEvidence(item, ranking).slice(0, 3) : [];
+function intelligenceHandoff(item) {
+  const ranking = openDiagnosis(item);
+  return buildHandoff(item, { ranking, acquisition: acquisition(item, ranking), recovery: assessment(item) });
+}
+
+investigations.get('/:id/analysis', async (request, response) => withItem(request, response, (item) => response.json({ coverage: coverage(item), conflicts: conflicts(item), codeReferences: (item.deployments || []).map((entry) => ({ id: entry.id, status: entry.verification?.status || 'unknown', files: entry.verification?.files || [] })), recovery: assessment(item) })));
+investigations.get('/:id/intelligence', async (request, response) => withItem(request, response, (item) => {
+  const hypotheses = openDiagnosis(item);
+  return response.json({ findings: correlate(item), hypotheses, acquisition: acquisition(item, hypotheses) });
+}));
+investigations.get('/:id/counterfactuals', async (request, response) => withItem(request, response, (item) => response.json(counterfactualRanking(item.toObject(), 6, openDiagnosis))));
 investigations.get('/:id/replay', async (request, response) => withItem(request, response, (item) => {
   const at = request.query.at;
   const cutoff = at === undefined ? Infinity : typeof at === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(at) ? Date.parse(at) : NaN;
@@ -137,8 +149,8 @@ investigations.get('/:id/replay', async (request, response) => withItem(request,
   return response.json(reconstruct(item.toObject(), cutoff, request.query.exclude));
 }));
 investigations.get('/:id/graph', async (request, response) => withItem(request, response, (item) => response.json(evidenceGraph(item))));
-investigations.get('/:id/handoff', async (request, response) => withItem(request, response, (item) => response.json(buildHandoff(item))));
+investigations.get('/:id/handoff', async (request, response) => withItem(request, response, (item) => response.json(intelligenceHandoff(item))));
 investigations.get('/:id/export', async (request, response) => withItem(request, response, (item) => {
-  if (request.query.format === 'markdown') return response.type('text/markdown').send(handoff(item));
+  if (request.query.format === 'markdown') return response.type('text/markdown').send(intelligenceHandoff(item).prompt);
   response.json(item);
 }));

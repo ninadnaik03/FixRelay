@@ -1,0 +1,17 @@
+metric,bound,target,achieved,numerator,denominator,met
+Top-1,>=,0.85,0.6914880736166606,5711,8259,false
+Top-3,>=,0.95,0.7997336239254147,6605,8259,false
+MRR,>=,0.9,0.7696731455552476,6356.73050914079,8259,false
+Selective accuracy,>=,0.95,0.8825522303783173,4689,5313,false
+Coverage,>=,0.75,0.5313,5313,10000,false
+Missing cause abstention recall,>=,0.9,0.951751866743251,1657,1741,true
+Attribution precision,>=,0.95,0.9328237700505975,8665,9289,false
+Attribution recall,>=,0.85,0.579288674956545,8665,14958,false
+Recovery F1 at 25% missing,>=,0.85,0.7701129298979487,3.0804517195917946,4,false
+Recovery F1 at 50% missing,>=,0.65,0.4101066182975752,1.6404264731903009,4,false
+Recovery F1 at ±420 s,>=,0.85,0.7712257550237136,3.0849030200948544,4,false
+False recovery verification,<=,0.01,0,0,5501,true
+Expected calibration error,<=,0.05,0.08836325582022654,,10000,false
+Duplicate invariance,>=,1,1,400,400,true
+Order invariance,>=,1,1,400,400,true
+Handoff citation validity,>=,1,1,54644,54644,true
