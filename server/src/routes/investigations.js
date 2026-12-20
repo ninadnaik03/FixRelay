@@ -28,31 +28,41 @@ function validate(schema, value) {
   return result.data;
 }
 
-async function findOne(id) {
+const scope = (request) => request.workspace ? { workspaceId: request.workspace.id, expiresAt: { $gt: new Date() } } : { workspaceId: { $exists: false } };
+
+async function findOne(request) {
+  const id = request.params.id;
   if (!mongoose.isValidObjectId(id)) return null;
-  return Investigation.findById(id);
+  return Investigation.findOne({ _id: id, ...scope(request) });
 }
 
 investigations.get('/', async (request, response) => {
-  const filter = {};
-  for (const key of ['service', 'environment', 'status']) if (request.query[key]) filter[key] = request.query[key];
+  const filter = scope(request);
+  for (const key of ['service', 'environment', 'status']) {
+    if (request.query[key] === undefined) continue;
+    if (typeof request.query[key] !== 'string') return response.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Filters must be single strings' } });
+    filter[key] = request.query[key];
+  }
   response.json(await Investigation.find(filter).sort({ updatedAt: -1 }));
 });
 
 investigations.post('/', async (request, response) => {
-  const item = await Investigation.create(validate(createInvestigation, request.body));
-  response.status(201).json(item);
+  const input = validate(createInvestigation, request.body);
+  const item = await Investigation.create({ ...input, ...(request.workspace ? { workspaceId: request.workspace.id, expiresAt: request.workspace.expiresAt } : {}) });
+  const { workspaceId, expiresAt, ...publicItem } = item.toObject();
+  void workspaceId; void expiresAt;
+  response.status(201).json(publicItem);
 });
 
 investigations.get('/:id', async (request, response) => {
-  const item = await findOne(request.params.id);
+  const item = await findOne(request);
   if (!item) return response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Investigation not found' } });
   response.json(item);
 });
 
 investigations.patch('/:id', async (request, response) => {
   const patch = validate(updateInvestigation, request.body);
-  const item = mongoose.isValidObjectId(request.params.id) && await Investigation.findByIdAndUpdate(request.params.id, { $set: patch }, { returnDocument: 'after' });
+  const item = mongoose.isValidObjectId(request.params.id) && await Investigation.findOneAndUpdate({ _id: request.params.id, ...scope(request) }, { $set: patch }, { returnDocument: 'after' });
   if (!item) return response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Investigation not found' } });
   response.json(item);
 });
@@ -87,18 +97,21 @@ async function append(request, response, item, field, input, preparation = () =>
   const known = identity.operationKey && item[field].find((entry) => entry.operationKey === identity.operationKey);
   if (known) return existingRecord(response, known, identity);
   const record = { id: randomUUID(), ...await preparation(), ...input, ...identity, addedAt: new Date().toISOString() };
-  const filter = { _id: item._id };
+  const filter = { _id: item._id, ...scope(request) };
+  const limits = { evidence: 100, hypotheses: 30, deployments: 10, recovery: 20 };
+  if (request.workspace) filter[`${field}.${limits[field] - 1}`] = { $exists: false };
   if (identity.operationKey) filter[field + '.operationKey'] = { $ne: identity.operationKey };
   const result = await Investigation.updateOne(filter, { $push: { [field]: record } });
   if (result.matchedCount) return sendRecord(response, record, 201);
-  const reloaded = await Investigation.findById(item._id);
-  const prior = reloaded?.[field].find((entry) => entry.operationKey === identity.operationKey);
+  const reloaded = await findOne(request);
+  const prior = identity.operationKey && reloaded?.[field].find((entry) => entry.operationKey === identity.operationKey);
   if (prior) return existingRecord(response, prior, identity);
+  if (request.workspace && reloaded) return response.status(429).json({ error: { code: 'WORKSPACE_LIMIT', message: 'Investigation record limit reached' } });
   return response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Investigation not found' } });
 }
 
 async function withItem(request, response, action) {
-  const item = await findOne(request.params.id);
+  const item = await findOne(request);
   if (!item) return response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Investigation not found' } });
   return action(item);
 }

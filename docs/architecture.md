@@ -23,3 +23,5 @@ The GitHub service calls the fixed `api.github.com` endpoint with validated owne
 Appends use atomic updates. Evidence, hypotheses, deployment checks and recovery assessments accept a caller-supplied idempotency key scoped to one investigation and append type. The public demo runs locally and makes no operational requests. Benchmark labels are joined after prediction by the offline evaluator. The frontend receives the validated compact measurement projection. See the [v4 report](incident-intelligence-v4/report.md) for the benchmark design and [API contract](api.md) for supported request behaviour.
 
 The seed is idempotent and only changes records with the three exact synthetic titles.
+
+The Vercel Node.js Function reuses the Express routes and initializes its database connection on demand. Its public boundary establishes a separate anonymous visitor session and scopes reads and atomic writes to the owning session. Local startup and historical records retain their trusted-development workflow. The [production deployment guide](production-deployment.md) describes the separate routing, database network prerequisites and retention policy.
