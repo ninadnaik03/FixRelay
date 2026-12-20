@@ -1,0 +1,23 @@
+# Production workspace deployment
+
+The existing React application is built with `FIXRELAY_BASE_PATH=/fixrelay/`. Vercel serves `client/dist` and dispatches `/fixrelay/api/*` and `/api/*` to `api/index.js`. The function uses the Express routes without starting a listening server. The portfolio's project-level routing must forward `^/fixrelay/api/(.*)$` to `https://fixrelay-public.vercel.app/fixrelay/api/$1`, before any overlapping catch-all, with query strings, cookies and HTTP methods preserved. The existing homepage and asset routes remain separate.
+
+The function expects the sensitive production-only `MONGODB_URI` to reference the Atlas `fixrelay.eay6oka.mongodb.net` cluster and the database `fixrelay`. Use the restricted database account and keep the connection string on the server. A warm function shares one Mongoose connection and pool (maximum five connections); concurrent cold requests share the connection attempt. Failed connection attempts can be retried. A healthy `/fixrelay/api/health` request requires database initialization and a MongoDB ping. Errors are JSON with a safe diagnostic code (`DATABASE_CONFIGURATION`, `DATABASE_CONNECTION`, `DATABASE_AUTHENTICATION` or `DATABASE_UNAVAILABLE`); no connection details are returned.
+
+Vercel Functions use dynamic outbound addresses by default. The laptop's allowlist entry does not authorize a function. [Vercel static IPs](https://vercel.com/docs/networking/static-ips) require paid networking, and [Atlas IP access lists](https://www.mongodb.com/docs/atlas/security/ip-access-list/) restrict connection sources. A supported network path is a prerequisite for promotion. Keep the existing network policy in place until the owner explicitly decides on a supported alternative.
+
+## Visitor isolation and retention
+
+The public workspace establishes an anonymous session through `GET /api/session`. The browser receives a host-only, Secure, HttpOnly, SameSite=Lax session cookie; MongoDB stores a SHA-256 digest of the randomly generated 256-bit token. A supplied token is accepted only if its server-side session exists and is unexpired. Every investigation query and update is scoped to its session. Existing records without an owner are available only to the local trusted application, and public session records are excluded from that local application's queries.
+
+Public session and investigation documents have a seven-day absolute lifetime and a TTL index. Expired records become inaccessible immediately and MongoDB removes them asynchronously. Clearing browser cookies loses access to that session. There is no account recovery or shared workspace. Private API responses are `private, no-store`. Public writes require an approved browser Origin; cross-site requests are refused and public CORS is disabled.
+
+To keep the free database bounded, the service admits up to 25 new anonymous workspaces per UTC day, allocates up to five investigation creation attempts and 250 write attempts per session, enforces a one-million-byte lifetime write budget (including a conservative GitHub response reservation), and limits individual JSON bodies to 32 KiB. Each investigation can hold 100 observations, 30 hypotheses, 10 deployments and 20 recovery assessments. Limits apply to attempts, including retries and invalid writes, and are enforced atomically across function instances. They are intentionally conservative for an assessment-sized deployment and can deny access during sustained abuse. Export before expiration; no production incidents or secrets should be entered into the public assessment workspace.
+
+## Verification and rollout
+
+Run `npm.cmd run lint`, `npm.cmd test`, `npm.cmd run build`, `npm.cmd run test:browser`, `node benchmark/v4/integrity.js verify` and `git diff --check` from the repository root. Use only an isolated local test URI such as `mongodb://127.0.0.1:27017/fixrelay_test` for `MONGODB_TEST_URI`.
+
+From a clean, linked source directory, run `vercel deploy --prod --skip-domain --scope ninadnaik03s-projects`. This stages the build with production environment variables without assigning the existing domain. Confirm health, JSON routing, creation, evidence persistence, refresh, Markdown export and a second isolated session. Only after these checks pass, promote the verified deployment and publish the portfolio API rewrite. Verify the custom-domain workspace and unrelated portfolio routes. Preserve the previous deployment for rollback.
+
+The public homepage and research projections remain independent from the operational database. This infrastructure and deployment work is standalone Codex-assisted development following the earlier Code0 use described in [the development record](code0-usage.md).

@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "FIXRELAY_BASE_PATH=/fixrelay/ npm run build",
+  "outputDirectory": "client/dist",
+  "regions": ["bom1"],
+  "functions": { "api/index.js": { "maxDuration": 20 } },
   "rewrites": [
+    { "source": "/fixrelay/api/:path*", "destination": "/api/index?__fixrelayRoute=:path*" },
+    { "source": "/api/:path*", "destination": "/api/index?__fixrelayRoute=:path*" },
     { "source": "/fixrelay/assets/:path*", "destination": "/assets/:path*" },
     { "source": "/fixrelay/", "destination": "/index.html" },
     { "source": "/fixrelay/:path*", "destination": "/index.html" },
