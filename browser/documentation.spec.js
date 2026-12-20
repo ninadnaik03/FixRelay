@@ -15,6 +15,15 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => { await vite?.close(); });
 
+test('failed documentation import shows a retry and recovers on reload', async ({ page }) => {
+  await page.route('**/src/Documentation.jsx*', (route) => route.abort());
+  await page.goto(base + '#/docs/introduction');
+  await expect(page.getByRole('alert')).toContainText('could not be loaded');
+  await page.unroute('**/src/Documentation.jsx*');
+  await page.getByRole('button', { name: 'Retry page' }).click();
+  await expect(page.getByRole('heading', { name: 'From incident to resolution.' })).toBeVisible();
+});
+
 async function openChapter(page, slug, anchor) {
   await page.goto(base + '#/docs/' + slug + (anchor ? '/' + anchor : ''));
   await expect(page.locator('.docs-article h1')).toBeVisible();

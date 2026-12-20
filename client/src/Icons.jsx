@@ -2,6 +2,7 @@ import React from 'react';
 
 const paths = {
   menu: <path d="M3 5h18M3 12h18M3 19h18"/>, arrow: <path d="M3 12h17m-6-6 6 6-6 6"/>,
+  left: <path d="M20 12H4m6-6-6 6 6 6"/>, up: <path d="M12 20V4m-6 6 6-6 6 6"/>,
   external: <path d="M6 18 18 6M8 6h10v10"/>, play: <path d="m7 4 14 8-14 8z"/>,
   plus: <path d="M12 4v16M4 12h16"/>, check: <><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></>,
   chevron: <path d="m9 5 7 7-7 7"/>, down: <path d="m5 9 7 7 7-7"/>,

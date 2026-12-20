@@ -6,8 +6,8 @@ export function metricValue(value, unit) {
   return unit === 'ms' && value >= 1000 ? concise(value / 1000) + ' s' : concise(value) + (unit ? ' ' + unit : '');
 }
 
-export default function TelemetryChart({ points, unit, title, marker, simulated = false, limit, selected }) {
-  const name = useId(), shade = useId(), healthy = useId();
+export default function TelemetryChart({ points, unit, title, marker, simulated = false, animateReveal = false, limit, selected }) {
+  const name = useId(), shade = useId(), healthy = useId(), clip = useId();
   const [focus, setFocus] = useState(null);
   const [width, setWidth] = useState(486);
   const svg = useRef(null);
@@ -35,10 +35,11 @@ export default function TelemetryChart({ points, unit, title, marker, simulated 
   const x = (time) => inset + (edge - inset) * (time - start) / duration;
   const y = (value) => 175 - 142 * (value - bottom) / (top - bottom || 1);
   const data = points.slice(0, limit ?? points.length);
-  const split = marker?.recovered ? data.findIndex((p) => p.time >= marker.time) : -1;
+  const rendered = animateReveal ? points : data;
+  const split = marker?.recovered ? rendered.findIndex((p) => p.time >= marker.time) : -1;
   const series = (values) => values.map((p, i) => (i ? 'L' : 'M') + x(p.time).toFixed(2) + ' ' + y(p.value).toFixed(2)).join(' ');
   const area = (values) => series(values) + ' L' + x(values.at(-1).time) + ' 175 L' + x(values[0].time) + ' 175 Z';
-  const segments = split > 0 ? [data.slice(0, split + 1), data.slice(split)] : [data];
+  const segments = split > 0 ? [rendered.slice(0, split + 1), rendered.slice(split)] : [rendered];
   const target = data[focus ?? selected];
   const timeLabel = (value) => new Intl.DateTimeFormat('en', { hour: '2-digit', minute: '2-digit', hour12: false, ...(simulated ? { timeZone: 'UTC' } : {}) }).format(value);
   const mark = marker && marker.time >= start && marker.time <= end ? x(marker.time) : null;
@@ -48,6 +49,7 @@ export default function TelemetryChart({ points, unit, title, marker, simulated 
       <title id={name}>{title}. {data.length} recorded samples. {target ? metricValue(target.value, unit) + ' at ' + timeLabel(target.time) : ''}</title>
       <defs>{[[shade, 'var(--peach)'], [healthy, 'var(--sage)']].map(([id, color]) =>
         <linearGradient id={id} key={id} x2="0" y2="1"><stop stopColor={color} stopOpacity=".2"/><stop offset="1" stopColor={color} stopOpacity=".03"/></linearGradient>)}</defs>
+      {animateReveal && <defs><clipPath id={clip}><rect x={inset} y="0" height="190" className="simulated-reveal" style={{ width: x(data.at(-1).time) - inset }}/></clipPath></defs>}
       {Array.from({ length: tickCount }, (_, index) => {
         const value = bottom + step * index, line = y(value);
         return <g key={index}><line x1={inset} y1={line} x2={edge} y2={line} className="plot-grid"/><text x={inset - 5} y={line + 4} textAnchor="end">{axisLabel(value)}</text></g>;
@@ -57,7 +59,7 @@ export default function TelemetryChart({ points, unit, title, marker, simulated 
         const time = start + duration * index / (width >= 600 ? 7 : 4);
         return <text key={index} x={x(time)} y="198" textAnchor="middle">{timeLabel(time)}</text>;
       })}
-      {segments.filter((s) => s.length).map((values, index) => <g key={index}>
+      {segments.filter((s) => s.length).map((values, index) => <g key={index} clipPath={animateReveal ? `url(#${clip})` : undefined}>
         <path d={area(values)} fill={'url(#' + (index ? healthy : shade) + ')'}/>
         <path d={series(values)} fill="none" stroke={index ? 'var(--sage)' : 'var(--peach)'} strokeWidth="2.1" vectorEffect="non-scaling-stroke" strokeLinejoin="round"/>
       </g>)}
