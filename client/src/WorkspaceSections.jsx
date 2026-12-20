@@ -1,12 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import EvidenceRecommendations from './EvidenceRecommendations.jsx';
+import { api } from './workspace-api.js';
 
-export async function api(path, options = {}) {
-  const response = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...options });
-  const body = response.headers.get('content-type')?.includes('json') ? await response.json() : await response.text();
-  if (!response.ok) throw new Error(body.error?.message || 'Request failed: ' + response.status);
-  return body;
-}
+export { api };
 
 export const date = (value) => value ? new Date(value).toLocaleString() : '—';
 

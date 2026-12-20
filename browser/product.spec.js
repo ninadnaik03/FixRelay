@@ -202,3 +202,10 @@ test('workspace entry shows a recoverable API error when the backend is unavaila
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Incidents, understood.' })).toBeVisible();
 });
+
+test('static hosting rewrite is reported as an unavailable workspace API', async ({ page }) => {
+  await page.route('**/api/investigations', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html>Static fallback</html>' }));
+  await page.goto(base + '#/workspace');
+  await expect(page.getByRole('alert')).toContainText('Workspace API unavailable');
+  await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+});

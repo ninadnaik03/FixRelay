@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import EvidenceRecommendations from './EvidenceRecommendations.jsx';
+import { api } from './workspace-api.js';
 
 export default function Replay({ investigationId }) {
   const [snapshot, setSnapshot] = useState(null);
@@ -11,13 +12,10 @@ export default function Replay({ investigationId }) {
   const query = new URLSearchParams();
   if (at) query.set('at', at);
   if (excluded) query.set('exclude', excluded);
-  const path = '/api/investigations/' + investigationId + '/replay?' + query.toString();
+  const path = '/investigations/' + investigationId + '/replay?' + query.toString();
   useEffect(() => {
     const controller = new AbortController();
-    fetch(path, { signal: controller.signal }).then((response) => {
-      if (!response.ok) throw new Error('Could not load this replay step.');
-      return response.json();
-    }).then((data) => {
+    api(path, { signal: controller.signal }).then((data) => {
       if (controller.signal.aborted) return;
       setCheckpoints(data.checkpoints);
       setSnapshot({ path, data });
