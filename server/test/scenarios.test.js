@@ -4,10 +4,15 @@ import { connectDatabase, disconnectDatabase } from '../src/db.js';
 import { Investigation } from '../src/models/Investigation.js';
 import { seedScenarios, scenarios } from '../src/seed/scenarios.js';
 import { conflicts } from '../src/domain/conflicts.js';
+import { uniqueTestDatabaseUri } from './test-database.js';
 
 describe('synthetic scenario seed in isolated MongoDB', () => {
-  beforeAll(async () => { await connectDatabase(process.env.MONGODB_TEST_URI); });
-  afterAll(async () => { await Investigation.deleteMany({ title: /^SYNTHETIC · / }); await disconnectDatabase(); });
+  let connected = false;
+  beforeAll(async () => { await connectDatabase(uniqueTestDatabaseUri(process.env.MONGODB_TEST_URI, 'seed')); connected = true; });
+  afterAll(async () => {
+    if (connected) await Investigation.deleteMany({ title: /^SYNTHETIC · / });
+    await disconnectDatabase();
+  });
   it('is idempotent and covers pass, conflict/fail, inconclusive', async () => {
     await seedScenarios(); await seedScenarios();
     const stored = await Investigation.find({ title: { $in: scenarios.map((item) => item.title) } });

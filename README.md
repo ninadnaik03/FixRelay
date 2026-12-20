@@ -26,6 +26,12 @@ flowchart LR
   Fixtures[Local demonstration fixtures] --> Public
 ```
 
+### Developer map
+
+The browser starts in `client/src/main.jsx`; `Navigation.jsx` resolves hash routes, while `HomePage.jsx`, `Workspace.jsx`, and `Documentation.jsx` own the three main views. `client/src/workspace-api.js` handles workspace HTTP responses. The API starts in `server/src/index.js`, mounts `server/src/routes/investigations.js` through `app.js`, validates requests with `schemas.js`, and persists `models/Investigation.js` documents through Mongoose. `server/src/domain/` contains reasoning, graph, replay, recovery, and handoff rules; `services/github.js` handles the external commit check. `server/test/` and `browser/` hold API/domain and browser checks. See [architecture](docs/architecture.md), [API](docs/api.md), and the [benchmark map](benchmark/README.md) before changing these areas.
+
+The routes coordinate validation, persistence, and domain functions. Benchmark generators and historical comparators live under `benchmark/`; they are not a second application entry point. The public demo uses synthetic fixtures and does not write investigations.
+
 ## Start locally
 
 Requirements: Node 24, npm 11 and MongoDB Community Server listening at `127.0.0.1:27017` (or a MongoDB Atlas connection). The initial development environment used Node `v24.20.0` and npm `11.19.0`. Copy `.env.example` to `.env` and set `MONGODB_URI` for development and `MONGODB_TEST_URI` for an **isolated test database**. Tests delete their own records from the test database. Never point `MONGODB_TEST_URI` at the development database.
@@ -50,9 +56,10 @@ npm.cmd run lint
 npm.cmd test
 npm.cmd run build
 npm.cmd run test:browser
+node benchmark/v4/integrity.js verify
 ```
 
-Browser tests use installed Chrome on this Windows workspace; CI downloads Playwright Chromium. Persistence and browser tests use `MONGODB_TEST_URI` and exercise a real MongoDB server, rather than an in-memory substitute. Use a dedicated test database name ending in `fixrelay_test`; the persistence suite creates a further isolated database from it. The startup test is an exception: it loads the root `.env` and connects to its `MONGODB_URI`. To verify without connecting to that operational URI, run `npm.cmd test -- --exclude server/test/startup.test.js --testTimeout 30000 --maxWorkers 2` with `MONGODB_TEST_URI` set. See the [verification record](docs/product-experience/verification.md) for the current checks and limitations.
+Browser tests use installed Chrome on this Windows workspace; CI downloads Playwright Chromium. Database-backed tests require `MONGODB_TEST_URI` and exercise a real MongoDB server. Use a dedicated database name ending in `fixrelay_test`; each suite adds a unique suffix and rejects names that would exceed MongoDB's limit. The startup test launches the real server with a temporary env file pointing to its own scratch database, without connecting to `MONGODB_URI`. See the [verification record](docs/product-experience/verification.md) for the product checks and limitations.
 
 ## Demonstrate
 
@@ -86,4 +93,6 @@ Manual acceptance defects FR-001 and FR-002, their root causes and verification,
 
 ## Limits and deployment preparation
 
-The application has no authentication or tenant separation, so deploy only to a trusted assessment environment. Set `MONGODB_URI`, `PORT`, a MongoDB network policy and HTTPS at the ingress. The GitHub integration uses the public API and can be rate limited. Recovery is a deterministic threshold check, not a statistical causal proof. Synthetic scenario data is explicitly labelled and must not be mistaken for production telemetry. There is no live Vörr integration or automated code change.
+For a future static build under `/fixrelay/`, set `FIXRELAY_BASE_PATH=/fixrelay/` when running `npm.cmd run build`, and configure the host to serve that build at `/fixrelay/`. The hash routes then stay within that path. The public homepage, demo, benchmarks, and docs need no backend. With a subpath build, workspace requests stay under `/fixrelay/api/` and show an unavailable-API message if there is no backend; the static site must not proxy those requests to an unrelated root `/api`. No public backend is configured by this repository.
+
+The operational application has no authentication or tenant separation, so run its API only in a trusted assessment environment. Set `MONGODB_URI`, `PORT`, a MongoDB network policy and HTTPS at the ingress. The GitHub integration uses the public API and can be rate limited. Recovery is a deterministic threshold check, not a statistical causal proof. Synthetic scenario data is explicitly labelled and must not be mistaken for production telemetry. There is no live Vörr integration or automated code change.

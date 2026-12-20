@@ -1,11 +1,11 @@
 import 'dotenv/config';
 import { test, expect } from 'playwright/test';
 import { createServer } from 'vite';
-import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { app } from '../server/src/app.js';
 import { connectDatabase, disconnectDatabase } from '../server/src/db.js';
 import { seedScenarios, scenarios } from '../server/src/seed/scenarios.js';
+import { uniqueTestDatabaseUri } from '../server/test/test-database.js';
 
 test.describe.configure({ mode: 'serial' });
 let apiServer;
@@ -15,12 +15,7 @@ const title = 'Browser regression ' + Date.now();
 const screenshots = process.env.FIXRELAY_SCREENSHOTS || 'test-results/screenshots';
 
 test.beforeAll(async () => {
-  if (!process.env.MONGODB_TEST_URI) throw new Error('MONGODB_TEST_URI is required');
-  const uri = new URL(process.env.MONGODB_TEST_URI);
-  const testDatabase = uri.pathname.slice(1);
-  if (!testDatabase || testDatabase === 'fixrelay' || !/test/i.test(testDatabase)) throw new Error('MONGODB_TEST_URI must name an isolated test database');
-  uri.pathname = '/' + testDatabase + '_browser_' + randomUUID().replaceAll('-', '');
-  await connectDatabase(uri.toString());
+  await connectDatabase(uniqueTestDatabaseUri(process.env.MONGODB_TEST_URI, 'browser'));
   apiServer = app.listen(0, '127.0.0.1');
   await new Promise((resolve) => apiServer.once('listening', resolve));
   const port = apiServer.address().port;
