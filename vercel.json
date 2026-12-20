@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/fixrelay/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/fixrelay/", "destination": "/index.html" },
+    { "source": "/fixrelay/:path*", "destination": "/index.html" },
+    { "source": "/fixrelay", "destination": "/index.html" }
+  ]
+}
