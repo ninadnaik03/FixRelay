@@ -4,7 +4,7 @@ FixRelay traces software incidents from the first observation through diagnosis,
 
 During an incident, metrics, logs, deployment records and hypothesis notes often live in separate tools. FixRelay ties them to one service and environment so the next responder can check what supports the diagnosis, what is still missing, and which measurements justify recovery.
 
-The public homepage includes an autonomous synthetic demo and the v4 benchmark. The workspace adds investigation search, evidence validation, GitHub commit verification, recovery, replay, and evidence-linked Code0 handoffs.
+The public homepage includes an autonomous synthetic demo and the v4 benchmark. The deployed public workspace is a browser-only walkthrough of two synthetic incidents: visitors can inspect evidence, compare diagnoses before and after an independent trace, examine recovery telemetry, and replay observations. It does not save investigations. The full local workspace adds investigation search, evidence validation, GitHub commit verification, recovery, replay, and evidence-linked Code0 handoffs through Express and MongoDB.
 
 ![FixRelay homepage with the interactive synthetic checkout demonstration](docs/product-experience/home.png)
 
@@ -13,6 +13,8 @@ The public homepage includes an autonomous synthetic demo and the v4 benchmark. 
 ## Architecture
 
 React and Vite render the public pages and operational workspace. Express validates and handles workspace requests, MongoDB persists investigations, and the reasoning engine derives rankings, graph relationships, recovery assessments and handoffs. The browser-only demo uses synthetic fixtures and build-time scores. The benchmark view loads a compact summary derived from frozen v4 results.
+
+The static public deployment sets `VITE_PUBLIC_DEMO=1` at build time to render the browser walkthrough at `#/workspace`. Local development leaves that variable unset and uses the real API workspace. A writable public workspace requires a separately deployed API and persistent MongoDB connection; the Vercel static project does not provide either.
 
 ```mermaid
 flowchart LR

@@ -8,6 +8,8 @@ import { loadDocumentation, loadCode0Usage } from './route-modules.js';
 import './style.css';
 
 const Workspace = lazy(() => import('./Workspace.jsx'));
+const PublicWorkspace = lazy(() => import('./PublicWorkspace.jsx'));
+const publicDemo = import.meta.env.VITE_PUBLIC_DEMO === '1';
 const Documentation = lazy(loadDocumentation);
 const Code0Usage = lazy(loadCode0Usage);
 
@@ -53,7 +55,7 @@ function App() {
     <Navigation key={route.page} route={route} motion={motion} setMotion={saveMotion}/>
     {route.page === 'home' ? <HomePage section={route.section} paused={motion || reduced} reduced={reduced} toggleMotion={() => saveMotion(!motion)}/> :
       <RouteErrorBoundary key={'route-' + route.page}><Suspense fallback={<main id="main"><p className="empty" role="status">Loading {route.page === 'workspace' ? 'workspace' : 'documentation'}…</p></main>}>
-        {route.page === 'workspace' ? <Workspace section={route.section}/> : route.page === 'code0-usage' ? <Code0Usage anchor={route.section}/> : <Documentation section={route.section} anchor={route.anchor}/>}
+        {route.page === 'workspace' ? publicDemo ? <PublicWorkspace/> : <Workspace section={route.section}/> : route.page === 'code0-usage' ? <Code0Usage anchor={route.section}/> : <Documentation section={route.section} anchor={route.anchor}/>}
       </Suspense></RouteErrorBoundary>}
     <BackToTop page={route.page} reduced={reduced}/>
   </>;

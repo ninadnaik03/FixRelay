@@ -300,6 +300,19 @@ body:has(dialog[open]) .back-to-top { display: none; }
 .investigation-metrics dd { margin: 0; display: flex; align-items: center; gap: 8px; line-height: 1.1; font-size: clamp(21px, 2.7vw, 35px); font-weight: 750; letter-spacing: -.028em; }
 .investigation-panels { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); gap: 15px; }
 .workspace-panel { min-width: 0; background: var(--surface2); border: 1px solid var(--strong-line); border-radius: 12px; padding: clamp(12px, 2vw, 23px); }
+.public-workspace-note { margin: 12px 0 18px; color: var(--secondary); }
+.public-workspace-note a { color: var(--peach); }
+.public-cases { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 16px; }
+.public-cases button { border: 1px solid var(--strong-line); border-radius: 999px; padding: 9px 15px; }
+.public-cases button.selected { border-color: var(--peach); background: var(--peach); color: var(--page); font-weight: 700; }
+.public-case-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 16px; }
+.public-case-heading p { color: var(--secondary); margin-top: 5px; }
+.public-case-heading code { color: var(--peach); }
+.public-tab { padding-top: 19px; min-height: 310px; }
+.public-tab > p { margin-bottom: 13px; color: var(--secondary); }
+.public-tab .entry small { color: var(--secondary); }
+.public-replay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+.public-replay-controls button { display: inline-flex; align-items: center; gap: 5px; }
 .workspace-panel .feature-head { margin-bottom: 10px; }
 .chart-panel .telemetry svg { height: 214px; }
 .chart-panel .telemetry svg text { font-size: 12px; }
