@@ -316,3 +316,18 @@ test('static hosting rewrite is reported as an unavailable workspace API', async
   await expect(page.getByRole('alert')).toContainText('Workspace API unavailable');
   await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
 });
+
+test('V5 explorer switches synthetic populations and diagnoses a local fixture', async ({ page, request }) => {
+  const apiRequests = [];
+  page.on('request', (entry) => { if (new URL(entry.url()).pathname.includes('/api/')) apiRequests.push(entry.url()); });
+  await page.goto(base + '#/benchmark-v5');
+  await expect(page.getByRole('heading', { name: 'V5 synthetic benchmark' })).toBeVisible();
+  await expect(page.getByText('125,000', { exact: true })).toBeVisible();
+  await page.getByLabel('Evaluation split').selectOption('final');
+  await expect(page.getByText('100,000', { exact: true })).toBeVisible();
+  const fixture = await request.get(new URL('assets/v5-telemetry-example.json', base).href);
+  expect(fixture.ok()).toBe(true);
+  await page.getByLabel('Select telemetry JSON').setInputFiles({ name: 'example.json', mimeType: 'application/json', buffer: await fixture.body() });
+  await expect(page.getByRole('heading', { name: /Diagnosis (accepted|withheld)/ })).toBeVisible();
+  expect(apiRequests).toHaveLength(0);
+});

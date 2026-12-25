@@ -522,3 +522,11 @@ body:has(dialog[open]) .back-to-top { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+.v5-benchmark { max-width: 1050px; margin: auto; padding: clamp(20px, 6vw, 64px) 20px; color: var(--ink); }
+.v5-benchmark > p,.v5-panel p { color: var(--muted); }
+.v5-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: clamp(14px, 3vw, 28px); margin: 24px 0; }
+.v5-panel :is(input,select) { max-width: 100%; }
+.v5-panel svg { display: block; width: min(100%, 680px); height: auto; }
+.v5-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 145px),1fr)); gap: 18px; margin: 24px 0; }
+.v5-metrics strong { display: block; font-size: 1.45rem; font-variant-numeric: tabular-nums; }

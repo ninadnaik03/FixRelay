@@ -117,7 +117,7 @@ export default function HomePage({ section, paused, reduced, toggleMotion }) {
           <div className="feature-grid">{features.map(([title, text, type]) => <article key={type} className={'feature feature-' + type}>
             <div><h3>{title}</h3><p>{text}</p></div><Miniature type={type} run={!paused}/></article>)}</div>
         </section>
-        <div id="benchmarks" ref={research}>{(loadResearch || section === 'benchmarks') && <Suspense fallback={<p role="status">Loading measured benchmark results…</p>}><Research animate={!paused}/></Suspense>}</div>
+        <div id="benchmarks" ref={research}>{(loadResearch || section === 'benchmarks') && <Suspense fallback={<p role="status">Loading measured benchmark results…</p>}><Research animate={!paused}/><p><a href="#/benchmark-v5">Explore the 500,000-case V5 benchmark</a></p></Suspense>}</div>
       </div>
     </main>
     <footer className="site-footer"><span>FixRelay</span><a href="#/docs">Documentation</a><a href={repository}>GitHub <Icon name="external" size={15}/></a></footer>

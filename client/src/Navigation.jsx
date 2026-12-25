@@ -11,7 +11,7 @@ export function currentRoute() {
   if (/^#[a-f\d]{24}$/i.test(hash)) return { page: 'workspace', section: hash.slice(1) };
   const [page, section, anchor] = hash.slice(2).split('/');
   if (hash.startsWith('#/') && page === 'docs') return { page, section, anchor };
-  if (hash.startsWith('#/') && ['workspace', 'code0-usage'].includes(page)) return { page, section };
+  if (hash.startsWith('#/') && ['workspace', 'code0-usage', 'benchmark-v5'].includes(page)) return { page, section };
   if (!hash && location.pathname.replace(/\/$/, '') === '/code0-usage') return { page: 'code0-usage' };
   return { page: 'home', section: ['#product', '#benchmarks', '#demo'].includes(hash) ? hash.slice(1) : '' };
 }
