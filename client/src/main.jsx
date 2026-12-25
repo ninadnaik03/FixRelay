@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import HomePage from './HomePage.jsx';
 import Navigation, { currentRoute } from './Navigation.jsx';
 import { useReducedMotion } from './Motion.js';
+import { analyticsPath, startPortfolioAnalytics } from './portfolio-analytics.js';
 import BackToTop from './BackToTop.jsx';
 import { loadDocumentation, loadCode0Usage } from './route-modules.js';
 import './style.css';
@@ -22,6 +23,8 @@ class RouteErrorBoundary extends React.Component {
 
 function App() {
   const [route, setRoute] = useState(currentRoute);
+  const trackedPath = analyticsPath(route);
+  useEffect(() => { if (import.meta.env.VITE_ENABLE_PORTFOLIO_ANALYTICS === 'true') return startPortfolioAnalytics(trackedPath); }, [trackedPath]);
   const [motion, setMotion] = useState(() => localStorage.getItem('fixrelay-pause-motion') === 'true');
   const reduced = useReducedMotion();
   useEffect(() => {
