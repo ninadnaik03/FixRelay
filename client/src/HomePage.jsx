@@ -37,23 +37,43 @@ const replaySteps = [
   { time: '2026-01-20T12:00:00.000Z', title: 'Recovery', icon: 'check', evidence: `p95 latency settled at ${metricValue(checkout.points.at(-1), checkout.unit)} after rollback`, diagnosis: `${diagnosis} · recovery verified` },
 ];
 
+function AnimatedScore({ value, moving }) {
+  const label = useRef(null);
+  useEffect(() => {
+    const element = label.current;
+    if (!moving) { element.textContent = value.toFixed(2); return; }
+    const from = Number(element.textContent) || 0;
+    const start = performance.now();
+    let frame;
+    const update = (now) => {
+      const progress = Math.min(1, (now - start) / 440);
+      element.textContent = (from + (value - from) * (1 - (1 - progress) ** 3)).toFixed(2);
+      if (progress < 1) frame = requestAnimationFrame(update);
+    };
+    frame = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frame);
+  }, [value, moving]);
+  return <span ref={label}>{value.toFixed(2)}</span>;
+}
+
 function Miniature({ type, run }) {
   const ref = useRef(null);
   const visible = useVisibility(ref);
   const moving = run && visible;
-  const elapsed = useTimeline(moving, 0, 700);
-  const phase = moving ? Math.floor(elapsed / 1400) % 4 : 3;
+  const elapsed = useTimeline(moving, 0, 180);
+  const offsets = { evidence: 0, diagnoses: 240, abstain: 510, code: 130, verify: 320, replay: 570, handoff: 390 };
+  const phase = moving ? Math.floor((elapsed + offsets[type]) / 1180) % 4 : 3;
   const rows = [
     ['code', 'Release r42', 'D1'], ['activity', 'p95 latency above baseline', 'M1'], ['log', 'Retry budget exhausted', 'L1'], ['arrow', 'Inventory request trace', 'T1'],
   ];
   const recovery = ['Inconclusive', 'Failed', 'Partial', 'Passed'][phase];
-  return <div className={'miniature mini-' + type} ref={ref} aria-hidden="true" data-running={moving}>
-    {type === 'evidence' && <><div className="mini-rows">{rows.map(([icon, name, id], index) => <div key={id} className={index <= phase ? 'available' : ''}><Icon name={icon}/><span>{name}</span><code>{id}</code></div>)}</div><small>{phase > 1 ? 'Compare conflicting observations · M1' : 'Correlating sources'}</small></>}
-    {type === 'diagnoses' && <div className="mini-ranked">{scores[0][Math.min(2, phase)].ranked.map((entry) => <div key={entry.id}><strong>{entry.text}</strong><div className="score-track"><span style={{ width: Math.min(100, Math.max(0, entry.score * 23)) + '%' }}/></div><small>{entry.score.toFixed(2)} evidence points · {entry.contributions.map((part) => part.evidenceIds.join(', ')).join(' · ') || 'awaiting evidence'}</small></div>)}</div>}
+  return <div className={'miniature mini-' + type} ref={ref} aria-hidden="true" data-running={moving} data-phase={phase}>
+    {type === 'evidence' && <><div className="mini-rows">{rows.map(([icon, name, id], index) => <div key={id} className={index <= phase ? 'available' + (index === phase ? ' current' : '') : ''}><Icon name={icon}/><span>{name}</span><code>{id}</code></div>)}</div><small>{phase > 1 ? 'Compare conflicting observations · M1' : 'Correlating sources'}</small></>}
+    {type === 'diagnoses' && <div className="mini-ranked">{scores[0][Math.min(2, phase)].ranked.map((entry) => <div key={entry.id}><strong>{entry.text}</strong><div className="score-track"><span style={{ width: Math.min(100, Math.max(0, entry.score * 23)) + '%' }}/></div><small><AnimatedScore value={entry.score} moving={moving}/> evidence points · {entry.contributions.map((part) => part.evidenceIds.join(', ')).join(' · ') || 'awaiting evidence'}</small></div>)}</div>}
     {type === 'abstain' && <><div className="mini-callout"><Icon name={phase < 3 ? 'alert' : 'check'}/><div><strong>{phase < 3 ? 'Suspected missing root cause' : 'Candidate now supported'}</strong><p>{phase < 3 ? 'The worker has unexplained local errors.' : 'A worker trace corroborates the local errors.'}</p></div></div><div className="demo-record"><Icon name="plus"/>{phase < 3 ? 'Collect an independent worker trace' : 'Trace added · T1'}</div></>}
     {type === 'code' && <><small>Release r42 → verification</small><div className="demo-record"><Icon name="code"/><code>server/checkout/retry-policy.js</code></div><pre><span className="muted">− retry: releasePolicy</span>{'\n'}<span className={phase > 1 ? 'peach' : 'muted'}>+ retry: lastKnownGood</span></pre></>}
-    {type === 'verify' && <><div className="feature-head"><strong>p95 latency</strong><span className={phase === 3 ? 'pass' : 'muted'}>{recovery}</span></div><TelemetryChart title="Illustrative recovery telemetry" unit="ms" points={points} simulated limit={[10, 11, 13, 15][phase]} marker={phase > 1 ? { time: points[11].time, label: 'Rollback', recovered: phase === 3 } : undefined}/></>}
-    {type === 'replay' && <><ol className="mini-steps">{replaySteps.map(({ time, title }, index) => <li key={time} className={index === phase ? 'picked' : ''} aria-current={index === phase ? 'step' : undefined}>
+    {type === 'verify' && <><div className="feature-head"><strong>p95 latency</strong><span className={phase === 3 ? 'pass' : 'muted'}>{recovery}</span></div><TelemetryChart title="Illustrative recovery telemetry" unit="ms" points={points} simulated animateReveal limit={[10, 11, 13, 15][phase]} marker={phase > 1 ? { time: points[11].time, label: 'Rollback', recovered: phase === 3 } : undefined}/></>}
+    {type === 'replay' && <><ol className="mini-steps" style={{ '--phase': phase }}>{replaySteps.map(({ time, title }, index) => <li key={time} className={index === phase ? 'picked' : ''} aria-current={index === phase ? 'step' : undefined}>
       <time dateTime={time}>{time.slice(11, 16)}</time><strong>{title}</strong></li>)}</ol>
       <div className="demo-record"><Icon name={replaySteps[phase].icon}/>{replaySteps[phase].evidence}</div><small>{replaySteps[phase].diagnosis}</small></>}
     {type === 'handoff' && <dl>{[['Observed facts', 'Release [D1] and elevated latency [M1]'], ['Suspected cause', 'Deployment regression · trace [T1]'], ['Suggested repair', 'Restore the last known-good retry policy'], ['Verification', 'Confirm latency stays below the recovery threshold']].map(([title, details], index) => <div className={index === phase ? 'picked' : ''} key={title}><dt>{title}</dt><dd>{details}</dd></div>)}</dl>}
@@ -84,7 +104,7 @@ export default function HomePage({ section, paused, reduced, toggleMotion }) {
     <main className="home-main" id="main">
       <section className="hero" ref={hero}>
         <HeroArt playing={!paused && heroVisible}/>
-        <div className="hero-copy"><h1>Incidents, understood.</h1><p className="hero-accent">From signal to verified fix.</p>
+        <div className="hero-copy"><h1><span>Incidents,</span>{' '}<span>understood.</span></h1><p className="hero-accent"><span>From signal to</span>{' '}<span>verified fix.</span></p>
           <p className="hero-description">Trace failures to code and verify recovery with evidence.</p>
           <div className="hero-actions"><a className="primary" href="#/workspace">Open workspace <Icon name="external"/></a><a href="#demo" className="outline" onClick={watch}><Icon name="play"/>Watch demo</a></div></div>
       </section>

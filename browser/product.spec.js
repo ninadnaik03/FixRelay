@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 
 let vite, base;
 const screenshots = process.env.FIXRELAY_SCREENSHOTS || 'test-results/screenshots';
-const widths = [320, 360, 375, 390, 412, 430, 768, 1024, 1280, 1440, 1920];
+const widths = [320, 360, 375, 390, 412, 430, 768, 820, 900, 1024, 1280, 1366, 1440, 1920];
 
 test.beforeAll(async () => {
   vite = await createServer({ configFile: 'client/vite.config.js', root: 'client', cacheDir: '../test-results/.vite-product', server: { host: '127.0.0.1', port: 0, proxy: {} } });
@@ -13,6 +13,30 @@ test.beforeAll(async () => {
   await mkdir(screenshots, { recursive: true });
 });
 test.afterAll(async () => { await vite?.close(); });
+
+test('brand lockup, portfolio navigation and back-to-top work across breakpoints', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base);
+  await expect(page.locator('.brand-lockup small')).toHaveText('Built for Frigga Cloud Labs');
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Portfolio' })).toHaveAttribute('href', 'https://ninadnaik.dev/');
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.hero h1 span')).toHaveCount(2);
+  await expect(page.locator('.hero-accent span')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
+  await expect(menu.getByRole('link', { name: 'Portfolio' })).toHaveAttribute('href', 'https://ninadnaik.dev/');
+  await page.keyboard.press('Escape');
+  await page.locator('#product').scrollIntoViewIfNeeded();
+  const top = page.getByRole('button', { name: 'Back to top' });
+  await expect(top).toBeVisible();
+  await top.click();
+  await expect(page.locator('#main')).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
 
 test('homepage is composed responsively with reduced motion and offline research', async ({ page }) => {
   test.setTimeout(90000);
@@ -187,9 +211,23 @@ test('feature replay advances evidence and diagnosis through the four events', a
     await expect(replay.locator('[aria-current="step"]')).toContainText(event);
     await expect(replay.locator('.demo-record')).toContainText(evidence);
     await expect(replay.locator('small')).toContainText(diagnosis);
-    await page.clock.runFor(1400);
+    await page.clock.runFor(1180);
   }
   await expect(replay.locator('[aria-current="step"]')).toContainText('Deployment');
+});
+
+test('lower features pause offscreen and respect the animation control', async ({ page }) => {
+  await page.goto(base);
+  const evidence = page.locator('.mini-evidence');
+  await evidence.scrollIntoViewIfNeeded();
+  await expect(evidence).toHaveAttribute('data-running', 'true');
+  await page.getByRole('button', { name: 'Pause animations' }).click();
+  await expect(evidence).toHaveAttribute('data-running', 'false');
+  await page.getByRole('button', { name: 'Resume animations' }).click();
+  await evidence.scrollIntoViewIfNeeded();
+  await expect(evidence).toHaveAttribute('data-running', 'true');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(evidence).toHaveAttribute('data-running', 'false');
 });
 
 test('workspace entry shows a recoverable API error when the backend is unavailable', async ({ page }) => {
