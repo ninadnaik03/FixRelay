@@ -26,4 +26,7 @@ const productData = {
   },
 };
 
-export default defineConfig({ plugins: [react(), productData], server: { proxy: { '/api': 'http://localhost:3001' } } });
+const base = process.env.FIXRELAY_BASE_PATH || '/';
+if (!/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base)) throw new Error('FIXRELAY_BASE_PATH must be an absolute directory path ending in /');
+
+export default defineConfig({ base, plugins: [react(), productData], server: { proxy: { '/api': 'http://localhost:3001' } } });
