@@ -4,7 +4,7 @@ FixRelay traces software incidents from the first observation through diagnosis,
 
 During an incident, metrics, logs, deployment records and hypothesis notes often live in separate tools. FixRelay ties them to one service and environment so the next responder can check what supports the diagnosis, what is still missing, and which measurements justify recovery.
 
-The homepage includes an autonomous synthetic demo and a click-to-play walkthrough. The workspace supports investigation search, evidence validation, GitHub commit verification, recovery, replay and evidence-linked Code0 handoffs. The V5 benchmark explorer compares three synthetic evaluation splits and can rank services from telemetry JSON entirely in the browser.
+The homepage includes an autonomous synthetic demo, a click-to-play video and an offline investigation walkthrough at `/#/workspace-demo`. The workspace supports investigation search, evidence validation, GitHub commit verification, recovery, replay and evidence-linked Code0 handoffs. The V5 benchmark explorer compares three synthetic evaluation splits and can rank services from telemetry JSON entirely in the browser.
 
 ![FixRelay homepage with the interactive synthetic checkout demonstration](docs/product-experience/home.png)
 

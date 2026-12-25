@@ -112,6 +112,7 @@ export default function HomePage({ section, paused, reduced, toggleMotion }) {
       <div className="home-width">
         <ProductDemo paused={paused} generation={generation}/>
         <div className="demo-settings">{reduced ? <span>Reduced motion</span> : <button type="button" onClick={toggleMotion} aria-pressed={paused}>{paused ? 'Resume animations' : 'Pause animations'}</button>}</div>
+        <p><a href="#/workspace-demo">Explore demo workspace</a></p>
         <VideoWalkthrough videoSrc={import.meta.env.VITE_WALKTHROUGH_VIDEO_URL} posterSrc={import.meta.env.VITE_WALKTHROUGH_POSTER_URL}/>
         <section id="product" className="product-section"><h2>Turn incidents into durable fixes.</h2>
           <div className="feature-grid">{features.map(([title, text, type]) => <article key={type} className={'feature feature-' + type}>
