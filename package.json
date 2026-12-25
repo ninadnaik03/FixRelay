@@ -3,7 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": ["server", "client"],
+  "workspaces": [
+    "server",
+    "client"
+  ],
   "scripts": {
     "lint": "eslint .",
     "test": "vitest run",
@@ -13,7 +16,9 @@
     "benchmark:v2": "node benchmark/overnight/evaluate.js",
     "benchmark:v3": "node benchmark/v3/run.js",
     "benchmark:v4": "node benchmark/v4/run.js",
-    "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\""
+    "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "benchmark:v5": "node benchmark/v5/run.js",
+    "benchmark:v5:audit": "node benchmark/v5/integrity.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
