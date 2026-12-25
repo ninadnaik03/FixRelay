@@ -6,3 +6,4 @@
 /benchmark/**/*.md text eol=lf
 /benchmark/**/*.svg text eol=lf
 /docs/overnight/v1-preservation.sha256 text eol=lf
+/server/src/domain/diagnosis-v5.js text eol=lf
