@@ -4,3 +4,5 @@ dist/
 playwright-report/
 test-results/
 .code0/
+.vercel/
+.env.local
