@@ -1,0 +1,7 @@
+# Public workspace configuration
+
+The serverless handler exposes the existing Express API. A host that publishes the frontend under `/fixrelay/` should build with `FIXRELAY_BASE_PATH=/fixrelay/` and forward `/fixrelay/api/*` to the function before the SPA fallback. Preserve HTTP methods, cookies and query parameters. Configure a restricted server-side `MONGODB_URI` that targets the `fixrelay` database on an accessible MongoDB Atlas cluster. The public function uses a shared connection pool and generic database error responses.
+
+The browser receives a Secure, HttpOnly, SameSite=Lax anonymous session cookie. Investigation queries and writes are scoped to that session; existing ownerless records remain available only to the trusted local Express app. Public writes require an allowed Origin. Sessions and investigations expire after seven days. Visitors can export their investigation before expiration. The service limits creation and write attempts, request body sizes and lifetime storage.
+
+The product walkthrough accepts optional `VITE_WALKTHROUGH_VIDEO_URL` and `VITE_WALKTHROUGH_POSTER_URL` build values. The portfolio analytics integration requires `VITE_ENABLE_PORTFOLIO_ANALYTICS=true` and the supported portfolio host with its same-origin ingestion endpoint. It sends coarse navigation and engagement events with pseudonymous visitor and session IDs. Investigation identifiers, evidence and outreach tokens are excluded from those events.

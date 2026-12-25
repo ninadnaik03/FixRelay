@@ -4,7 +4,7 @@ FixRelay traces software incidents from the first observation through diagnosis,
 
 During an incident, metrics, logs, deployment records and hypothesis notes often live in separate tools. FixRelay ties them to one service and environment so the next responder can check what supports the diagnosis, what is still missing, and which measurements justify recovery.
 
-The public homepage includes an autonomous synthetic demo and the v4 benchmark. The workspace adds investigation search, evidence validation, GitHub commit verification, recovery, replay, and evidence-linked Code0 handoffs.
+The homepage includes an autonomous synthetic demo and a click-to-play walkthrough. The workspace supports investigation search, evidence validation, GitHub commit verification, recovery, replay and evidence-linked Code0 handoffs. The V5 benchmark explorer compares three synthetic evaluation splits and can rank services from telemetry JSON entirely in the browser.
 
 ![FixRelay homepage with the interactive synthetic checkout demonstration](docs/product-experience/home.png)
 
@@ -12,7 +12,7 @@ The public homepage includes an autonomous synthetic demo and the v4 benchmark. 
 
 ## Architecture
 
-React and Vite render the public pages and operational workspace. Express validates and handles workspace requests, MongoDB persists investigations, and the reasoning engine derives rankings, graph relationships, recovery assessments and handoffs. The browser-only demo uses synthetic fixtures and build-time scores. The benchmark view loads a compact summary derived from frozen v4 results.
+React and Vite render the public pages and operational workspace. Express validates and handles workspace requests, MongoDB persists investigations, and the reasoning engine derives rankings, graph relationships, recovery assessments and handoffs. The browser-only demo uses synthetic fixtures and build-time scores. The benchmark views load compact aggregate results. V5 ranks services from raw before-and-after windows using robust signal deviations, onset timing and dependency evidence. The operational workspace uses its existing investigation evidence model.
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ npm.cmd run dev
 
 Open `http://localhost:5173`. The Vite client proxies `/api` to Express on port 3001. Start both with the root `dev` script. The API health check is `http://localhost:3001/api/health`.
 
-Use `npm.cmd run dev --workspace client` to preview the homepage, demo, benchmarks and docs independently of the API. `/#/workspace` opens the investigation list, `/#/workspace/<id>` opens a specific investigation, and `/#/docs` opens documentation. Existing `/#<id>` investigation links still work.
+Use `npm.cmd run dev --workspace client` to preview the homepage, demo, benchmarks and docs independently of the API. `/#/workspace` opens the investigation list, `/#/workspace/<id>` opens a specific investigation, and `/#/docs` opens documentation. Existing `/#<id>` investigation links still work. Open `/#/benchmark-v5` for the V5 results and telemetry explorer.
 
 To add the three labelled sample incidents to the development database, run `npm.cmd run seed --workspace server`. Running it again updates those scenarios without duplicates.
 
@@ -52,7 +52,7 @@ npm.cmd run build
 npm.cmd run test:browser
 ```
 
-Browser tests use installed Chrome on this Windows workspace; CI downloads Playwright Chromium. Persistence and browser tests use `MONGODB_TEST_URI` and exercise a real MongoDB server, rather than an in-memory substitute. Use a dedicated test database name ending in `fixrelay_test`; the persistence suite creates a further isolated database from it. The startup test is an exception: it loads the root `.env` and connects to its `MONGODB_URI`. To verify without connecting to that operational URI, run `npm.cmd test -- --exclude server/test/startup.test.js --testTimeout 30000 --maxWorkers 2` with `MONGODB_TEST_URI` set. See the [verification record](docs/product-experience/verification.md) for the current checks and limitations.
+Browser tests use installed Chrome on Windows and Playwright Chromium in CI. Persistence, public workspace and startup tests use isolated MongoDB test databases derived from `MONGODB_TEST_URI`. Use a dedicated local test URI with a database name ending in `fixrelay_test`.
 
 ## Demonstrate
 
@@ -67,7 +67,17 @@ The Evidence tab shows degradation, deployment timing, directed service dependen
 
 ## Benchmark results
 
-V4 evaluated 100,000 synthetic incidents across 5,000 scenario family configurations. On the 20,000-incident distribution-shift challenge, FixRelay achieved 76.83% Top-1 among listed causes and 88.21% selective accuracy at 65.25% coverage. The public matrix includes exact denominators, missed targets, and separate stress-test populations. The synthetic results do not establish production accuracy. [Protocol and full results](docs/incident-intelligence-v4/report.md).
+V5 generated **500,000 synthetic incidents** across **25,000 scenario families**. Development, validation and calibration account for 225,000 cases. The remaining 275,000 cases make up the evaluations below. The input digest audit found zero exact duplicates.
+
+| Evaluation split | Cases | Top-1 among listed causes | Top-3 among listed causes | Coverage | Selective accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Held-out final | 100,000 | 81.75% | 93.25% | 16.70% | 94.71% |
+| Distribution shift | 125,000 | 61.52% | 83.91% | 6.12% | 86.39% |
+| Adversarial | 50,000 | 57.62% | 81.68% | 6.08% | 83.39% |
+
+Coverage uses all incidents in a split. Selective accuracy uses only accepted diagnoses. The shift run accepted 7,650 diagnoses, with 6,609 correct. V4 used a different synthetic population and its scores are reported separately. Production performance remains unmeasured by these synthetic runs.
+
+[Reproduce V5](benchmark/README.md#v5-synthetic-telemetry-benchmark) · [V5 aggregate results](client/src/v5-results.json) · [V4 results](docs/incident-intelligence-v4/report.md)
 
 ## Code0 development experience
 
@@ -86,4 +96,6 @@ Manual acceptance defects FR-001 and FR-002, their root causes and verification,
 
 ## Limits and deployment preparation
 
-The application has no authentication or tenant separation, so deploy only to a trusted assessment environment. Set `MONGODB_URI`, `PORT`, a MongoDB network policy and HTTPS at the ingress. The GitHub integration uses the public API and can be rate limited. Recovery is a deterministic threshold check, not a statistical causal proof. Synthetic scenario data is explicitly labelled and must not be mistaken for production telemetry. There is no live Vörr integration or automated code change.
+The default Express app is for a trusted local workspace. The optional serverless public mode uses isolated anonymous sessions with bounded storage and seven-day retention. It is intended for assessment and has no accounts, team sharing or account recovery. Keep incident data and credentials out of public demo sessions. The GitHub integration uses the public API and can be rate limited. Recovery uses recorded threshold checks. Code0 handoffs are exported manually.
+
+[Public workspace configuration](docs/public-workspace.md)
