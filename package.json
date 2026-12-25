@@ -18,7 +18,8 @@
     "benchmark:v4": "node benchmark/v4/run.js",
     "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
     "benchmark:v5": "node benchmark/v5/run.js",
-    "benchmark:v5:audit": "node benchmark/v5/integrity.js"
+    "benchmark:v5:audit": "node benchmark/v5/integrity.js",
+    "benchmark:v5:verify": "node benchmark/v5/public-results.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
