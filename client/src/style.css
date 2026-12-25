@@ -173,6 +173,19 @@ body:has(dialog[open]) .back-to-top { display: none; }
 .demo-settings button { border: 0; min-height: 37px; color: var(--muted); font-size: .82rem; }
 .demo-settings button:hover { color: var(--ink); }
 .demo-settings > span { padding: 9px 8px; color: var(--muted); font-size: .82rem; }
+.walkthrough-card { overflow: hidden; margin-bottom: 40px; background: var(--surface); border: 1px solid var(--strong-line); border-radius: 15px; }
+.walkthrough-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 10px clamp(14px, 2vw, 24px); border-bottom: 1px solid var(--line); }
+.walkthrough-header h2 { font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
+.walkthrough-header a { font-size: .9rem; }
+.walkthrough-stage { position: relative; isolation: isolate; aspect-ratio: 16 / 9; overflow: hidden; background: #101010; }
+.walkthrough-player, .walkthrough-cover, .walkthrough-poster { position: absolute; display: block; inset: 0; width: 100%; height: 100%; border: 0; }
+.walkthrough-player, .walkthrough-poster { object-fit: contain; }
+.walkthrough-cover { display: grid; place-items: center; background: var(--surface2); }
+.walkthrough-play { position: relative; z-index: 1; width: clamp(54px, 7vw, 82px); aspect-ratio: 1; padding: 0; border: 1px solid var(--peach); border-radius: 50%; background: var(--peach); color: var(--page); }
+.walkthrough-play:hover { background: var(--peach-hover); color: var(--page); }
+.walkthrough-play svg { fill: currentColor; margin-left: 3px; }
+.walkthrough-loading { position: relative; z-index: 1; padding: 10px 16px; border-radius: 8px; background: #141414e8; color: var(--ink); }
+.walkthrough-failure { position: absolute; z-index: 1; bottom: 12px; inset-inline: 12px; text-align: center; padding: 6px; background: #141414e8; color: var(--ink); font-size: .85rem; }
 .telemetry svg { width: 100%; height: auto; overflow: visible; }
 .telemetry svg text,.research-chart svg text { fill: var(--secondary); font-family: var(--sans); font-size: 14px; }
 .plot-grid { stroke: #5a5652; stroke-dasharray: 2 4; stroke-width: 1; }

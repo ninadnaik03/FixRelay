@@ -1,6 +1,7 @@
 import { test, expect } from 'playwright/test';
 import { createServer } from 'vite';
 import { mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 let vite, base;
 const screenshots = process.env.FIXRELAY_SCREENSHOTS || 'test-results/screenshots';
@@ -93,6 +94,74 @@ test('homepage is composed responsively with reduced motion and offline research
   await page.goBack();
   await expect(page).toHaveURL(/#benchmarks$/);
   expect(errors).toEqual([]);
+});
+
+test('video walkthrough opens on demand and fits mobile and desktop', async ({ page }) => {
+  const preview = 'https://drive.google.com/file/d/1omh8aB-3RHfbj5dgq3o7oOXGB4IgbjHh/preview';
+  await page.route(preview, (route) => route.fulfill({ contentType: 'text/html', body: '<title>Video player</title><p>Video player</p>' }));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base);
+  const card = page.getByRole('region', { name: 'FixRelay video walkthrough' });
+  const stage = card.locator('.walkthrough-stage');
+  const player = card.locator('iframe');
+  const play = card.getByRole('button', { name: 'Play FixRelay video walkthrough' });
+  await expect(play).toBeVisible();
+  const poster = card.locator('.walkthrough-poster');
+  await expect(poster).toHaveAttribute('src', /fixrelay-walkthrough-thumbnail-e29224b7c8de\.webp$/);
+  await expect.poll(() => poster.evaluate((image) => image.complete && image.naturalWidth === 1280 && image.naturalHeight === 720)).toBe(true);
+  await expect(player).toHaveCount(0);
+  await expect(card.getByRole('link', { name: 'Open in Google Drive' })).toHaveAttribute('href', preview.replace('/preview', '/view?usp=sharing'));
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await card.scrollIntoViewIfNeeded();
+    const demo = await page.getByRole('figure', { name: 'Synthetic FixRelay demonstration' }).boundingBox();
+    const box = await card.boundingBox();
+    const frame = await stage.boundingBox();
+    expect(box.y).toBeGreaterThan(demo.y + demo.height);
+    expect(Math.abs(box.x - demo.x)).toBeLessThan(2);
+    expect(Math.abs(box.width - demo.width)).toBeLessThan(2);
+    expect(Math.abs(frame.width / frame.height - 16 / 9)).toBeLessThan(0.02);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await play.focus();
+  await page.keyboard.press('Enter');
+  await expect(player).toHaveAttribute('src', preview);
+  await expect(player).toHaveAttribute('allowfullscreen', '');
+  await expect(player.contentFrame().getByText('Video player')).toBeVisible();
+  await expect(play).toHaveCount(0);
+  const frame = await player.boundingBox();
+  const container = await stage.boundingBox();
+  expect(frame).toEqual(container);
+});
+
+test('native walkthrough requests media only after play and starts inline on mobile', async ({ page }) => {
+  const nativeServer = await createServer({ configFile: 'client/vite.config.js', root: 'client', cacheDir: '../test-results/.vite-native-walkthrough', define: { 'import.meta.env.VITE_WALKTHROUGH_VIDEO_URL': JSON.stringify('/native-playback.webm') }, server: { host: '127.0.0.1', port: 0, proxy: {} } });
+  await nativeServer.listen();
+  try {
+    let requests = 0;
+    const fixture = fileURLToPath(new URL('./fixtures/native-playback.webm', import.meta.url));
+    await page.route('**/native-playback.webm', (route) => {
+      requests++;
+      return route.fulfill({ path: fixture, contentType: 'video/webm' });
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(nativeServer.resolvedUrls.local[0]);
+    const card = page.getByRole('region', { name: 'FixRelay video walkthrough' });
+    const player = card.locator('video');
+    const play = card.getByRole('button', { name: 'Play FixRelay video walkthrough' });
+    await card.scrollIntoViewIfNeeded();
+    await expect(player).not.toHaveAttribute('src', /.+/);
+    expect(requests).toBe(0);
+    await play.click();
+    await expect.poll(() => player.evaluate((video) => video.currentTime)).toBeGreaterThan(0);
+    await expect(play).toHaveCount(0);
+    expect(requests).toBeGreaterThan(0);
+    await expect(player).toHaveAttribute('playsinline', '');
+    await expect(player).toHaveAttribute('controls', '');
+    expect(await player.boundingBox()).toEqual(await card.locator('.walkthrough-stage').boundingBox());
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await nativeServer.close(); }
 });
 
 test('demo progresses through every scene, loops, restarts and never contacts the API', async ({ page }) => {
